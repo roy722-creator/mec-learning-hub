@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEC Legacy Pusat Pembelajaran Cadangan Perniagaan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .smooth-transition { transition: all 0.3s ease; }
+        .module-navy { background: linear-gradient(135deg, #1a365d 0%, #2d5a8c 100%); }
+        .module-green { background: linear-gradient(135deg, #22543d 0%, #2f855a 100%); }
+        .module-purple { background: linear-gradient(135deg, #44337a 0%, #6b46c1 100%); }
+        .module-orange { background: linear-gradient(135deg, #7c2d12 0%, #ea580c 100%); }
+        .card-hover { transition: all 0.2s ease; }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        function MecLearningHub() {
+            const [sidebarOpen, setSidebarOpen] = useState(true);
+            const [currentPage, setCurrentPage] = useState('home');
+            const [currentModule, setCurrentModule] = useState('A');
+            const [currentSection, setCurrentSection] = useState('A1');
+            const [expandedTopics, setExpandedTopics] = useState({});
+            const [showDisclaimer, setShowDisclaimer] = useState(false);
+            const [disclaimerAccepted, setDisclaimerAccepted] = useState(false);
+            const contentRef = useRef(null);
+
+            useEffect(() => {
+                if (!disclaimerAccepted && !sessionStorage.getItem('disclaimerSeen')) {
+                    setShowDisclaimer(true);
+                }
+            }, []);
+
+            const modules = {
+                A: { title: 'Panduan Penulisan Rancangan Perniagaan', icon: '📚', color: 'navy', bgColor: 'bg-blue-900', sections: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9', 'A10', 'A11', 'A12', 'A13', 'A14'] },
+                B: { title: 'Asas-Asas Pemodelan Kewangan', icon: '📊', color: 'green', bgColor: 'bg-green-700', sections: ['B1', 'B2', 'B3', 'B4', 'B5', 'B6'] },
+                C: { title: 'Kemahiran Persembahan & Soal Jawab', icon: '🎙️', color: 'purple', bgColor: 'bg-purple-700', sections: ['C1', 'C2', 'C3', 'C4', 'C5'] },
+                D: { title: 'Pengeluaran Video Perniagaan', icon: '📺', color: 'orange', bgColor: 'bg-orange-600', sections: ['D1', 'D2', 'D3'] }
+            };
+
+            const contentData = {
+                // MODULE A - BP WRITING
+                A1: {
+                    title: 'Ringkasan Eksekutif',
+                    what: 'Intisari terpekat daripada keseluruhan rancangan perniagaan anda yang membenarkan hakim memahami visi lengkap anda dalam 5 minit',
+                    why: 'Hakim menghabiskan paling banyak 5 minit menyemak RP anda; ringkasan eksekutif menentukan sama ada mereka terus membaca. Ini boleh menentukan jika anda maju ke Pusingan II.',
+                    how: 'Nama syarikat + takrifan satu ayat → titik kesakitan terkuantifikasi → penyelesaian → pasaran sasaran + matlamat Tahun 1 → keperluan pendanaan → sorotan pasukan → gambaran kewangan (Tahun 1-3)',
+                    template: 'Kami adalah [Nama Syarikat], menyelesaikan [titik kesakitan asas] untuk [kumpulan pelanggan sasaran]. Penyelesaian kami [Nama Produk] menyampaikan [proposisi nilai asas], menawarkan [keuntungan terkuantifikasi] berbanding penyelesaian sedia ada. Saiz pasaran ialah [TAM], dengan matlamat hasil Tahun 1 [jumlah], melayani [bilangan] pelanggan. Kami mencari [jumlah pendanaan], diperuntukkan terutamanya untuk [3 penggunaan utama]. Pasukan kami mempunyai [latar belakang 1-2 ayat]. Kami mengunjurkan hasil Tahun 3 [sasaran].',
+                    videos: [
+                        { title: 'Panduan Ringkasan Eksekutif Y Combinator', channel: '@ycombinator', description: 'Pengasas Y Combinator Paul Graham menerangkan cara menulis ringkasan eksekutif yang menarik pelabur', link: 'https://youtube.com/results?search_query=Y+Combinator+executive+summary+business+plan' },
+                        { title: 'Tutorial Pitch Deck Slidebean', channel: '@slidebean', description: 'Pereka profesional mengajar cara mempersembahkan mesej teras secara ringkas dengan visual yang menarik', link: 'https://youtube.com/results?search_query=Slidebean+business+plan+executive+summary' }
+                    ],
+                    mistakes: ['❌Ditulis sebagai sejarah syarikat bukan proposisi nilai', '❌Terlalu banyak kata sifat tanpa sokongan berangka', '❌Melebihi 2 halaman (hakim akan melangkauinya)', '❌Jumlah pendanaan tidak jelas atau tidak mencukupi tanpa rasional yang kuat', '❌Tiada sasaran Tahun 1 khusus'],
+                    checklist: ['□Boleh menjelaskan produk dengan jelas dalam satu ayat', '□Titik kesakitan disokong oleh data (saiz pasaran atau penyelidikan pengguna)', '□Penyelesaian menerangkan tiga ciri produk paling penting', '□Sasaran Tahun 1 khusus (bilangan pelanggan atau hasil)', '□Jumlah pendanaan yang jelas + peruntukan (sekurang-kurangnya 3 kategori)', '□Ringkasan latar belakang pasukan ringkas', '□Gambaran kewangan merangkumi unjuran hasil dan keuntungan bersih Tahun 1-3']
+                },
+                A2: {
+                    title: 'Produk & Proposisi Nilai',
+                    what: 'Masalah apa yang diselesaikan produk anda, bagaimana ia menyelesaikannya, dan mengapa ia lebih baik daripada pesaing',
+                    why: 'Hakim perlu percaya bahawa produk anda memenuhi keperluan pasaran sebenar, layak secara teknikal, dan mengatasi alternatif. Ini adalah inti daripada keseluruhan RP anda.',
+                    how: 'Takrifan masalah (terkuantifikasi dengan data) → ciri-ciri asas (3-5, masing-masing mengatasi titik kesakitan) → UVP (ditunjukkan secara berangka) → pembezaan (jadual perbandingan ciri)',
+                    template: 'Masalah yang kami kenal pasti: [audiens sasaran] kini menghadapi [titik kesakitan khusus] dalam [senario khusus], menjejaskan [bilangan] orang/syarikat secara global. Penyelesaian sedia ada gagal [kekurangan khusus]. Produk kami [Nama Produk] mengatasi ini melalui [ciri asas 1] dan [ciri asas 2], membolehkan pengguna [faedah khusus], dengan [keuntungan terkuantifikasi] berbanding pesaing (cth, 50% lebih cepat, 30% lebih murah, ketepatan 40% lebih tinggi).',
+                    videos: [
+                        { title: 'Bengkel Reka Bentuk Proposisi Nilai', channel: '@strategyzer', description: 'Pencipta Kanvas Proposisi Nilai Osterwalder menerangkan cara mereka bentuk proposisi nilai yang tepat', link: 'https://youtube.com/results?search_query=value+proposition+design+workshop' }
+                    ],
+                    mistakes: ['❌"Membuat dunia lebih baik" (terlalu kabur, kekurangan spesifiknya)', '❌Senarai ciri tanpa titik kesakitan yang sepadanan (ciri ≠ proposisi nilai)', '❌Menuntut keunggulan tanpa pengkuantitasian (lebih cepat berapa banyak?)', '❌Melupakan ciri pesaing dalam kategori yang sama', '❌UVP berdasarkan teknologi masa depan yang tidak pasti'],
+                    checklist: ['□3+ titik kesakitan disokong oleh data (penyelidikan pengguna, data pasaran, jurang pesaing)', '□Setiap ciri dipetakan ke titik kesakitan dengan faedah terkuantifikasi', '□UVP merangkumi perbandingan terkuantifikasi (nombor, peratusan, perbezaan masa)', '□Jadual perbandingan ciri terperinci (3x3 atau lebih besar)', '□Sumber pembezaan yang jelas (teknologi/proses/reka bentuk/strategi)']
+                },
+                A3: {
+                    title: 'Analisis Pasaran',
+                    what: 'Saiz pasaran, trajektori pertumbuhan, dan bahagian boleh ditangani anda',
+                    why: 'Pasaran besar menarik pelaburan. Hakim mencari potensi pertumbuhan 10x atau 100x.',
+                    how: 'TAM (global) → SAM (boleh diakses) → SOM (tangkapan anda) corong + kadar pertumbuhan CAGR + pemacu pertumbuhan + Mengapa Sekarang',
+                    template: 'Pengiraan TAM: [populasi pelanggan global] × [purata perbelanjaan tahunan] = $[jumlah TAM] (cth, 5 bilion orang global × $10 perbelanjaan tahunan = pasaran $50B). Pengiraan SAM: TAM × [peratusan boleh dicapai dengan mengambil kira bahasa/geografi/kuasa beli] = $[jumlah SAM]. Pengiraan SOM: [pelanggan Tahun 1 sasaran] × [nilai seumur hidup pelanggan] = $[hasil SOM Tahun 1]. CAGR pasaran: [peratusan]%, didorong oleh [pemacu pertumbuhan 1], [pemacu pertumbuhan 2], [pemacu pertumbuhan 3]. Mengapa Sekarang: [kelebihan hari ini yang tidak ada 3 tahun lalu].',
+                    videos: [
+                        { title: 'Penetapan Saiz Pasaran TAM SAM SOM', channel: '@sequoia', description: 'Pelabur Sequoia Capital menerangkan penetapan saiz pasaran yang betul, mengelakkan tuntutan pasaran yang melembung', link: 'https://youtube.com/results?search_query=TAM+SAM+SOM+market+sizing+startup' }
+                    ],
+                    mistakes: ['❌Hanya TAM tanpa SAM dan SOM (mustahil untuk menilai kelayakan)', '❌"Kami hanya memerlukan 1% daripada pasaran" (tanpa strategi pelaksanaan)', '❌Sumber data hilang atau jelas tidak realistik', '❌Mengelirukan TAM dengan populasi keseluruhan ("8 bilion orang" bukan pasaran)', '❌Mengabaikan risiko ketepuan atau kemerosotan pasaran'],
+                    checklist: ['□TAM merangkumi jumlah + logik pengiraan + sumber', '□SAM mengambil kira kekangan geografi dan kuasa beli', '□SOM merangkumi sasaran Tahun 1 + strategi pencapaian', '□Pasaran mempunyai data CAGR', '□3+ pemacu pertumbuhan yang jelas dikenal pasti', '□Boleh menjawab Mengapa Sekarang (mengapa hari ini, bukan 3 tahun lalu atau kemudian)']
+                },
+                A4: {
+                    title: 'Segmentasi Pelanggan',
+                    what: 'Bagaimana pelanggan anda terbahagi kepada kumpulan yang berbeza dengan ciri-ciri yang berbeza',
+                    why: 'Segmen yang berbeza mempunyai keperluan, kuasa beli, dan perilaku yang sama sekali berbeza. Hakim perlu melihat pengutamaan yang jelas, bukan penargetan yang tidak dapat dibezakan.',
+                    how: 'Kenal pasti 3-4 segmen pelanggan → saiz/perbelanjaan/titik kesakitan/perilaku setiap segmen → pengutamaan (tumpuan Tahun 1)',
+                    template: 'Kami mengenal pasti [bilangan] segmen pelanggan utama:\n[Nama Segmen 1]: [saiz] orang, perbelanjaan tahunan $[jumlah], titik kesakitan utama [penerangan], keutamaan Tahun 1 [Tinggi/Sederhana/Rendah].\n[Nama Segmen 2]: [saiz] orang, perbelanjaan tahunan $[jumlah], titik kesakitan utama [penerangan], keutamaan Tahun 1 [Tinggi/Sederhana/Rendah].\n[Nama Segmen 3]: [saiz] orang, perbelanjaan tahunan $[jumlah], titik kesakitan utama [penerangan], keutamaan Tahun 1 [Tinggi/Sederhana/Rendah].\nTumpuan Tahun 1: [Segmen 1] dan [Segmen 2], kerana [sebab].',
+                    videos: [
+                        { title: 'Pembangunan Persona Pelanggan', channel: '@hubspot', description: 'Panduan penyelidikan pelanggan HubSpot: membina persona pelanggan yang tepat dan strategi segmentasi', link: 'https://youtube.com/results?search_query=customer+segmentation+persona+development' }
+                    ],
+                    mistakes: ['❌Hanya demografi seperti "18-45 tahun" (terlalu luas, kekurangan ciri pembelian)', '❌Tiada pengutamaan segmen (strategi kemasukan tidak jelas)', '❌Tiada pengkuantitasian saiz segmen ("ramai orang" tidak mencukupi)', '❌Mengabaikan titik kesakitan yang berbeza di seluruh segmen (satu produk tidak akan memuaskan semua)', '❌Merancang transisi pelanggan yang hilang'],
+                    checklist: ['□Sekurang-kurangnya 3 segmen pelanggan yang berbeza', '□Setiap segmen mempunyai saiz nombor dan data perbelanjaan', '□Titik kesakitan berbeza di seluruh segmen', '□Urutan kemasukan Tahun 1 adalah jelas', '□Perwakilan visual (carta pai atau jadual)', '□Strategi kemasukan khusus untuk setiap segmen']
+                },
+                A5: {
+                    title: 'Analisis Persaingan',
+                    what: 'Siapa dalam pasaran melakukan kerja yang sama dan mengapa anda akan menang',
+                    why: '"Tiada persaingan" adalah bendera merah terbesar. Hakim perlu melihat pemahaman yang jelas tentang landskap persaingan dan strategi pertahanan anda.',
+                    how: 'Pesaing langsung (≥3) + pengganti tidak langsung (≥2) + risiko kemasukan syarikat besar → jadual perbandingan ciri → analisis parit',
+                    template: 'Analisis persaingan:\nPesaing langsung: [Nama Pesaing 1] - [kelebihan utama], tetapi kurang [kelebihan kami 1]; [Nama Pesaing 2] - [kelebihan utama], tetapi harga lebih mahal/UX buruk; [Nama Pesaing 3] - [kelebihan utama], tetapi tidak menyokong [ciri].\nPengganti tidak langsung: pelanggan boleh memilih [pengganti 1] (kos $[jumlah], tetapi kurang berkesan di [kelebihan kami]) atau [pengganti 2] (tetapi memerlukan [kos/masa tambahan]).\nParit kami: [teknologi/jenama/kesan rangkaian/kos penukaran/kelebihan skala], dijangka melindungi kelebihan persaingan kami selama [jangka masa].',
+                    videos: [
+                        { title: 'Analisis Persaingan Porter Five Forces', channel: '@strategicmgmt', description: 'Kerangka Daya Lima Porter lengkap: menganalisis landskap persaingan secara sistematik', link: 'https://youtube.com/results?search_query=Porter+five+forces+competitive+analysis' }
+                    ],
+                    mistakes: ['❌"Kami tidak mempunyai pesaing" (bendera merah besar)', '❌Hanya menyenaraikan nama tanpa perbandingan (mustahil untuk melihat kelebihan anda)', '❌Mengabaikan pengganti (pelanggan boleh menggunakan kaedah tradisional—itu "persaingan")', '❌Parit yang tidak jelas atau lemah', '❌Memandang rendah ancaman syarikat besar (mereka mempunyai wang dan orang)'],
+                    checklist: ['□≥3 pesaing langsung + ≥2 pengganti tidak langsung', '□Jadual perbandingan terperinci', '□Kemungkinan kemasukan syarikat besar dinilai', '□Sumber parit yang jelas', '□Parit mampan sekurang-kurangnya 3 tahun', '□Strategi khusus untuk menangani pesaing utama']
+                },
+                A6: {
+                    title: 'Strategi Pemasaran',
+                    what: 'Bagaimana pelanggan mengetahui tentang anda dan membeli produk anda',
+                    why: 'Walaupun produk yang hebat gagal tanpa kesedaran. Hakim perlu melihat logik perolehan pelanggan yang jelas, kos yang munasabah, dan kebolehskalaan.',
+                    how: 'Pilih saluran 2-3 utama → bajet + CAC per saluran → pengiraan LTV → sahkan LTV:CAC ≥ 3:1 → tetapkan KPI',
+                    template: 'Rancangan pemasaran:\nSaluran 1 [Nama Saluran]: Sasaran [segmen pelanggan], bajet Tahun 1 $[jumlah], sasaran [bilangan] pelanggan baru, CAC jangkaan $[jumlah], kadar penukaran jangkaan [peratusan]%.\nSaluran 2 [Nama Saluran]: Sasaran [segmen pelanggan], bajet Tahun 1 $[jumlah], sasaran [bilangan] pelanggan baru, CAC jangkaan $[jumlah], kadar penukaran jangkaan [peratusan]%.\nPengiraan LTV: purata keuntungan pelanggan bulanan $[jumlah] × bulan retensi purata [bilangan] = $[LTV].\nNisbah LTV:CAC = [nisbah]:1, memenuhi metrik sihat (≥3:1).',
+                    videos: [
+                        { title: 'Metrik CAC dan LTV untuk Startup', channel: '@sequoia', description: 'Cara mengira kos perolehan pelanggan dan nilai seumur hidup, memahami pertumbuhan sihat', link: 'https://youtube.com/results?search_query=CAC+LTV+startup+metrics' }
+                    ],
+                    mistakes: ['❌"Gunakan semua saluran" (sumber tersebar, tiada fokus)', '❌Mengandaikan CAC=0 (tidak realistik)', '❌Hanya membincangkan perolehan, mengabaikan retensi', '❌Pengiraan LTV tidak menolak kos', '❌Pemilihan saluran tidak selaras dengan audiens (B2B di TikTok?)'],
+                    checklist: ['□Saluran 2-3 utama jelas ditakrifkan', '□Jumlah bajet untuk setiap saluran', '□CAC dikira', '□LTV dikira', '□LTV:CAC ≥ 3:1', '□Andaian kadar retensi dan penukaran disediakan', '□KPI Tahun 1 yang jelas bagi setiap saluran']
+                },
+                A7: {
+                    title: 'Rancangan Operasi',
+                    what: 'Tindakan langkah demi langkah dari sekarang hingga Tahun 3',
+                    why: 'Hakim perlu melihat pencapaian yang jelas, garis masa yang realistik, perancangan sumber yang mencukupi.',
+                    how: 'Rancangan tindakan bulanan/suku tahunan Tahun 1 → garis masa pengambilan pasukan → rantai bekalan/perkongsian → logik penskalaan Tahun 2-3 → penjejakan KPI',
+                    template: 'Pencapaian operasi Tahun 1:\nK1 [bulan]: [pencapaian 1 - cth, selesaikan MVP], Pemilik [nama], Bajet $[jumlah].\nK2 [bulan]: [pencapaian 2 - cth, pengesahan pengguna], Pemilik [nama], Bajet $[jumlah].\nK3 [bulan]: [pencapaian 3 - cth, pelancaran percubaan], Pemilik [nama], Bajet $[jumlah].\nK4 [bulan]: [pencapaian 4 - cth, capai sasaran hasil], Pemilik [nama], Bajet $[jumlah].\nPengambilan pasukan: [garis masa] ambil [jawatan], [garis masa] ambil [jawatan].',
+                    videos: [
+                        { title: 'Pengurusan Projek dan Carta Gantt', channel: '@projectmanagementacademy', description: 'Mencipta Carta Gantt praktikal untuk perancangan projek kompleks dengan kebergantungan masa', link: 'https://youtube.com/results?search_query=gantt+chart+project+planning+startup' }
+                    ],
+                    mistakes: ['❌"Masuki 10 pasaran dalam Tahun 1" (tidak realistik)', '❌Terlalu banyak atau pencapaian kabur ("siapkan pemasaran" bukan pencapaian)', '❌Tiada keperluan sumber dinyatakan', '❌Mengabaikan garis masa rantai bekalan (perlengkapan alat mengambil masa 6 bulan)', '❌Analisis laluan kritikal yang hilang'],
+                    checklist: ['□Pencapaian Tahun 1 yang 5-8 yang jelas', '□Setiap pencapaian mempunyai hasil + pemilik + bajet', '□Carta Gantt atau garis masa disertakan', '□Garis masa pengambilan pasukan hadir', '□Garis masa rantai bekalan/perkongsian dipertimbangkan', '□Strategi penskalaan Tahun 2-3 yang jelas', '□Jadual penjejakan KPI disertakan']
+                },
+                A8: {
+                    title: 'Pengurusan Risiko',
+                    what: 'Apa yang boleh salah dan bagaimana anda akan bertindak balas',
+                    why: 'Tiada rancangan yang sempurna. Hakim perlu melihat kesedaran risiko yang jelas dan strategi tindak balas, bukan keyakinan diri yang palsu.',
+                    how: 'Kenal pasti 5+ risiko (pasaran/teknologi/operasi/kewangan/kawal selia) → matriks kemungkinan × kesan → setiap risiko mempunyai strategi + Rancangan B',
+                    template: 'Matriks pengurusan risiko:\nRisiko 1 [penerangan risiko khusus]: Kemungkinan [Tinggi/Sederhana/Rendah], Kesan [Tinggi/Sederhana/Rendah], Strategi [tindak balas khusus], Rancangan B [rancangan sandaran].\nRisiko 2 [penerangan risiko khusus]: Kemungkinan [Tinggi/Sederhana/Rendah], Kesan [Tinggi/Sederhana/Rendah], Strategi [tindak balas khusus], Rancangan B [rancangan sandaran].\nRisiko 3 [penerangan risiko khusus]: Kemungkinan [Tinggi/Sederhana/Rendah], Kesan [Tinggi/Sederhana/Rendah], Strategi [tindak balas khusus], Rancangan B [rancangan sandaran].\n[Setiap item risiko tinggi harus mempunyai metrik pemantauan dan pencetus yang jelas]',
+                    videos: [
+                        { title: 'Kerangka Pengurusan Risiko', channel: '@projectmanagementacademy', description: 'Menggunakan matriks risiko untuk menilai dan menguruskan pelbagai risiko projek', link: 'https://youtube.com/results?search_query=risk+management+matrix+startups' }
+                    ],
+                    mistakes: ['❌Hanya menyenaraikan risiko tanpa strategi (tidak profesional)'],
+                    checklist: ['□5+ risiko dikenal pasti', '□Keutamaan ditunjukkan dalam format matriks', '□Risiko tinggi mempunyai strategi konkrit', '□2-3 risiko mempunyai Rancangan B', '□Metrik pemantauan dan pencetus ditakrifkan', '□Pelbagai dimensi diliputi (risiko kawal selia/teknologi/pasaran/kewangan)']
+                },
+                A9: {
+                    title: 'Strategi Pendanaan',
+                    what: 'Berapa banyak wang, bagaimana anda akan menggunakannya, bila anda memerlukan Siri A',
+                    why: 'Jumlah pendanaan yang salah dan peruntukan secara langsung memberi kesan kepada kejayaan pengumpulan dana. Hakim perlu melihat perbelanjaan yang bijak dan laluan pulangan yang jelas.',
+                    how: 'Kirakan perbelanjaan unjuran Tahun 1 → tambah kontingensi 20-30% → peruntuk merentas 5 kategori (orang, teknologi, pemasaran, operasi, lain) → terangkan pencapaian pendanaan',
+                    template: 'Keperluan pendanaan Tahun 1 keseluruhan: $[jumlah]\nPeruntukan:\n- Kakitangan (gaji + faedah): $[jumlah] ([peratusan]%), [bilangan] pengambilan\n- Pembangunan produk (teknologi + kejuruteraan): $[jumlah] ([peratusan]%)\n- Pemasaran & Jualan: $[jumlah] ([peratusan]%)\n- Operasi (pejabat/peralatan/undang-undang): $[jumlah] ([peratusan]%)\n- Kontingensi & Lain: $[jumlah] ([peratusan]%)\nPencapaian pendanaan: Luncurkan Siri A semasa mencapai [metrik], keperluan unjuran $[jumlah] untuk pusingan seterusnya.',
+                    videos: [
+                        { title: 'Pendanaan Startup 101', channel: '@y_combinator', description: 'Paul Graham menerangkan peringkat pendanaan startup dan cara mengira keperluan pendanaan', link: 'https://youtube.com/results?search_query=startup+funding+seed+series+A' }
+                    ],
+                    mistakes: ['❌Jumlah pendanaan kelihatan sewenang-wenang (tiada logik pengiraan yang jelas)', '❌Tiada bajet kontingensi (landasan terlalu ketat)', '❌Peruntukan tidak realistik (kakitangan hanya 5%?)', '❌Tiada pelaporan kemajuan penggunaan pendanaan', '❌Rancangan pendanaan Siri A yang hilang'],
+                    checklist: ['□Jumlah pendanaan mempunyai logik pengiraan terperinci', '□Kategori peruntukan 5 yang jelas', '□Kontingensi 20-30% disertakan', '□Landasan ≥15 bulan', '□Menerangkan bagaimana kemajuan hasil Tahun 1 mengurangkan kadar pembakaran', '□Pencapaian pendanaan Siri A yang jelas']
+                },
+                A10: {
+                    title: 'Pasukan',
+                    what: 'Latar belakang pengasas dan ahli pasukan utama, pengalaman, dan peranan',
+                    why: 'Pelabur melabur dalam pasukan. Pasukan impian 10 orang mengatasi pasukan 100 orang yang sederhana.',
+                    how: 'Satu kad per pengasas (pengalaman + relevan dengan projek) + pendorongan penasihat/pelabur 1-2 (pilihan)',
+                    template: '[Nama Pengasas 1]\nLatar belakang: [pendidikan + sejarah kerja, 2-3 ayat]\nMengapa sesuai: [relevan pengalaman khusus dengan produk]\nPeranan: [tanggungjawab khusus]\n\n[Nama Pengasas 2]\nLatar belakang: [pendidikan + sejarah kerja, 2-3 ayat]\nMengapa sesuai: [relevan pengalaman khusus dengan produk]\nPeranan: [tanggungjawab khusus]\n\n[Pilihan] Pendorongan penasihat/pelabur: [nama + jawatan/syarikat]',
+                    videos: [
+                        { title: 'Membina Pasukan Yang Betul Untuk Startup Anda', channel: '@ycombinator', description: 'Penilaian Y Combinator terhadap kekuatan pasukan dan kemahiran pelengkap', link: 'https://youtube.com/results?search_query=startup+team+building+Y+Combinator' }
+                    ],
+                    mistakes: ['❌Penerangan pengasas berbunyi seperti resume (terlalu panjang)', '❌Tidak menjelaskan dengan jelas mengapa mereka sesuai (logik hilang)', '❌Saiz pasukan kelihatan terlalu besar untuk Tahun 1 (10+ orang)', '❌Kekurangan latar belakang pelbagai (semua jurutera atau semua pemasaran)'],
+                    checklist: ['□Setiap pengasas mempunyai ringkasan latar belakang yang jelas', '□Penjelasan yang jelas tentang mengapa setiap orang sesuai (pengalaman khusus)', '□Pembahagian peranan yang jelas (siapa yang melakukan teknologi, siapa yang melakukan pemasaran)', '□Saiz pasukan selaras dengan jumlah pendanaan', '□Pendorongan penasihat atau pelabur peringkat tinggi (pilihan tetapi berharga)']
+                },
+                A11: {
+                    title: 'Unjuran Kewangan',
+                    what: 'Anggaran hasil, kos, dan keuntungan untuk 3-5 tahun seterusnya',
+                    why: 'Hakim menggunakan unjuran untuk menilai potensi pasaran, ekonomi unit, dan gandaan pulangan. Nombor mesti didorong oleh data, bukan spekulasi.',
+                    how: 'Unjuran bulan demi bulan Tahun 1 → suku tahunan Tahun 2-3 → P&L (penyata pendapatan) + penyata aliran tunai + analisis sensitiviti',
+                    template: 'Ramalan hasil Tahun 1 (bulanan):\nAndaian asas:\n- [bilangan] pelanggan baru/bulan, [peratusan]% pertumbuhan kompaun tahunan\n- Nilai pelanggan purata $[jumlah], [kekerapan] pembelian/tahun\n- Kadar retensi pelanggan [peratusan]%\n\nRingkasan penyata pendapatan:\nTahun 1: Hasil $[jumlah], COGS $[jumlah], Keuntungan kotor $[jumlah] ([margin]%), Perbelanjaan operasi $[jumlah], Pendapatan bersih $[jumlah].\nTahun 2: Hasil $[jumlah], Keuntungan kotor $[jumlah] ([margin]%), Pendapatan bersih $[jumlah].\nTahun 3: Hasil $[jumlah], Keuntungan kotor $[jumlah] ([margin]%), Pendapatan bersih $[jumlah].',
+                    videos: [
+                        { title: 'Pemodelan Kewangan untuk Startup', channel: '@corporatefinanceinstitute', description: 'Tutorial model kewangan lengkap: membina ramalan hasil dan kos yang realistik', link: 'https://youtube.com/results?search_query=financial+modeling+startups+excel' }
+                    ],
+                    mistakes: ['❌Hasil Tahun 1 kelihatan rawak ("lebih kurang 1 juta")', '❌Margin kasar jelas melembung (produk pertanian menuntut 80%)', '❌Hanya P&L, tiada aliran tunai', '❌Tiada andaian asas (mengapa nombor ini?)', '❌Tiada analisis sensitiviti (senario kegagalan hilang)'],
+                    checklist: ['□Andaian asas yang jelas (bilangan pelanggan, CAC, kadar retensi)', '□Margin kasar selaras dengan penanda aras industri', '□P&L merangkumi hasil, kos, keuntungan kasar, perbelanjaan, pendapatan bersih', '□Penyata aliran tunai disertakan (sering lebih kritikal daripada pendapatan bersih)', '□Analisis 3 senario (optimistik/normal/pesimistik)', '□Tahun 1 terperinci (bulanan), Tahun 2-3 boleh suku tahunan']
+                },
+                A12: {
+                    title: 'Model Perniagaan',
+                    what: 'Dari mana wang datang, ke mana ia mengalir, bagaimana keberlanjutan dipastikan',
+                    why: 'Walaupun produk yang hebat gagal dengan model perniagaan yang salah. Hakim perlu melihat aliran hasil yang jelas, struktur kos, dan ekonomi unit.',
+                    how: 'Kanvas Model Perniagaan (9 kotak) + tiga aliran hasil + pengesahan ekonomi unit',
+                    template: 'Model perniagaan:\nProposisi nilai asas: [nilai asas produk, 1 ayat]\nSegmen pelanggan: [segmen utama, 3-4]\nSumber hasil:\n1. [Nama sumber hasil 1]: [model penetapan harga], unjuran Tahun 1 $[jumlah]\n2. [Nama sumber hasil 2]: [model penetapan harga], unjuran Tahun 1 $[jumlah]\nSumber utama: [bakat/teknologi/perkongsian]\nAktiviti utama: [operasi harian asas]\nStruktur kos: Kos tetap $[jumlah]/bulan, Kos berubah [peratusan]%\nEkonomi unit: Bagi setiap hasil $1, kos $[jumlah], keuntungan bersih $[jumlah]',
+                    videos: [
+                        { title: 'Kanvas Model Perniagaan Dijelaskan', channel: '@strategyzer', description: 'Kanvas Model Perniagaan Osterwalder untuk mensistemkan pemikiran model perniagaan', link: 'https://youtube.com/results?search_query=business+model+canvas+strategyzer' }
+                    ],
+                    mistakes: ['❌Model perniagaan terlalu kompleks (3+ sumber hasil sukar dikekalkan)', '❌Model hasil tidak selaras dengan audiens (B2B sanggup membayar bulanan?)', '❌Tiada pengesahan ekonomi unit', '❌Struktur kos tidak realistik (memandang rendah kos orang)'],
+                    checklist: ['□Sumber hasil utama 1-2 yang jelas', '□Strategi penetapan harga yang munasabah dan wajar', '□Ekonomi unit sihat (margin kasar >40%)', '°Struktur kos terperinci (item orang/teknologi/pemasaran)', '□Model perniagaan mampan (tidak memerlukan pendanaan berterusan)']
+                },
+                A13: {
+                    title: 'Kesan Sosial',
+                    what: 'Kesan positif yang dihasilkan produk anda untuk masyarakat/persekitaran',
+                    why: 'Pelabur generasi baru dan pengguna peduli dengan ESG. Kesan sosial yang jelas meningkatkan nilai jenama.',
+                    how: 'Takrifkan matlamat sosial → kuantifikasi metrik → tetapkan sasaran tahunan → terangkan visi jangka panjang',
+                    template: 'Visi kesan sosial: [visi 1-ayat untuk masyarakat]\nMetrik terkuantifikasi:\n- Pada akhir Tahun 1, kami merancang [metrik khusus], memberi kesan [bilangan] orang/komuniti\n- Sasaran Tahun 3: [metrik sosial lanjut]\nKaedah pelaksanaan: [tindakan ESG khusus]\nContoh: program kitar semula alam sekitar, inisiatif latihan pendidikan, perkongsian komuniti, dll.',
+                    videos: [
+                        { title: 'Perusahaan Sosial dan Pengukuran Kesan', channel: '@skollorg', description: 'Yayasan Skoll: mengukur dan menyampaikan kesan sosial', link: 'https://youtube.com/results?search_query=social+impact+measurement+startups' }
+                    ],
+                    mistakes: ['❌Kesan sosial terlalu kabur ("buat dunia lebih baik")', '❌Tiada metrik terkuantifikasi', '❌Matlamat sosial tidak berkaitan dengan perniagaan'],
+                    checklist: ['□Matlamat sosial yang jelas', '□Metrik kesan terkuantifikasi', '□Rancangan pelaksanaan Tahun 1 yang konkrit']
+                },
+                A14: {
+                    title: 'Kajian Kes & Kejuruteraan Terbalik',
+                    what: 'Menganalisis corak pasukan pemenang MEC yang telah dimuktamadkan',
+                    why: 'Corak kejayaan pembelajaran, mengelakkan perangkap kegagalan.',
+                    how: 'Pilih 3 pasukan pemenang anugerah → analisis struktur BP → ekstrak kerangka yang boleh digunakan → gunakan pada BP anda',
+                    template: 'Analisis kes: [Nama Pasukan]\nWawasan pasaran: [bagaimana mereka menakrifkan pasaran]\nProposisi nilai: [UVP mereka]\nKelebihan pasukan: [mengapa pasukan mereka kuat]\nSorotan kewangan: [ekonomi unit mereka]\nPengajaran kami: [3 poin yang boleh digunakan untuk BP kami]',
+                    videos: [
+                        { title: 'Analisis Kajian Kes Startup', channel: '@ycombinator', description: 'Menganalisis kes kejayaan dan kegagalan startup, memahami perbezaannya', link: 'https://youtube.com/results?search_query=startup+case+study+analysis' }
+                    ],
+                    mistakes: ['❌Secara langsung menyalin kerangka kerja BP pasukan lain (perlu memahami logik)', '❌Memilih kajian kes yang salah (industri yang sama sekali berbeza)'],
+                    checklist: ['□Memilih 3 pasukan dengan model perniagaan yang berbeza', '□Menganalisis setiap bahagian BP secara terperinci', '□Ekstrak kerangka yang boleh digunakan', '□Gunakan pada BP sendiri']
+                },
+                // MODULE B - FINANCIAL MODELING
+                B1: {
+                    title: 'Penyata Pendapatan & Struktur Kos',
+                    what: 'Memahami hubungan antara hasil, kos, keuntungan',
+                    why: 'Hakim mula-mula meneliti ekonomi unit. Struktur kos yang salah secara langsung memberi kesan kepada pendanaan dan penilaian.',
+                    how: 'Kategorikan kos (tetap vs berubah) → kira keuntungan kasar → anggarkan perbelanjaan operasi → bina model P&L bulanan',
+                    template: 'P&L bulanan Tahun 1:\nHasil:\n- [Produk/Layanan 1]: [pelanggan bulanan] × $[nilai pelanggan] = $[hasil bulanan 1]\n- [Produk/Layanan 2]: [pelanggan bulanan] × $[nilai pelanggan] = $[hasil bulanan 2]\n- Jumlah hasil: $[jumlah]\n\nKos:\n- COGS (berubah): Hasil × [peratusan]% = $[COGS]\n- Keuntungan kasar: $[hasil] - $[COGS] = $[keuntungan kasar]\n- Margin kasar: [peratusan]%\n\nPerbelanjaan operasi (tetap):\n- Kakitangan: $[jumlah]/bulan\n- Teknologi/Infrastruktur: $[jumlah]/bulan\n- Pemasaran: $[jumlah]/bulan\n- Operasi lain: $[jumlah]/bulan\n- Jumlah perbelanjaan operasi: $[jumlah]/bulan\n\nPendapatan bersih: $[keuntungan kasar] - $[perbelanjaan operasi] = $[pendapatan bersih]\nTitik pulang modal (bulanan): Perlukan hasil $[jumlah]',
+                    videos: [
+                        { title: 'Memahami Penyata Kewangan', channel: '@corporatefinanceinstitute', description: 'Asas penyata kewangan: membaca dan memahami P&L, lembaran imbangan, aliran tunai', link: 'https://youtube.com/results?search_query=income+statement+P&L+tutorial' }
+                    ],
+                    mistakes: ['❌Tidak boleh membezakan kos tetap vs berubah', '❌Nombor kos kelihatan sewenang-wenang atau bulat', '❌Margin kasar tidak sepadan dengan penanda aras industri', '❌Mengabaikan ekonomi skala yang mengurangkan kos'],
+                    checklist: ['□Kos tetap dan berubah dipisahkan', '□Margin kasar disokong dan sepadan dengan industri', '□P&L terperinci bulanan (sekurang-kurangnya Tahun 1)', '□Titik pulang modal dikira', '□Ekonomi skala dicerminkan dalam unjuran kos']
+                },
+                B2: {
+                    title: 'Pengurusan Aliran Tunai',
+                    what: 'Mengapa syarikat menguntungkan muflis—kepentingan pemasaan tunai',
+                    why: 'Aliran tunai adalah darah kehidupan. Hakim secara khusus meneliti sama ada landasan mencukupi.',
+                    how: 'Bezakan pendapatan bersih vs aliran tunai → jejak belum terima/belum bayar → kira landasan tunai → kenal pasti jurang tunai',
+                    template: 'Ramalan aliran tunai Tahun 1:\nTunai awal (pendanaan): $[jumlah]\n\nAliran tunai bulanan:\n- Aliran tunai operasi: $[hasil] - $[perbelanjaan sebenar (mempertimbangkan belum terima/belum bayar)] = $[tunai bersih bulanan]\n- Aliran tunai pelaburan: $[perbelanjaan modal, cth peralatan]\n- Aliran tunai pembiayaan: $[pendanaan seterusnya]\n\nTunai terkumpul: $[tunai akhir] = permulaan + tunai bersih bulanan\n\nLandasan tunai bulanan: $[tunai akhir] ÷ $[kadar pembakaran bulanan] = [bilangan] bulan\nTitik risiko: [bulan yang paling ketat, keperluan unjuran $[jumlah]]',
+                    videos: [
+                        { title: 'Analisis Aliran Tunai untuk Startup', channel: '@cbinsights', description: 'Mengapa aliran tunai lebih penting daripada keuntungan—panduan pengurusan aliran tunai startup lengkap', link: 'https://youtube.com/results?search_query=startup+cash+flow+management' }
+                    ],
+                    mistakes: ['❌Mengelirukan keuntungan bersih dengan aliran tunai', '❌Tidak mempertimbangkan kelewatan belum terima', '❌Landasan kurang daripada 12 bulan', '❌Hanya unjuran tahunan (perlu penjejakan bulanan)'],
+                    checklist: ['□Jadual aliran tunai bulanan yang terperinci', '□Pemasaan belum terima/belum bayar dipertimbangkan', '□Landasan ≥15 bulan', '□Jurang tunai dikenal pasti dan penyelesaian dirancang', '□Analisis sensitiviti untuk kelewatan hasil/kenaikan perbelanjaan']
+                },
+                B3: {
+                    title: 'Ekonomi Pelanggan',
+                    what: 'Mengira kos pelanggan sebenar dan nilai',
+                    why: 'Memahami CAC dan LTV menentukan sama ada pertumbuhan adalah sihat.',
+                    how: 'Pengiraan CAC → pengiraan LTV → Tempoh Bayaran Balik → sahkan nisbah LTV:CAC',
+                    template: 'Ekonomi pelanggan Tahun 1:\n\nKos Perolehan Pelanggan (CAC):\n- Bajet pemasaran Tahun 1: $[jumlah]\n- Pelanggan baru unjuran: [bilangan]\n- CAC = $[bajet] ÷ [pelanggan] = $[CAC]\n\nNilai Seumur Hidup Pelanggan (LTV):\n- Keuntungan bulanan (keuntungan kasar - kos layanan langsung): $[jumlah]/bulan\n- Bulan retensi purata (berdasarkan kadar retensi): [bilangan] bulan\n- LTV = $[keuntungan bulanan] × [bulan] = $[LTV]\n\nTempoh Bayaran Balik (pemulihan CAC):\n- Tempoh pemulihan = $[CAC] ÷ $[keuntungan bulanan] = [bilangan] bulan\n- Sasaran: <12 bulan (ideal <6 bulan)\n\nNisbah LTV:CAC:\n- $[LTV] : $[CAC] = [nisbah]:1\n- Metrik sihat: ≥3:1',
+                    videos: [
+                        { title: 'Metrik SaaS: CAC dan LTV', channel: '@pacific_crest', description: 'David Skok mengajar mengira dan mengoptimumkan CAC dan LTV untuk SaaS', link: 'https://youtube.com/results?search_query=CAC+LTV+SaaS+metrics+calculation' }
+                    ],
+                    mistakes: ['❌CAC tinggi, LTV rendah (syarikat tidak boleh berkembang)', '❌Tempoh Bayaran Balik melebihi 18 bulan', '❌LTV:CAC <3:1', '❌Tidak mempertimbangkan kadar retensi (mengandaikan churn sifar)'],
+                    checklist: ['□Pengiraan CAC yang jelas', '□Pengiraan LTV disokong oleh data retensi', '□Tempoh Bayaran Balik <12 bulan', '□LTV:CAC ≥3:1', '□Pengiraan CAC/LTV yang berbeza bagi setiap segmen pelanggan']
+                },
+                B4: {
+                    title: 'Pendanaan & Asas Penilaian',
+                    what: 'Memahami penilaian, pencairan, gandaan pulangan pelaburan',
+                    why: 'Penilaian pintar mengelakkan perangkap pengumpulan dana. Hakim menggunakan metrik ini menilai pulangan pelaburan.',
+                    how: 'Penilaian pasca-wang vs pra-wang → pengiraan pencairan → gandaan pulangan pelaburan (MoIC) → perancangan pusingan pendanaan',
+                    template: 'Analisis penilaian pusingan benih:\nPenilaian pra-wang: $[jumlah]\nJumlah pendanaan: $[jumlah]\nPenilaian pasca-wang: $[Pra-wang] + $[Pendanaan] = $[Pasca-wang]\n\nPencairan:\n- Saham pengasas (pra-pendanaan): [peratusan]%\n- Saham pasca-pendanaan: [peratusan]% (= $Pendanaan ÷ $Pasca-wang)\n- Pemilikan pengasas baharu: [peratusan]% (berkurangan sebanyak [peratusan] pp)\n\nRancangan Siri A (18 bulan kemudian):\n- Penilaian jangkaan: $[jumlah] (berdasarkan [metrik pertumbuhan])\n- Jumlah pendanaan: $[jumlah]\n- Pencairan lanjut: [peratusan]%\n\nGandaan pulangan pelaburan (dengan anggapan keluar masa depan $[jumlah]):\n- Pulangan pelabur awal: $[keluar] × [pemilikan%] ÷ $[pelaburan] = [gandaan]x',
+                    videos: [
+                        { title: 'Kaedah Penilaian Startup', channel: '@ycombinator', description: 'Y Combinator: pendanaan benih, penilaian pasca-wang, pengiraan pencairan', link: 'https://youtube.com/results?search_query=startup+valuation+seed+funding' }
+                    ],
+                    mistakes: ['❌Mengelirukan pra-wang dan pasca-wang', '❌Penilaian tanpa justifikasi', '❌Tidak mempertimbangkan pencairan Siri A'],
+                    checklist: ['□Memahami perbezaan pra/pasca-wang', '□Penilaian mempunyai justifikasi yang munasabah (rakan sebaya, metrik pertumbuhan)', '□Pencairan saham dikira dengan jelas', '□Penilaian dan pendanaan Siri A dirancang']
+                },
+                B5: {
+                    title: 'Analisis Sensitiviti',
+                    what: 'Jika andaian pasaran berubah, adakah model kewangan masih berfungsi?',
+                    why: 'Hakim menilai kesedaran risiko pasaran. Analisis sensitiviti menunjukkan kedalaman pemikiran.',
+                    how: 'Kenal pasti pemboleh ubah utama (bilangan pelanggan, CAC, retensi) → bina 3 senario (optimistik/normal/pesimistik) → kira pendapatan bersih dan landasan bagi setiap',
+                    template: 'Analisis sensitiviti: Perubahan pendapatan bersih Tahun 1\n\nPemboleh ubah Utama 1 - Pelanggan baru tahunan:\n- Optimistik (+30%): [bilangan] → pendapatan bersih $[jumlah]\n- Normal: [bilangan] → pendapatan bersih $[jumlah]\n- Pesimistik (-30%): [bilangan] → pendapatan bersih $[jumlah]\n\nPemboleh ubah Utama 2 - Nilai pelanggan:\n- Optimistik (+20%): $[jumlah] → pendapatan bersih $[jumlah]\n- Normal: $[jumlah] → pendapatan bersih $[jumlah]\n- Pesimistik (-20%): $[jumlah] → pendapatan bersih $[jumlah]\n\nPemboleh ubah Utama 3 - Kadar retensi:\n- Optimistik (+10pp): [peratusan]% → pendapatan bersih $[jumlah]\n- Normal: [peratusan]% → pendapatan bersih $[jumlah]\n- Pesimistik (-10pp): [peratusan]% → pendapatan bersih $[jumlah]\n\nKes terburuk (semua pemboleh ubah pesimistik): pendapatan bersih $[jumlah], landasan [bilangan] bulan',
+                    videos: [
+                        { title: 'Analisis Sensitiviti di Excel', channel: '@excelisfun', description: 'Membina analisis sensitiviti dalam Excel, menilai kesan perubahan andaian pasaran', link: 'https://youtube.com/results?search_query=sensitivity+analysis+excel+financial+model' }
+                    ],
+                    mistakes: ['❌Tiada analisis sensitiviti (hakim fikir anda kekurangan kesedaran risiko)', '❌Senario optimistik terlalu optimistik (tidak realistik)', '❌Senario pesimistik tidak pesimistik cukup (risiko sebenar hilang)'],
+                    checklist: ['□Pemboleh ubah utama 3-5 dikenal pasti', '□Senario lapisan tiga optimistik/normal/pesimistik', '□Pendapatan bersih dan landasan dikira bagi setiap senario', '□Kes terburuk memastikan kemandirian syarikat (atau Rancangan B yang jelas)', '□Analisis sensitiviti selaras dengan bahagian pengurusan risiko']
+                },
+                B6: {
+                    title: 'Analisis Pulangan',
+                    what: 'Dari perspektif pelabur, berapa banyak gandaan yang boleh dikembalikan projek ini?',
+                    why: 'Pelabur menilai pelaburan dengan gandaan pulangan. Memahami perspektif pelabur membantu mengkomunikasikan nilai.',
+                    how: 'Unjurkan penilaian keluar Tahun 5-10 → kira gandaan pulangan → nilaikan pulangan terlaras risiko → bandingkan dengan projek industri',
+                    template: 'Analisis pulangan (berdasarkan pelaburan benih $[jumlah]):\n\nSenario 1 - Kejayaan (sederhana):\n- Penilaian Tahun 5: $[jumlah] (berdasarkan [pengganda pertumbuhan]x)\n- Andaian keluar: Pemerolehan Tahun 5 pada $[jumlah]\n- Gandaan pulangan: $[keluar] ÷ $[pendanaan] = [gandaan]x\n\nSenario 2 - Kejayaan besar (optimistik):\n- Penilaian Tahun 5: $[jumlah]\n- Andaian keluar: IPO Tahun 5 pada $[jumlah]\n- Gandaan pulangan: [gandaan]x\n\nSenario 3 - Kebarangkalian kegagalan:\n- Kebarangkalian kegagalan: [peratusan]%\n- Gandaan pulangan: 0.1x (pemulihan modal separa)\n\nGandaan pulangan jangkaan (berwajaran):\n= [kebarangkalian kejayaan]% × [gandaan]x + [kebarangkalian kegagalan]% × 0.1x = [gandaan jangkaan]x\n\nKadar pulangan pelabur (IRR): [peratusan]%',
+                    videos: [
+                        { title: 'Pulangan Modal Teroka dan IRR', channel: '@sequoia', description: 'Bagaimana pelabur VC menilai gandaan pulangan dan kadar pulangan dalaman', link: 'https://youtube.com/results?search_query=venture+capital+IRR+return+analysis' }
+                    ],
+                    mistakes: ['❌Penilaian keluar kekurangan justifikasi', '❌Mengabaikan kebarangkalian kegagalan (mengandaikan 100% kejayaan)', '❌Gandaan pulangan terlalu rendah (pelabur tidak berminat)'],
+                    checklist: ['□Andaian keluar yang jelas (pemerolehan/IPO)', '□Gandaan pulangan jangkaan dikira', '□Senario kegagalan dipertimbangkan', '□Pengiraan IRR jelas', '□Setanding dengan pulangan projek industri']
+                },
+                // MODULE C - PRESENTATION
+                C1: {
+                    title: 'Struktur Persembahan & Reka Bentuk Visual',
+                    what: 'Mengatur persembahan RP yang menarik selama 10-15 minit',
+                    why: 'Kesan pertama penting. Struktur buruk atau reka bentuk secara langsung memberi kesan kepada persepsi hakim.',
+                    how: 'Pembukaan (pengail 30 saat) → masalah (1 min) → penyelesaian (2 min) → pasaran (1 min) → model perniagaan (1 min) → pasukan (1 min) → kewangan (1 min) → pendanaan (30 saat) → Soal Jawab',
+                    template: 'Garis masa persembahan (12 minit):\n0:00-0:30 - Pembukaan: perkenalkan diri, nama produk, takrifan satu ayat (PENGAIL!)\n0:30-1:30 - Masalah: cerita latar + data titik kesakitan + relevansi masa\n1:30-3:30 - Penyelesaian: demo produk (video atau langsung) + ciri-ciri asas\n3:30-4:30 - Peluang pasaran: TAM/SAM + arah aliran pertumbuhan + Mengapa Sekarang\n4:30-5:30 - Model perniagaan: segmen pelanggan + penetapan harga + model hasil\n5:30-6:30 - Pasukan: pengenalan pengasas + mengapa anda boleh melaksanakan\n6:30-7:30 - Kewangan: hasil Tahun 1-3 + pulang modal + keperluan pendanaan\n7:30-8:00 - Sorotan pendanaan: mengapa melabur dalam anda\n8:00-12:00 - Soal Jawab: bersedia untuk soalan biasa',
+                    videos: [
+                        { title: 'Bagaimana Memberikan Padang Besar', channel: '@ycombinator', description: 'Paul Graham: menyampaikan padang yang mengesankan kepada VC', link: 'https://youtube.com/results?search_query=how+to+pitch+startup+VC+Paul+Graham' },
+                        { title: 'Amalan Terbaik Reka Bentuk Persembahan', channel: '@slidebean', description: 'Prinsip reka bentuk: menjadikan maklumat kompleks secara visual mudah', link: 'https://youtube.com/results?search_query=pitch+deck+design+slidebean' },
+                        { title: 'Kevin Hale - Bagaimana Padang Startup Anda', channel: 'Y Combinator', description: 'Kevin Hale mengajar mereka bentuk persembahan yang didorong cerita', link: 'https://www.youtube.com/watch?v=17XZGUX_9iM' }
+                    ],
+                    mistakes: ['❌Slaid yang sesak (lebih daripada 3 poin bagi setiap slaid)', '❌Masa tidak tepat (melebihi 12 minit)', '❌Tiada demo produk (konsep sahaja)', '❌Reka bentuk tidak konsisten (rupa tidak profesional)'],
+                    checklist: ['□Peruntukan masa yang jelas', '□Maksimum 3 poin utama bagi setiap slaid', '□Demo produk disertakan (video atau langsung)', '□Reka bentuk profesional bersatu', '□Warna dan fon yang boleh dibaca', '□Lengkuk naratif yang jelas (pembukaan → tengah → penutupan)']
+                },
+                C2: {
+                    title: 'Kemahiran Soal Jawab',
+                    what: 'Bertindak balas kepada soalan sukar hakim',
+                    why: 'Persembahan ialah 60%; Soal Jawab menentukan kepercayaan akhir. Jawapan yang disediakan bubarkan keraguan hakim.',
+                    how: 'Ramalan soalan biasa → sediakan versi jawapan 3 (30 saat / 2 min / 5 min) → latih tindak balas yang tenang → akui yang tidak diketahui daripada meneka',
+                    template: 'Soalan biasa dan jawapan sampel:\n\nS1: "Mengapa sekarang?"\nJ: "Kerana [teknologi matang/kebiasaan pengguna berubah/kawal selia berubah], membolehkan [peluang]. Tiga tahun lalu [faktor utama] hilang. Lima tahun dari sekarang [pesaing] akan tiba."\n\nS2: "Apakah kelebihan persaingan anda?"\nJ: "Parit kami ialah [teknologi/kesan rangkaian/jenama/kelebihan penggerak pertama], khususnya [pembezaan konkrit]. Kelebihan ini melindungi kami selama [jangka masa]."\n\nS3: "Bagaimana anda mengira pendanaan?"\nJ: "Berdasarkan [rancangan operasi] Tahun 1, kami memerlukan $[jumlah] untuk [orang/teknologi/pemasaran], ditambah kontingensi 20%. Ini memberi kami [bulan] landasan untuk mencapai [pencapaian]."\n\nS4: "Bagaimana jika pendanaan ditangguhkan?"\nJ: "Rancangan B: [strategi pengurangan kos/pecutan hasil/pengoptimuman aliran tunai], memanjangkan landasan kepada [bulan]."\n\nS5: "Bagaimana anda tahu pelanggan benar-benar mahu ini?"\nJ: "Kami [kaedah pengesahan pelanggan], mengumpul maklum balas [bilangan] pelanggan berpotensi, dengan [peratusan]% sanggup membayar."',
+                    videos: [
+                        { title: 'Mengendalikan Soalan VC yang Sukar', channel: '@ycombinator', description: 'Dengan tenang dan jujur menjawab soalan VC yang sukar tanpa defensif atau panik', link: 'https://youtube.com/results?search_query=VC+Q&A+pitch+tough+questions' }
+                    ],
+                    mistakes: ['❌Terkunci membawa kepada stammering (tidak profesional)', '❌Membuat jawapan (kredibiliti musnah jika tertangkap)', '❌Menjadi defensif (hakim fikir anda menyembunyikan sesuatu)', '❌Jawapan terlalu panjang (hakim berhenti mendengar)'],
+                    checklist: ['□Mengantisipasi 10+ soalan biasa', '□Setiap soalan mempunyai versi jawapan 3 (30 saat/2 min/5 min)', '□Latihan penyampaian yang tenang dan terdiri', '□Jawapan disokong oleh data (bukan perasaan)', '□Jawapan "Saya tidak tahu tetapi akan susulan" disediakan']
+                },
+                C3: {
+                    title: 'Penceritaan',
+                    what: 'Menggerakkan hakim melalui cerita daripada hanya data',
+                    why: 'Hakim melihat 100 RP; hanya cerita yang berkesan ingat. Cerita mencipta sambungan emosi, menjadikan projek yang tidak terlupakan.',
+                    how: 'Cerita pembukaan (mengapa anda mendirikan ini) → cerita pelanggan (titik kesakitan khusus dan transformasi) → cerita visi (kesan dunia Tahun 5)',
+                    template: 'Struktur cerita:\n\nCerita pembukaan: "[Pengalaman peribadi atau pemerhatian], saya menyedari [masalah mendalam]. [Contoh khusus] menunjukkan bagaimana ini mempengaruhi [audiens]. Jadi saya [mendirikan ini/merakit pasukan] untuk menyelesaikannya."\n\nCerita pelanggan: "[Nama/peranan pelanggan] pernah menghadapi [titik kesakitan khusus], membawa kepada [akibat konkrit]. Selepas menggunakan [produk] kami, [perubahan khusus], mencapai [hasil]."\n\nCerita visi: "Bayangkan Tahun 5, apabila [produk] digunakan oleh [bilangan] orang/syarikat, dunia [transformasi]. Ini bukan hanya kejayaan perniagaan, tetapi [kesan sosial]."',
+                    videos: [
+                        { title: 'Seni Bercerita dalam Padang', channel: '@ycombinator', description: 'Menggunakan cerita bukan data untuk meyakinkan pelabur dan pelanggan', link: 'https://youtube.com/results?search_query=storytelling+pitch+startup+emotional+connection' }
+                    ],
+                    mistakes: ['❌Cerita terlalu panjang (membazirkan masa)', '❌Cerita tidak berkaitan dengan RP (mengelirukan audiens)', '❌Cerita terlalu fiksyen (tidak dipercayai)'],
+                    checklist: ['□Benang cerita 3 yang jelas (pembukaan/pelanggan/visi)', '□Cerita bersepadu dengan data', '□Cerita mencetuskan resonansi emosi', '□Tempoh cerita di bawah 2 minit']
+                },
+                C4: {
+                    title: 'Bahasa Badan & Kemahiran Vokal',
+                    what: 'Bagaimana anda mengatakannya penting seperti apa yang anda katakan',
+                    why: 'Hakim menyerap kedua-dua kandungan dan penghantaran. Ekspresi yang yakin meningkatkan kredibiliti sebanyak 50%.',
+                    how: 'Hubungan mata → postur → isyarat → kelajuan pertuturan → kelantangan → jeda',
+                    template: 'Senarai semak bahasa badan:\n□ Hubungan mata: Putar di antara hakim (jangan menatap satu atau memandang jauh)\n□ Postur: Berdiri tegak, kaki stabil (elak berayun atau bersandar)\n□ Isyarat: Menunjuk semula jadi pada slaid, menekankan poin utama (elak poket atau melambai liar)\n□ Kelajuan pertuturan: Kelajuan pertuturan biasa, jangan pecutan daripada saraf\n□ Kelantangan: Jelas dan menonjol (baris belakang boleh mendengar; gunakan mikrofon)\n□ Jeda: Jeda 0.5 saat sebelum poin utama untuk penyerapan hakim\n□ Ekspresi muka: Tunjukkan antusiasme untuk produk anda (jangan kelihatan kosong)',
+                    videos: [
+                        { title: 'Bahasa Badan untuk Pembicara Awam', channel: '@ted', description: 'Pembicara TED berkongsi teknik bahasa badan untuk mengukuhkan kesan persembahan', link: 'https://youtube.com/results?search_query=body+language+public+speaking+confidence' }
+                    ],
+                    mistakes: ['❌Membaca slaid (memandang jauh dari hakim)', '❌Tangan dikepit (menunjukkan saraf)', '❌Bercakap terlalu cepat (hakim tidak dapat mengikuti)', '❌Tiada jeda (pertuturan berterusan, tiada penyerapan)'],
+                    checklist: ['□Persembahan lengkap dipraktikkan 5+ kali', '□Dirakam sendiri untuk menyemak bahasa badan', '□Corak hubungan mata semula jadi', '□Postur profesional stabil', '□Kelajuan jelas dan kelantangan', '□Ekspresi muka menunjukkan antusiasme']
+                },
+                C5: {
+                    title: 'Pengendalian Kejadian Masa Ini',
+                    what: 'Slaid ranap, hakim mengganggu, anda berlari berjalan—sekarang apa?',
+                    why: 'Sempurna jarang berlaku. Tindak balas krisis profesional menunjukkan anda mengawal.',
+                    how: 'Mempunyai rancangan sandaran → tetap tenang → sesuai dengan fleksibel → buat hakim rasa anda menguruskan',
+                    template: 'Kecemasan biasa dan tindak balas:\n\nSituasi 1 - Kegagalan slaid: "Tiada masalah, saya boleh gunakan [penerangan lisan/sandaran] untuk menyelesaikan cerita." Jangan panik; hanya naratifkan dan isyarat untuk terus.\n\nSituasi 2 - Hakim mengganggu: "Soalan yang hebat, biar saya jawab itu, kemudian kembali kepada [poin asal]." Tunjukkan anda mendengar tetapi kekalkan aliran naratif.\n\nSituasi 3 - Masa berlari lebih: "Diberi masa yang terhad, biar saya lompat kepada [poin teras], kami boleh dalami aspek lain dalam Soal Jawab." Awal pacing; jangan secara canggung mengakui terlebih.\n\nSituasi 4 - Hakim kelihatan tidak berminat: Tambahkan interaksi: "Adakah anda sangat berminat dengan [topik yang disebut sebelumnya]?" Alih perhatian ke fokus mereka.',
+                    videos: [
+                        { title: 'Pengurusan Krisis dalam Persembahan', channel: '@toastmasters', description: 'Menguruskan kecemasan persembahan dan kegagalan teknikal dengan anggun', link: 'https://youtube.com/results?search_query=presentation+crisis+management+technical+failure' }
+                    ],
+                    mistakes: ['❌Panik semasa kecemasan (hakim kehilangan keyakinan)', '❌Bergantung sepenuhnya pada slaid (tidak boleh hadir secara bebas)', '❌Berhenti selepas gangguan (sepatutnya terus memimpin)', '❌Secara canggung mengakui masalah'],
+                    checklist: ['□Sandaran slaid (USB + telefon + awan)', '□Boleh bercerita tanpa slaid', '□Pengendalian amaran gangguan dan jeda dipraktikkan', '□Tindak balas kawalan masa sedia', '□Kesedaran adalah pengurusan krisis terbaik']
+                },
+                // MODULE D - VIDEO
+                D1: {
+                    title: 'Perancangan Video Komersial',
+                    what: 'Unsur asas dan struktur naratif untuk video perniagaan',
+                    why: 'Video 30 saat mengkomunikasikan proposisi nilai kompleks. Video kini standard dalam persembahan pengumpulan dana.',
+                    how: 'Takrifkan matlamat (siapa menonton, tindak balas yang diingini) → kerangka cerita (masalah-penyelesaian-hasil) → unsur visual → voiceover/muzik',
+                    template: 'Rancangan video komersial (versi 30 saat):\n\nAudiens sasaran: [orang khusus]\nPesanan asas: "[proposisi nilai produk satu ayat]"\n\nRaian adegan:\n0-5 saat - Visualisasi senario/masalah: [perwakilan titik kesakitan visual]\n5-15 saat - Persembahan produk: [bagaimana produk menyelesaikan masalah]\n15-25 saat - Hasil/transformasi: [faedah pelanggan dicapai]\n25-30 saat - Jenama dan Panggilan Tindakan: [nama produk + laman web/kenalan]\n\nRancangan audio:\nVoiceover: [skrip ringkas berkuasa, disegerakkan dengan visual]\nMuzik: [gaya, cth, permulaan vibe/kehangatan/inspirasi]\nKesan bunyi: [tekankan momen utama]\n\nGaya visual: [ton warna, typeface, gaya animasi]\n\nPilihan pengeluaran: [DIY/outsource, bajet $[jumlah]]',
+                    videos: [
+                        { title: 'Bagaimana Buat Video Startup', channel: '@wistia', description: 'Wistia: mencipta video startup berkesan menarik pelabur dan pengguna', link: 'https://youtube.com/results?search_query=startup+business+video+production' }
+                    ],
+                    mistakes: ['❌Video terlalu panjang atau pendek (irama luar)', '❌Penjelasan produk tidak jelas (penonton tidak memahami)', '❌Kualiti visual buruk (DIY tetapi tidak profesional)'],
+                    checklist: ['□Audiens dan pesanan asas sasaran yang jelas', '□Naratif yang jelas (masalah → penyelesaian → hasil)', '□Tempoh 30-60 saat', '□Gaya visual dan audio bersatu', '□Panggilan Tindakan yang jelas']
+                },
+                D2: {
+                    title: 'Asas Pengeluaran Video',
+                    what: 'Mencipta video kualiti profesional dengan sumber terhad',
+                    why: 'Anda tidak memerlukan bajet besar. Cerita hebat dan pelaksanaan mudah mengalahkan video mahal tetapi yang diceritakan dengan buruk.',
+                    how: 'Gunakan telefon atau kamera asas → pencahayaan semula jadi/mudah → perisian pengeditan mudah (DaVinci/Adobe Premiere) → voiceover dan muzik',
+                    template: 'Senarai semak pengeluaran video:\n\nPra-pengeluaran:\n□ Muktamadkan papan cerita\n□ Sediakan pelakon/lokasi\n□ Sahkan peralatan (telefon baik, atau sewa kamera)\n□ Ujian rakaman audio\n\nPengeluaran:\n□ Cahaya yang mencukupi (pagi/akhir petang terbaik)\n□ Seni tangkapan tangan stabil atau tripod\n□ Liputan berbilang sudut (luas/sederhana/penutupan)\n□ Audio yang jelas (kurangkan bunyi latar belakang)\n□ Sandaran semua rakaman\n\nPasca-pengeluaran:\n□ Pengeditan dan masa (pastikan kelancaran)\n□ Pencantuman warna (gaya visual bersatu)\n□ Tajuk dan teks\n□ Voiceover dan muzik\n□ Ulasan dan pembaikan berganda\n\nEksport:\n□ Format berganda (16:9, 1:1, 9:16)\n□ Versi berganda (bertopik/tiada topik, diistiharkan/tiada voiceover)',
+                    videos: [
+                        { title: 'Pengeditan Video untuk Pemula', channel: '@filmriot', description: 'Tutorial perisian pengeditan video percuma/murah mencapai kualiti profesional', link: 'https://youtube.com/results?search_query=video+editing+tutorial+DaVinci+premiere' }
+                    ],
+                    mistakes: ['❌Kualiti imej buruk (resolusi rendah)', '❌Audio tidak jelas (bunyi latar belakang)', '❌Pengeditan kesomongan (peralihan mengganggu)', '❌Warna tidak konsisten (kelihatan berpasang)'],
+                    checklist: ['□Papan cerita terperinci', '□Lokasi dan pelakon sedia', '□Rakaman audio yang jelas', '□Pengeditan yang lancar', '□Gaya visual bersatu', '□Ulasan berganda dan penggilapan']
+                },
+                D3: {
+                    title: 'Pemasaran Video & Pengedaran',
+                    what: 'Mendapatkan video anda ditonton',
+                    why: 'Video hebat memerlukan strategi pengedaran hebat. Platform yang berbeza memerlukan pendekatan yang berbeza.',
+                    how: 'Pilih platform (YouTube/LinkedIn/TikTok/Instagram) → optimumkan tajuk/penerangan/gambar lakuan → strategi promosi → metrik susulan',
+                    template: 'Rancangan pengedaran video:\n\nPlatform 1 - YouTube:\nTajuk: "[Tajuk yang jelas, kaya kata kunci]"\nPenerangan: "[intisari 160-aksara dengan pautan]"\nGambar lakuan: [reka bentuk khusus atau profesional]\nTanda: [5-10 tanda berkaitan]\nSenarai putar: Tambahkan kepada senarai putar kandungan berkaitan\n\nPlatform 2 - LinkedIn:\nSasaran: [pembuat keputusan syarikat]\nNaratif: [tajuk gaya naratif, 1-2 perenggan]\nPromosi: Pasukan berkongsi + jangkauan rakan kongsi\n\nPlatform 3 - Lain (TikTok/Instagram):\nVersi: [edit kepada 15-30 saat]\nGaya: [padankan budaya platform]\n\nBajet promosi (pilihan):\nIklan YouTube: $[jumlah]\nPromosi LinkedIn: $[jumlah]\n\nMetrik kejayaan:\n□ Kadar tekan-lalu (CTR) >[peratusan]%\n□ Kadar penyiapan >[peratusan]%\n□ Penukaran (klik kenalan, siasatan lanjut) >[bilangan]',
+                    videos: [
+                        { title: 'Pemasaran SEO dan Video YouTube', channel: '@thesassygeek', description: 'Mengoptimumkan tajuk video, penerangan, tanda untuk kedudukan pencarian dan tekan-lalu', link: 'https://youtube.com/results?search_query=YouTube+SEO+video+marketing+strategy' }
+                    ],
+                    mistakes: ['❌Tajuk dan penerangan hambar (kadar tekan-lalu rendah)', '❌Tiada Panggilan Tindakan (penonton tidak tahu apa yang perlu dilakukan)', '❌Kandungan yang sama di seluruh platform (tiada pengoptimuman)'],
+                    checklist: ['□Tajuk menarik dengan kata kunci', '□Penerangan yang jelas dengan Panggilan Tindakan', '□Reka bentuk gambar lakuan profesional', '□Versi pengoptimuman platform khusus', '□Strategi promosi', '□Metrik CTR dan kadar penyiapan jejak']
+                }
+            };
+
+            const handleSectionClick = (section) => {
+                setCurrentSection(section);
+                setCurrentModule(section[0]);
+                setCurrentPage('content');
+            };
+
+            const handleModuleClick = (module) => {
+                setCurrentModule(module);
+                setCurrentSection(modules[module].sections[0]);
+                setCurrentPage('content');
+            };
+
+            const handleHome = () => {
+                setCurrentPage('home');
+            };
+
+            const handleDisclaimer = () => {
+                setShowDisclaimer(true);
+            };
+
+            const acceptDisclaimer = () => {
+                setDisclaimerAccepted(true);
+                sessionStorage.setItem('disclaimerSeen', 'true');
+                setShowDisclaimer(false);
+            };
+
+            const DisclaimerModal = () => (
+                <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+                    <div className="bg-white rounded-lg max-w-2xl max-h-96 overflow-y-auto p-6">
+                        <h2 className="text-xl font-bold mb-4 text-red-600">Penafian dan Syarat Penggunaan</h2>
+                        <div className="text-sm leading-relaxed space-y-3">
+                            <p className="font-semibold">Platform pembelajaran ini dibuat oleh Roy Lee berdasarkan pemahaman dan pengalaman peribadi dengan persaingan MEC (Model Entrepreneur Competition) Legacy, mewakili pendapat dan nasihat peribadi semata-mata.</p>
+
+                            <div>
+                                <p className="font-semibold mb-2">Penyataan Penting:</p>
+                                <ol className="list-decimal list-inside space-y-2 text-xs">
+                                    <li>Semua kandungan di platform ini mewakili pandangan peribadi Roy Lee sahaja dan tidak mewakili kedudukan rasmi penganjur persaingan MEC, penganjur bersama, atau penaja.</li>
+                                    <li>Platform ini tidak memberikan jaminan atau janji mengenai hasil persaingan.</li>
+                                    <li>Peserta tidak harus menggunakan cadangan atau analisis platform ini sebagai asas untuk bantahan, rayuan, atau keberatan kepada penganjur jika hasil persaingan kurang daripada jangkaan.</li>
+                                    <li>Platform ini ialah sumber pendidikan sukarela, tanpa keuntungan komersial yang bertujuan semata-mata untuk menggalakkan penyertaan pelajar dalam MEC dan membantu peserta meningkatkan kemahiran penulisan cadangan perniagaan.</li>
+                                    <li>Kajian kes pasukan pemenang yang disediakan di sini untuk rujukan pengajaran sahaja dan tidak mewakili penilaian lengkap pasukan tersebut.</li>
+                                    <li>Penulisan dan penilaian rancangan perniagaan melibatkan perspektif pelbagai; cadangan di sini mewakili hanya satu daripada banyak pendekatan yang mungkin.</li>
+                                </ol>
+                            </div>
+
+                            <p className="text-xs italic">Menggunakan platform ini menunjukkan anda telah membaca, memahami, dan bersetuju dengan penyataan di atas.</p>
+                            <p className="text-xs">Pencipta: Roy Lee | Kontak: roy722@gmail.com | Versi Malay diterjemahkan oleh: 李海碩 (Haishuo Li) | Dikemas kini terakhir: Mac 2026</p>
+                        </div>
+                        <button
+                            onClick={acceptDisclaimer}
+                            className="mt-4 w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+                        >
+                            Saya telah membaca dan bersetuju
+                        </button>
+                    </div>
+                </div>
+            );
+
+            const renderContent = () => {
+                if (currentPage === 'home') {
+                    return (
+                        <div className="max-w-6xl mx-auto">
+                            <div className="bg-gradient-to-r from-blue-900 to-purple-900 text-white p-12 rounded-lg mb-8">
+                                <h1 className="text-4xl font-bold mb-4">Pusat Pembelajaran Cadangan Perniagaan MEC Legacy</h1>
+                                <p className="text-xl">Platform pembelajaran lengkap penulisan RP, pemodelan kewangan, persembahan, dan pengeluaran video</p>
+                                <p className="text-sm mt-4 opacity-90">Sumber pembelajaran komprehensif yang dirancang untuk peserta Persaingan Cadangan Perniagaan MEC Legacy</p>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                {Object.entries(modules).map(([key, module]) => (
+                                    <div
+                                        key={key}
+                                        onClick={() => handleModuleClick(key)}
+                                        className={`${module.bgColor} text-white p-6 rounded-lg cursor-pointer hover:shadow-lg transition-all`}
+                                    >
+                                        <div className="text-3xl mb-3">{module.icon}</div>
+                                        <h3 className="text-2xl font-bold mb-2">{module.title}</h3>
+                                        <p className="text-sm opacity-90">{module.sections.length} topik</p>
+                                        <p className="text-xs opacity-75 mt-2">Klik untuk mula pembelajaran</p>
+                                    </div>
+                                ))}
+                            </div>
+
+                            <div className="bg-white p-8 rounded-lg shadow mb-8">
+                                <h2 className="text-2xl font-bold mb-4">Bagaimana Menggunakan Platform Ini</h2>
+                                <ol className="list-decimal list-inside space-y-3 text-gray-700">
+                                    <li><strong>Pilih modul:</strong> Pilih kawasan pembelajaran yang anda perlukan daripada empat modul</li>
+                                    <li><strong>Pembelajaran mendalam:</strong> Setiap topik menerangkan "Apa," "Mengapa," dan "Bagaimana"</li>
+                                    <li><strong>Templat praktikal:</strong> Setiap topik menyediakan templat sedia pakai untuk aplikasi langsung</li>
+                                    <li><strong>Sumber pembelajaran:</strong> Tonton video yang dikurasi untuk pemahaman yang lebih mendalam</li>
+                                    <li><strong>Senarai semak lengkap:</strong> Pastikan semua poin utama diliputi dalam kerja anda</li>
+                                </ol>
+                            </div>
+
+                            <div className="bg-blue-50 p-8 rounded-lg">
+                                <h2 className="text-2xl font-bold mb-4">Tentang Platform Ini</h2>
+                                <p className="text-gray-700 mb-3">Platform ini mensintesiskan corak kejayaan daripada 24 pasukan pemenang MEC Legacy 2025, menganalisis model perniagaan, ramalan kewangan, dan teknik persembahan.</p>
+                                <p className="text-gray-700">Matlamat kami membantu pelajar memahami apa yang dicari hakim, RP mana yang maju ke penutupan, dan struktur pasukan serta model perniagaan apa yang menarik pelabur.</p>
+                                <button onClick={handleDisclaimer} className="mt-4 text-sm text-blue-600 hover:underline">
+                                    Lihat penafian penuh
+                                </button>
+                            </div>
+                        </div>
+                    );
+                }
+
+                const content = contentData[currentSection];
+                if (!content) return <div>Kandungan sedang dimuatkan...</div>;
+
+                return (
+                    <div className="max-w-4xl mx-auto">
+                        <div className={`${modules[currentModule].bgColor} text-white p-8 rounded-lg mb-6`}>
+                            <h1 className="text-3xl font-bold">{content.title}</h1>
+                            <p className="text-sm mt-2 opacity-90">Modul {currentModule} - {modules[currentModule].title}</p>
+                        </div>
+
+                        <div className="space-y-6">
+                            <div className="bg-white p-6 rounded-lg shadow">
+                                <h3 className="text-lg font-bold text-blue-900 mb-2">Apa (是什麼)</h3>
+                                <p className="text-gray-700">{content.what}</p>
+                            </div>
+
+                            <div className="bg-white p-6 rounded-lg shadow">
+                                <h3 className="text-lg font-bold text-blue-900 mb-2">Mengapa (為什麼)</h3>
+                                <p className="text-gray-700">{content.why}</p>
+                            </div>
+
+                            <div className="bg-white p-6 rounded-lg shadow">
+                                <h3 className="text-lg font-bold text-blue-900 mb-2">Bagaimana (怎麼做)</h3>
+                                <p className="text-gray-700 mb-3">{content.how}</p>
+                            </div>
+
+                            {content.template && (
+                                <div className="bg-yellow-50 p-6 rounded-lg border-l-4 border-yellow-400">
+                                    <h3 className="text-lg font-bold text-yellow-900 mb-3">Templat Praktikal</h3>
+                                    <pre className="bg-white p-4 rounded text-xs overflow-x-auto whitespace-pre-wrap break-words font-mono">
+                                        {content.template}
+                                    </pre>
+                                </div>
+                            )}
+
+                            {content.videos && content.videos.length > 0 && (
+                                <div className="bg-green-50 p-6 rounded-lg border-l-4 border-green-400">
+                                    <h3 className="text-lg font-bold text-green-900 mb-3">Sumber Pembelajaran</h3>
+                                    <div className="space-y-3">
+                                        {content.videos.map((video, idx) => (
+                                            <div key={idx} className="bg-white p-3 rounded">
+                                                <p className="font-semibold text-sm">{video.title}</p>
+                                                <p className="text-xs text-gray-600 mt-1">Saluran: {video.channel}</p>
+                                                <p className="text-xs text-gray-700 mt-1">{video.description}</p>
+                                                <a href={video.link} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline mt-2 inline-block">
+                                                    Lihat Video →
+                                                </a>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
+                            {content.mistakes && (
+                                <div className="bg-red-50 p-6 rounded-lg border-l-4 border-red-400">
+                                    <h3 className="text-lg font-bold text-red-900 mb-3">Kesalahan Biasa</h3>
+                                    <ul className="space-y-2">
+                                        {content.mistakes.map((mistake, idx) => (
+                                            <li key={idx} className="text-sm text-red-800">{mistake}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+
+                            {content.checklist && (
+                                <div className="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-400">
+                                    <h3 className="text-lg font-bold text-purple-900 mb-3">Senarai Semak Lengkap</h3>
+                                    <ul className="space-y-2">
+                                        {content.checklist.map((item, idx) => (
+                                            <li key={idx} className="text-sm text-purple-800">{item}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="mt-8 flex justify-between">
+                            <button
+                                onClick={() => {
+                                    const sections = modules[currentModule].sections;
+                                    const currentIdx = sections.indexOf(currentSection);
+                                    if (currentIdx > 0) {
+                                        setCurrentSection(sections[currentIdx - 1]);
+                                    }
+                                }}
+                                className="px-6 py-2 bg-gray-400 text-white rounded hover:bg-gray-500"
+                            >
+                                Sebelumnya
+                            </button>
+                            <button
+                                onClick={() => {
+                                    const sections = modules[currentModule].sections;
+                                    const currentIdx = sections.indexOf(currentSection);
+                                    if (currentIdx < sections.length - 1) {
+                                        setCurrentSection(sections[currentIdx + 1]);
+                                    }
+                                }}
+                                className="px-6 py-2 bg-gray-400 text-white rounded hover:bg-gray-500"
+                            >
+                                Seterusnya
+                            </button>
+                        </div>
+                    </div>
+                );
+            };
+
+            return (
+                <div className="flex h-screen bg-gray-100">
+                    {showDisclaimer && <DisclaimerModal />}
+
+                    {/* Sidebar */}
+                    <div className={`${sidebarOpen ? 'w-64' : 'w-0'} smooth-transition bg-white shadow-lg overflow-y-auto`}>
+                        <div className="p-4 sticky top-0 bg-white border-b">
+                            <button
+                                onClick={() => setSidebarOpen(false)}
+                                className="mb-4 p-2 hover:bg-gray-100 rounded"
+                            >
+                                ✕
+                            </button>
+                            <button
+                                onClick={handleHome}
+                                className="w-full text-left px-4 py-2 rounded hover:bg-gray-100 font-bold mb-4"
+                            >
+                                Rumah
+                            </button>
+                        </div>
+
+                        {Object.entries(modules).map(([key, module]) => (
+                            <div key={key} className="border-b">
+                                <button
+                                    onClick={() => handleModuleClick(key)}
+                                    className={`w-full text-left px-4 py-3 font-bold ${module.bgColor} text-white hover:opacity-90`}
+                                >
+                                    {module.icon} {module.title}
+                                </button>
+                                {currentModule === key && (
+                                    <div className="bg-gray-50">
+                                        {module.sections.map((section) => (
+                                            <button
+                                                key={section}
+                                                onClick={() => handleSectionClick(section)}
+                                                className={`w-full text-left px-6 py-2 text-sm ${
+                                                    currentSection === section
+                                                        ? 'bg-blue-100 border-l-4 border-blue-600 text-blue-900 font-semibold'
+                                                        : 'hover:bg-gray-100'
+                                                }`}
+                                            >
+                                                {section} - {contentData[section]?.title.substring(0, 20)}...
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        ))}
+
+                        <div className="p-4 border-t text-xs text-gray-500">
+                            <p className="mb-2">Versi: v2.0 (MS)</p>
+                            <p className="mb-2">Pencipta: Roy Lee</p>
+                            <button
+                                onClick={handleDisclaimer}
+                                className="text-blue-600 hover:underline"
+                            >
+                                Lihat penafian
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Main Content */}
+                    <div className="flex-1 overflow-auto">
+                        <div className="flex items-center justify-between p-4 bg-white border-b shadow">
+                            <button
+                                onClick={() => setSidebarOpen(!sidebarOpen)}
+                                className="p-2 hover:bg-gray-100 rounded"
+                            >
+                                ☰
+                            </button>
+                            <h2 className="text-lg font-bold">Pusat Pembelajaran Cadangan Perniagaan MEC</h2>
+                            <div className="text-sm text-gray-500">
+                                {currentPage === 'home' ? 'Rumah' : `${currentModule} - ${currentSection}`}
+                            </div>
+                        </div>
+                        <div className="p-8">
+                            {renderContent()}
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<MecLearningHub />);
+    </script>
+</body>
+</html>

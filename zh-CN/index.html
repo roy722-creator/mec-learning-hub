@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEC Legacy 商业提案学习中心 v2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .smooth-transition { transition: all 0.3s ease; }
+        .module-navy { background: linear-gradient(135deg, #1a365d 0%, #2d5a8c 100%); }
+        .module-green { background: linear-gradient(135deg, #22543d 0%, #2f855a 100%); }
+        .module-purple { background: linear-gradient(135deg, #44337a 0%, #6b46c1 100%); }
+        .module-orange { background: linear-gradient(135deg, #7c2d12 0%, #ea580c 100%); }
+        .card-hover { transition: all 0.2s ease; }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        function MecLearningHub() {
+            const [sidebarOpen, setSidebarOpen] = useState(true);
+            const [currentPage, setCurrentPage] = useState('home');
+            const [currentModule, setCurrentModule] = useState('A');
+            const [currentSection, setCurrentSection] = useState('A1');
+            const [expandedTopics, setExpandedTopics] = useState({});
+            const [showDisclaimer, setShowDisclaimer] = useState(false);
+            const [disclaimerAccepted, setDisclaimerAccepted] = useState(false);
+            const contentRef = useRef(null);
+
+            useEffect(() => {
+                if (!disclaimerAccepted && !sessionStorage.getItem('disclaimerSeen')) {
+                    setShowDisclaimer(true);
+                }
+            }, []);
+
+            const modules = {
+                A: { title: 'BP 写作指南', icon: '📚', color: 'navy', bgColor: 'bg-blue-900', sections: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9', 'A10', 'A11', 'A12', 'A13', 'A14'] },
+                B: { title: '财务建模基础', icon: '📊', color: 'green', bgColor: 'bg-green-700', sections: ['B1', 'B2', 'B3', 'B4', 'B5', 'B6'] },
+                C: { title: '简报与问答技巧', icon: '🎙️', color: 'purple', bgColor: 'bg-purple-700', sections: ['C1', 'C2', 'C3', 'C4', 'C5'] },
+                D: { title: '商业影片制作', icon: '📺', color: 'orange', bgColor: 'bg-orange-600', sections: ['D1', 'D2', 'D3'] }
+            };
+
+            const contentData = {
+                // MODULE A - BP WRITING
+                A1: {
+                    title: '执行摘要 (Executive Summary)',
+                    what: '整份BP的浓缩精华，让评审5分钟内理解你的全貌',
+                    why: '评审最多花5分钟看你的BP，执行摘要决定他们会不会继续看。这可能决定你能否进Round II。',
+                    how: '公司名+一句话定义 → 痛点量化 → 解决方案 → 目标市场+Year 1目标 → 融资需求 → 团队亮点 → 财务快照(Year 1-3)',
+                    template: '我们是 [公司名], 为 [目标客群] 解决 [核心痛点] 的问题。我们的解决方案 [产品名] 能够 [核心价值主张], 比现有方案 [量化差异]。市场规模 [TAM], 我们Year 1目标営收 [金额], 服务客户 [数量]。需要融资 [金额], 主要用于 [3大用途]。我们的团队 [1-2句背景]。预计Year 3将达到 [营收目标]。',
+                    videos: [
+                        { title: 'Y Combinator Executive Summary Guide', channel: '@ycombinator', description: 'Y Combinator创办人Paul Graham讲解如何写出吸引投资人的执行摘要', link: 'https://youtube.com/results?search_query=Y+Combinator+executive+summary+business+plan' },
+                        { title: 'Slidebean: Pitch Deck Startup Tutorial', channel: '@slidebean', description: '专业设计师教你如何用简洁文字和视觉化呈现核心信息', link: 'https://youtube.com/results?search_query=Slidebean+business+plan+executive+summary' }
+                    ],
+                    mistakes: ['❌写成公司历史而非价值主张', '❌太多形容词没有数字支撑', '❌超过2页（评审会直接跳过）', '❌融资金额不清楚或金额过小无说服力', '❌没有Year 1的具体目标'],
+                    checklist: ['□一句话能说清产品', '□有痛点数据（市场规模或用户困扰）', '□解决方案说明了产品的三个最重要功能', '□有Year 1目标（客户数或营收金额）', '□有融资金额+用途（至少3大类）', '□有团队背景简介', '□财务快照有Year 1-3的营收和净利预估']
+                },
+                A2: {
+                    title: '产品与价值主张 (Product & Value Proposition)',
+                    what: '你的产品解决什么问题、怎么解决、为什么比别人好',
+                    why: '评审要确信你的产品有实际市场需求、技术可行、且优于竞争对手。这是整个BP的核心。',
+                    how: '问题定义(用数据量化) → 核心功能(3-5个，每个对应一个痛点) → UVP(用数字说明) → 差异化(功能对比表)',
+                    template: '我们发现的问题：[目标客群] 目前在 [具体场景] 遇到 [痛点], 这影响了全球 [数字] 人/公司。现有解决方案无法 [具体缺陷]。我们的产品 [产品名] 通过 [核心功能1] 和 [核心功能2] 解决这个问题, 使用者能够 [具体好处], 相比竞争产品 [定量优势, 如快50%、便宜30%、准确度提升40%]。',
+                    videos: [
+                        { title: 'Value Proposition Design Workshop', channel: '@strategyzer', description: '价值主张画布创办人Osterwalder亲自讲解如何设计精准的价值主张', link: 'https://youtube.com/results?search_query=value+proposition+design+workshop' }
+                    ],
+                    mistakes: ['❌「让世界更好」(太模糊，没有说明怎么好)', '❌功能列表没有对应痛点（功能清单≠价值主张）', '❌宣称「更好」但没说好多少（更快？便宜多少？）', '❌忽视竞争对手的同类功能', '❌UVP建立在即将改变的技术上（不确定因素）'],
+                    checklist: ['□痛点有3+个数据支持（用户调查、市场数据、竞品缺陷）', '□每个功能对应一个痛点且有量化好处', '□UVP有量化比较（数字、百分比或时间差）', '□有功能对比表（3×3以上）', '□差异化来源清楚（技术/流程/设计/策略中的哪一项）']
+                },
+                A3: {
+                    title: '市场分析 (Market Analysis)',
+                    what: '你的市场有多大、在成长吗、你能吃到多少',
+                    why: '大市场是吸引投资的必要条件。评审要看到10x或100x的成长空间。',
+                    how: 'TAM(全球) → SAM(可进入) → SOM(你能拿的) 三层漏斗 + CAGR成长率 + 驱动因素 + Why Now',
+                    template: 'TAM计算：[目标客群全球数量] × [年均支出] = $[TAM金额] (如全球50亿人，每人平均年花$10 = $50B市场)。SAM计算：TAM × [你能到达的比例，考虑语言/地理/购买力] = $[SAM金额]。SOM计算：[Year 1目标客户数] × [客单价] = $[Year 1营收SOM]。市场年增长率(CAGR)为[百分比]%，驱动因素包括[成长动力1]、[成长动力2]、[成长动力3]。Why Now：[现在比三年前更有优势的原因]。',
+                    videos: [
+                        { title: 'TAM SAM SOM Market Sizing', channel: '@sequoia', description: 'Sequoia Capital投资人讲解如何正确计算市场规模，避免虚夸市场', link: 'https://youtube.com/results?search_query=TAM+SAM+SOM+market+sizing+startup' }
+                    ],
+                    mistakes: ['❌只有TAM没有SAM和SOM（无法判断现实可行性）', '❌「我们只要拿到1%」(没有实现策略)', '❌数据无来源或明显不合理', '❌混淆TAM和总人口数（「全球80亿人」不是市场）', '❌忽视市场饱和或衰退的风险'],
+                    checklist: ['□TAM有金额+计算逻辑+来源', '□SAM考虑了地理和购买力限制', '□SOM有Year 1目标+达成策略', '□市场有CAGR数据', '□有3+个明确的成长驱动因素', '□能回答Why Now（为什么现在不是3年前或3年后）']
+                },
+                A4: {
+                    title: '客群分群 (Customer Segmentation)',
+                    what: '你的客户分成哪几种人，各有什么特性',
+                    why: '不同客群的需求/购买力/行为完全不同。评审要看你有清晰的客群优先顺序，而非盲目服务所有人。',
+                    how: '识别3-4个客群 → 每群的规模/购买力/痛点/行为 → 排优先顺序(Year 1主攻谁)',
+                    template: '我们识别了[数字]个主要客群：\n[客群1名称]：[规模数字]人，年均消费$[金额]，主要痛点[痛点描述]，Year 1优先度[高/中/低]。\n[客群2名称]：[规模数字]人，年均消费$[金额]，主要痛点[痛点描述]，Year 1优先度[高/中/低]。\n[客群3名称]：[规模数字]人，年均消费$[金额]，主要痛点[痛点描述]，Year 1优先度[高/中/低]。\nYear 1我们将集中[客群1]和[客群2]，因为[原因]。',
+                    videos: [
+                        { title: 'Customer Persona Development', channel: '@hubspot', description: 'HubSpot客户研究指南：如何建立精准的客群人设和分群策略', link: 'https://youtube.com/results?search_query=customer+segmentation+persona+development' }
+                    ],
+                    mistakes: ['❌只说「18-45岁」(太广，没有购买特性区分)', '❌客群没有优先顺序（第一步该进谁）', '❌没量化各群规模（「很多人」不行）', '❌忽视各群痛点差异（同样产品无法满足所有群）', '❌没有说明客群转换计划'],
+                    checklist: ['□至少3个明确客群', '□各群有规模数字和购买力', '□各群痛点不同', '□Year 1进入顺序清楚', '□有圆饼图或表格视觉化', '□每个客群有具体的进入策略']
+                },
+                A5: {
+                    title: '竞争分析 (Competitive Analysis)',
+                    what: '市场上已经有谁在做类似的事，你为什么能赢',
+                    why: '「没有竞争者」是最大红旗。评审要看你对竞争格局的清晰认知和防御策略。',
+                    how: '直接竞争者(≥3) + 间接替代方案(≥2) + 大公司进入风险 → 功能对比表 → 护城河分析',
+                    template: '竞争者分析：\n直接竞争者：[竞争者1名称] - [主要优势]，但缺乏[我们的优势1]；[竞争者2名称] - [主要优势]，但价格过高/用户体验差；[竞争者3名称] - [主要优势]，但不支持[功能]。\n间接替代方案：用户也可能选择[替代方案1]（成本$[金额]，但效果不如我们[优势]）或[替代方案2]（但需要[额外成本/时间]）。\n我们的护城河：[技术/品牌/网络效应/转换成本/规模优势]，预计可保护我们[时间长度]的竞争优势。',
+                    videos: [
+                        { title: 'Porter Five Forces Competitive Analysis', channel: '@strategicmgmt', description: '波特五力分析框架完全教学：如何系统分析竞争格局', link: 'https://youtube.com/results?search_query=Porter+five+forces+competitive+analysis' }
+                    ],
+                    mistakes: ['❌「我们没有竞争者」(最大红旗)', '❌只列名字不做比较（无法看出你的优势）', '❌忽略替代方案（如果客户可以用传统方法，那也是「竞争」）', '❌护城河不清楚或太脆弱', '❌低估大公司威胁（大公司有钱有人，不要轻视）'],
+                    checklist: ['□≥3直接竞争者+≥2间接替代方案', '□有详细对比表', '□评估了大公司进入可能性', '□护城河来源明确', '□护城河至少能保护3年', '□有应对主要竞争者的具体策略']
+                },
+                A6: {
+                    title: '营销策略 (Marketing Strategy)',
+                    what: '怎么让客户知道你、买你的东西',
+                    why: '再好的产品没人知道也是白搭。评审要看你的顾客获取逻辑清晰、成本合理、可规模化。',
+                    how: '选2-3主力渠道 → 各渠道预算+预期CAC → 计算LTV → 确认LTV:CAC≥3:1 → 设定KPI',
+                    template: '营销计划：\n渠道1 [渠道名称]：目标 [客群]，Year 1预算 $[金额]，目标新客数 [数字]，预期CAC $[金额]，预期转换率 [百分比]%。\n渠道2 [渠道名称]：目标 [客群]，Year 1预算 $[金额]，目标新客数 [数字]，预期CAC $[金额]，预期转换率 [百分比]%。\nLTV计算：平均客户月利润 $[金额] × 平均留存月数 [数字] = $[LTV]。\nLTV:CAC比例 = [比例] : 1，符合健康指标 (≥3:1)。',
+                    videos: [
+                        { title: 'CAC and LTV Metrics for Startups', channel: '@sequoia', description: '如何计算客户获取成本和终身价值，理解何时才是健康的增长', link: 'https://youtube.com/results?search_query=CAC+LTV+startup+metrics' }
+                    ],
+                    mistakes: ['❌「用所有渠道」(资源分散，不聚焦)', '❌CAC=0的假设（不现实）', '❌只谈获客不谈留存', '❌LTV计算没有扣除成本', '❌渠道选择与客群不匹配（B2B用TikTok？）'],
+                    checklist: ['□2-3个主力渠道清晰', '□各渠道有预算金额', '□CAC有计算', '□LTV有计算', '□LTV:CAC ≥ 3:1', '□有留存率和转换率假设', '□Year 1各渠道KPI清楚']
+                },
+                A7: {
+                    title: '运营计划 (Operational Plan)',
+                    what: '从现在到Year 3，你每一步要做什么',
+                    why: '评审要看你有清晰的里程碑、现实的时间表、充分的资源计划。',
+                    how: 'Year 1逐月/逐季行动计划 → 团队组建时程 → 供应链/合作伙伴 → Year 2-3扩展逻辑 → KPI追踪表',
+                    template: 'Year 1运营里程碑：\nQ1 [月份]：[里程碑1 - 如完成MVP], 负责人[名字], 预算$[金额]。\nQ2 [月份]：[里程碑2 - 如进行用户验证], 负责人[名字], 预算$[金额]。\nQ3 [月份]：[里程碑3 - 如启动试点], 负责人[名字], 预算$[金额]。\nQ4 [月份]：[里程碑4 - 如达成营收目标], 负责人[名字], 预算$[金额]。\n团队组建：[时间点]招聘[职位]，[时间点]招聘[职位]。',
+                    videos: [
+                        { title: 'Project Management and Gantt Charts', channel: '@projectmanagementacademy', description: '如何制作实用的Gantt Chart规划复杂项目的时间依赖', link: 'https://youtube.com/results?search_query=gantt+chart+project+planning+startup' }
+                    ],
+                    mistakes: ['❌「Year 1进10个市场」(不现实)', '❌里程碑太多或太模糊（「做好营销」不是里程碑）', '❌没有说明资源需求', '❌忽视供应链时间（订模具需要6个月）', '❌缺乏关键路径分析'],
+                    checklist: ['□Year 1有5-8个明确里程碑', '□每个里程碑有交付物+负责人+预算', '□有Gantt Chart或时间表', '□有团队组建时程', '□考虑了供应链/合作伙伴时间', '□Year 2-3扩展策略清楚', '□有KPI追踪表']
+                },
+                A8: {
+                    title: '风险管理 (Risk Management)',
+                    what: '什么事情可能出错，你打算怎么办',
+                    why: '没有完美的计划。评审要看你对风险的清晰认知和应对策略，而非假装没有风险。',
+                    how: '识别5+风险(市场/技术/营运/财务/法规) → 可能性×影响矩阵 → 每风险有对策+Plan B',
+                    template: '风险管理矩阵：\n风险1 [具体风险描述]：可能性[高/中/低]，影响[高/中/低]，对策[具体应对方案]，Plan B[备选方案]。\n风险2 [具体风险描述]：可能性[高/中/低]，影响[高/中/低]，对策[具体应对方案]，Plan B[备选方案]。\n风险3 [具体风险描述]：可能性[高/中/低]，影响[高/中/低]，对策[具体应对方案]，Plan B[备选方案]。\n[最后每个高风险都应该有明确的监测指标和触发条件]',
+                    videos: [
+                        { title: 'Risk Management Framework', channel: '@projectmanagementacademy', description: '使用风险矩阵评估和管理项目中的各种风险', link: 'https://youtube.com/results?search_query=risk+management+matrix+startups' }
+                    ],
+                    mistakes: ['❌只列风险没有对策（没有计划=不专业）'],
+                    checklist: ['□5+个风险已识别', '□用矩阵图展示优先级', '□高风险都有具体对策', '□至少2-3个风险有Plan B', '□有监测指标和触发条件', '□考虑了法规/技术/市场/财务等多维度风险']
+                },
+                A9: {
+                    title: '融资计划 (Funding Strategy)',
+                    what: '要多少钱、怎么用、什么时候要第二笔',
+                    why: '融资金额和用途说错会直接影响融资成功率。评审要看到你的钱用得精明、回报路清楚。',
+                    how: '计算Year 1预计支出 → 预留应急金(20-30%) → 分配到5大类(人事、技术、营销、运营、其他) → 说明融资里程碑',
+                    template: 'Year 1融资需求总计：$[金额]\n用途分配：\n- 人事(薪资+福利)：$[金额] ([百分比]%)，招聘[数字]人\n- 产品开发(技术+工程)：$[金额] ([百分比]%)\n- 营销与销售：$[金额] ([百分比]%)\n- 运营(办公室/设备/法务)：$[金额] ([百分比]%)\n- 应急与其他：$[金额] ([百分比]%)\n融资里程碑：达成[指标]时开启Series A融资，预计需要$[下一轮金额]。',
+                    videos: [
+                        { title: 'Startup Funding 101', channel: '@y_combinator', description: 'Paul Graham讲解创业融资的各个阶段和如何计算融资需求', link: 'https://youtube.com/results?search_query=startup+funding+seed+series+A' }
+                    ],
+                    mistakes: ['❌融资金额看起来随意(无明确计算逻辑)', '❌没有应急预算(月数不够长)', '❌用途分配不合理(人事占5%?)', '❌没有说明融资使用进度', '❌缺乏下一轮融资计划'],
+                    checklist: ['□融资金额有详细计算逻辑', '□5大分类预算清楚', '□预留20-30%应急金', '□融资跑道≥15个月', '□说明Year 1营收进展如何降低烧钱速度', '□清楚说明Series A的融资里程碑']
+                },
+                A10: {
+                    title: '团队介绍 (Team)',
+                    what: '创办人和关键团队成员的背景、经验、分工',
+                    why: '投资人投的是团队。一个10人的梦想队伍，比100人的平庸队伍更值投。',
+                    how: '每位创办人一张卡(经验+为什么适合这个项目) + 1-2位顾问/投资人背书(选择性)',
+                    template: '[创办人1名字]\n背景：[教育+工作经历，2-3句话]\n为什么他适合：[具体经验与产品的关联性]\n负责领域：[具体职责]\n\n[创办人2名字]\n背景：[教育+工作经历，2-3句话]\n为什么他适合：[具体经验与产品的关联性]\n负责领域：[具体职责]\n\n[可选]顾问/投资人背书：[名字 + 头衔/公司]',
+                    videos: [
+                        { title: 'Building the Right Team for Your Startup', channel: '@ycombinator', description: 'Y Combinator如何评估创业团队的实力和互补性', link: 'https://youtube.com/results?search_query=startup+team+building+Y+Combinator' }
+                    ],
+                    mistakes: ['❌创办人介绍写得像履历表(太冗长)', '❌没有清楚说明为什么他们适合(没有逻辑)', '❌团队规模看起来太大(Year 1就10+人)', '❌缺乏多元背景(都是工程师或都是营销)'],
+                    checklist: ['□每位创办人有清楚的背景简介', '□说明了每人为什么适合(具体经验)', '□有职责分工(谁做技术、谁做营销)', '□人数与融资金额相符', '□有高层次的顾问或投资人背书(选择性但加分)']
+                },
+                A11: {
+                    title: '财务预测 (Financial Projections)',
+                    what: '未来3-5年预估的营收、成本、利润',
+                    why: '评审用财务预测评估市场潜力、单位经济学、回报倍数。数字要有根据，不能空想。',
+                    how: 'Year 1逐月预测 → Year 2-3逐季预测 → P&L(损益表) + 现金流表 + 敏感度分析',
+                    template: 'Year 1营收预测（逐月）：\n基础假设：\n- 月均新客数[数字]，年复合成长[百分比]%\n- 平均客单价$[金额]，年[购买频率]次\n- 客户留存率[百分比]%\n\n损益表摘要：\nYear 1：营收$[金额]，COGS成本$[金额]，毛利$[金额]([毛利率百分比]%)，营运费用$[金额]，净利润$[金额]。\nYear 2：营收$[金额]，毛利$[金额]([毛利率百分比]%)，净利润$[金额]。\nYear 3：营收$[金额]，毛利$[金额]([毛利率百分比]%)，净利润$[金额]。',
+                    videos: [
+                        { title: 'Financial Modeling for Startups', channel: '@corporatefinanceinstitute', description: '完整财务模型教学：如何建立现实的营收和成本预测', link: 'https://youtube.com/results?search_query=financial+modeling+startups+excel' }
+                    ],
+                    mistakes: ['❌Year 1营收看起来随意(「差不多100万」)', '❌毛利率明显虚夸(农产品宣称80%)', '❌只有P&L没有现金流', '❌没有基础假设(凭什么是这个数字)', '❌缺乏敏感度分析(没考虑失败情况)'],
+                    checklist: ['□有明确的基础假设(客户数、客单价、留存率)', '□毛利率与行业基准相符', '□P&L包括营收、成本、毛利、费用、净利', '□有现金流表(很多项目现金流比净利更重要)', '□有3层情景分析(乐观/正常/悲观)', '□Year 1预测精细(逐月)，Year 2-3可逐季']
+                },
+                A12: {
+                    title: '商业模式 (Business Model)',
+                    what: '钱从哪里来、流到哪里、怎么保证可持续',
+                    why: '再好的产品，商业模式错误也会失败。评审要看到清晰的收入流、成本结构、单位经济学。',
+                    how: 'Business Model Canvas(9宫格) + 三层收入模式 + 单位经济学验证',
+                    template: '商业模式：\n核心价值主张：[产品核心价值，1句话]\n客群：[主要客群，3-4个]\n收入来源：\n1. [收入来源1名称]：[定价模式]，Year 1预估$[金额]\n2. [收入来源2名称]：[定价模式]，Year 1预估$[金额]\n核心资源：[人才/技术/合作伙伴]\n关键活动：[日常运营的核心活动]\n成本结构：固定成本$[金额]/月，变动成本[百分比]%\n单位经济学：每销售$1营收，成本为$[金额]，净利润$[金额]',
+                    videos: [
+                        { title: 'Business Model Canvas Explained', channel: '@strategyzer', description: 'Osterwalder的商业模式画布如何帮助你系统化思考商业模式', link: 'https://youtube.com/results?search_query=business+model+canvas+strategyzer' }
+                    ],
+                    mistakes: ['❌商业模式太复杂(3个以上收入来源难维持)', '❌收入模式与客群不匹配(B2B客户愿意按月付？)', '❌没有单位经济学验证', '❌成本结构不现实(低估了人事成本)'],
+                    checklist: ['□1-2个清晰的主要收入来源', '□定价策略合理且有根据', '□单位经济学验证健康(毛利>40%)', '□成本结构详细(人/技术/营销各项)', '□商业模式可持续(不依赖持续融资)']
+                },
+                A13: {
+                    title: '社会影响力 (Social Impact)',
+                    what: '你的产品对社会/环境的正面影响',
+                    why: '新一代投资人和消费者都关注ESG。清晰的社会影响力能提升品牌价值。',
+                    how: '定义社会目标 → 量化指标 → 年度目标 → 长期愿景',
+                    template: '社会影响力愿景：[1句话描述对社会的愿景]\n定量指标：\n- 到Year 1结束，我们计划[具体指标]，影响[数字]人/社群\n- Year 3目标：[进一步的社会指标]\n实现方式：[具体的ESG行动]\n例如：环保回收计划、教育培训计划、社区合作等。',
+                    videos: [
+                        { title: 'Social Enterprise and Impact Measurement', channel: '@skollorg', description: 'Skoll Foundation讲解如何量化和传达社会影响力', link: 'https://youtube.com/results?search_query=social+impact+measurement+startups' }
+                    ],
+                    mistakes: ['❌社会影响力太模糊(「让世界更好」)', '❌没有量化指标', '❌社会目标与业务无关'],
+                    checklist: ['□有明确的社会目标', '□有量化的影响指标', '□Year 1有具体的实现计划']
+                },
+                A14: {
+                    title: '案例研究与反向工程 (Case Study & Reverse Engineering)',
+                    what: '分析历年MEC决选队伍的成功模式',
+                    why: '学习成功者的模式，避免失败者的陷阱。',
+                    how: '选3支获奖队伍 → 分析他们的BP结构 → 提取可套用的框架 → 应用到自己的BP',
+                    template: '案例分析：[队伍名称]\n市场洞察：[他们如何定义市场的]\n价值主张：[他们的UVP是什么]\n团队优势：[为什么他们的团队强]\n财务亮点：[他们的单位经济学如何]\n我们的启发：[可套用到我们BP的3个点]',
+                    videos: [
+                        { title: 'Startup Case Study Analysis', channel: '@ycombinator', description: '分析成功和失败的创业案例，理解区别在哪里', link: 'https://youtube.com/results?search_query=startup+case+study+analysis' }
+                    ],
+                    mistakes: ['❌直接复制别人的BP框架(要理解逻辑)', '❌选错案例(选完全不同行业的)'],
+                    checklist: ['□选了3支不同商业模式的队伍', '□详细分析了他们各个BP章节', '□提取了可套用的框架', '□应用到自己的BP中']
+                },
+                // MODULE B - FINANCIAL MODELING
+                B1: {
+                    title: '损益表与成本结构 (P&L & Cost Structure)',
+                    what: '理解营收、成本、利润的关系',
+                    why: '评审看的首先是单位经济学。成本结构错误会直接影响融资和估值。',
+                    how: '分类成本(固定vs变动) → 计算毛利 → 预估营运费用 → 逐月P&L模型',
+                    template: 'Year 1月度P&L:\n营收：\n- [产品/服务1]：[月均客户数] × $[客单价] = $[月营收1]\n- [产品/服务2]：[月均客户数] × $[客单价] = $[月营收2]\n- 总营收：$[合计]\n\n成本：\n- COGS(变动成本)：营收 × [百分比]% = $[COGS]\n- 毛利：$[营收] - $[COGS] = $[毛利]\n- 毛利率：[百分比]%\n\n营运费用(固定成本)：\n- 人事：$[金额]/月\n- 技术/基础设施：$[金额]/月\n- 营销：$[金额]/月\n- 其他运营：$[金额]/月\n- 总营运费用：$[合计]/月\n\n净利润：$[毛利] - $[营运费用] = $[净利润]\n盈亏平衡点(每月)：需要营收$[金额]',
+                    videos: [
+                        { title: 'Understanding Financial Statements', channel: '@corporatefinanceinstitute', description: '财务报表基础：如何阅读和理解P&L、资产负债表、现金流表', link: 'https://youtube.com/results?search_query=income+statement+P&L+tutorial' }
+                    ],
+                    mistakes: ['❌固定和变动成本分不清', '❌成本数字取整或看起来随意', '❌毛利率不符行业基准', '❌忽视规模效益导致成本预估不现实'],
+                    checklist: ['□固定成本和变动成本分离', '□毛利率有依据并符合行业标准', '□P&L逐月展示(至少Year 1)', '□有盈亏平衡点计算', '□考虑了规模效益带来的成本下降']
+                },
+                B2: {
+                    title: '现金流管理 (Cash Flow Management)',
+                    what: '为什么有利润还会破产——现金时序的重要性',
+                    why: '现金流是企业的命脉。评审特别关注现金跑道是否足够。',
+                    how: '区分净利润vs现金流 → 追踪应收和应付 → 计算现金跑道 → 识别现金缺口',
+                    template: 'Year 1现金流预测：\n初始现金(融资)：$[融资金额]\n\n月度现金流：\n- 营业现金流：$[营收] - $[实际支出(考虑应收应付)] = $[月度净现金]\n- 投资现金流：$[资本支出，如购设备]\n- 融资现金流：$[后续融资]\n\n累计现金：$[期末现金] = 期初 + 月度净现金\n\n月度现金跑道：$[期末现金] ÷ $[月均烧钱速度] = [数字]个月\n风险点：[哪个月现金最紧张，预计$[金额]]',
+                    videos: [
+                        { title: 'Cash Flow Analysis for Startups', channel: '@cbinsights', description: '为什么现金流比利润更重要——初创企业现金流管理完全指南', link: 'https://youtube.com/results?search_query=startup+cash+flow+management' }
+                    ],
+                    mistakes: ['❌混淆净利润和现金流', '❌没有考虑应收帐款延迟', '❌现金跑道少于12个月', '❌没有月度追踪(只有年度预测)'],
+                    checklist: ['□有详细的月度现金流表', '□考虑了应收应付的时序', '□现金跑道≥15个月', '□识别了现金缺口和解决方案', '□有敏感度分析（收入延迟/支出增加时的情景）']
+                },
+                B3: {
+                    title: '客户经济学 (Customer Economics)',
+                    what: '计算客户的真实成本和价值',
+                    why: '了解每个客户的获取成本和终身价值，才能判断增长是否健康。',
+                    how: 'CAC计算 → LTV计算 → Payback Period → LTV:CAC比例验证',
+                    template: 'Year 1客户经济学：\n\n客户获取成本(CAC)：\n- Year 1营销预算：$[金额]\n- 预计新客数：[数字]\n- CAC = $[预算] ÷ [新客数] = $[CAC]\n\n客户终身价值(LTV)：\n- 月均利润(毛利 - 直接服务成本)：$[金额]/月\n- 平均留存月数(根据留存率推算)：[数字]个月\n- LTV = $[月利润] × [月数] = $[LTV]\n\nPayback Period(CAC回收期)：\n- 回收期 = $[CAC] ÷ $[月利润] = [数字]个月\n- 目标：< 12个月（最好< 6个月）\n\nLTV:CAC比例：\n- $[LTV] : $[CAC] = [比例]:1\n- 健康指标：≥ 3:1',
+                    videos: [
+                        { title: 'SaaS Metrics: CAC and LTV', channel: '@pacific_crest', description: 'David Skok教学如何计算和优化SaaS企业的CAC和LTV', link: 'https://youtube.com/results?search_query=CAC+LTV+SaaS+metrics+calculation' }
+                    ],
+                    mistakes: ['❌CAC太高，LTV太低(公司无法成长)', '❌Payback Period超过18个月', '❌LTV:CAC < 3:1', '❌没有考虑留存率(假设所有客户永不流失)'],
+                    checklist: ['□CAC计算清楚', '□LTV计算有留存率支撑', '□Payback Period < 12个月', '□LTV:CAC ≥ 3:1', '□针对不同客群有不同的CAC/LTV计算']
+                },
+                B4: {
+                    title: '融资与估值基础 (Funding & Valuation)',
+                    what: '如何理解估值、稀释度、回报倍数',
+                    why: '搞懂估值避免融资时被坑。评审用这些指标评估项目的投资回报。',
+                    how: 'Post-money vs Pre-money估值 → 稀释度计算 → 投资回报倍数(MoIC) → 融资轮次规划',
+                    template: 'Seed融资估值分析：\nPre-money估值：$[金额]\n融资金额：$[金额]\nPost-money估值：$[Pre-money] + $[融资] = $[Post-money]\n\n稀释度：\n- 创办人股份(融资前)：[百分比]%\n- 融资后股份：[百分比]% (= $融资 ÷ $Post-money)\n- 创办人新股份：[百分比]% (减少[百分比]pp)\n\nSeries A规划(18个月后)：\n- 预期估值：$[金额] (基于[成长指标]\n- 融资金额：$[金额]\n- 进一步稀释：[百分比]%\n\n投资回报倍数(假设未来$[金额]Exit)：\n- 早期投资人回报倍数：$[Exit价格] × [持股百分比] ÷ $[投资] = [倍数]x',
+                    videos: [
+                        { title: 'Startup Valuation Methods', channel: '@ycombinator', description: 'Y Combinator讲解Seed融资、Post-money估值、稀释度计算', link: 'https://youtube.com/results?search_query=startup+valuation+seed+funding' }
+                    ],
+                    mistakes: ['❌混淆Pre-money和Post-money', '❌估值过高或过低(没有依据)', '❌没有考虑稀释度(Series A会进一步稀释)'],
+                    checklist: ['□理解Pre/Post-money差别', '□估值有合理依据(同行业、growth metrics)', '□计算清楚股份稀释', '□规划了Series A时的估值和融资']
+                },
+                B5: {
+                    title: '敏感度分析 (Sensitivity Analysis)',
+                    what: '如果市场假设有偏差，财务模型还成立吗',
+                    why: '评审要看你对市场风险的认知，而非盲目乐观。敏感度分析展现思考深度。',
+                    how: '识别关键变数(客户数、客单价、留存率等) → 建立3层情景(乐观/正常/悲观) → 计算各情景下的净利润和现金跑道',
+                    template: '敏感度分析：Year 1净利润变化\n\n关键变数1 - 年度新客数：\n- 乐观情景(+30%)：[数字]人 → 净利润$[金额]\n- 正常情景：[数字]人 → 净利润$[金额]\n- 悲观情景(-30%)：[数字]人 → 净利润$[金额]\n\n关键变数2 - 客单价：\n- 乐观情景(+20%)：$[金额] → 净利润$[金额]\n- 正常情景：$[金额] → 净利润$[金额]\n- 悲观情景(-20%)：$[金额] → 净利润$[金额]\n\n关键变数3 - 客户留存率：\n- 乐观情景(+10pp)：[百分比]% → 净利润$[金额]\n- 正常情景：[百分比]% → 净利润$[金额]\n- 悲观情景(-10pp)：[百分比]% → 净利润$[金额]\n\n最坏情景(所有变数同时悲观)：净利润$[金额]，现金跑道[数字]个月',
+                    videos: [
+                        { title: 'Sensitivity Analysis in Excel', channel: '@excelisfun', description: '如何在Excel中建立敏感度分析，评估市场假设变化的影响', link: 'https://youtube.com/results?search_query=sensitivity+analysis+excel+financial+model' }
+                    ],
+                    mistakes: ['❌没有敏感度分析(被评审认为没有风险意识)', '❌乐观情景太乐观(不切实际)', '❌悲观情景不够悲观(没有真正的风险认知)'],
+                    checklist: ['□识别了3-5个关键变数', '□建立乐观/正常/悲观三层情景', '□每个情景都计算净利润和现金跑道', '□最坏情景下公司仍能存活(或有明确Plan B)', '□敏感度分析与风险管理章节呼应']
+                },
+                B6: {
+                    title: '投资回报分析 (Return Analysis)',
+                    what: '从投资人角度看这个项目能赚多少倍',
+                    why: '评审投资时考虑的是回报倍数。理解投资人视角能帮助你更好地沟通价值。',
+                    how: '预测5-10年的Exit估值 → 计算回报倍数 → 评估风险调整回报 → 比较同行业项目',
+                    template: '投资回报分析(基于$[融资金额]的Seed轮投资)：\n\n假设情景1 - 成功(中等)：\n- Year 5估值：$[金额](基于[成长倍数]x成长)\n- Exit假设：Year 5以$[金额]被收购\n- 投资回报倍数：$[Exit] ÷ $[融资] = [倍数]x\n\n假设情景2 - 超级成功(乐观)：\n- Year 5估值：$[金额]\n- Exit假设：Year 5以$[金额]被上市\n- 投资回报倍数：[倍数]x\n\n假设情景3 - 失败概率：\n- 失败概率：[百分比]%\n- 回报倍数：0.1x(部分资本回收)\n\n期望回报倍数(加权)：\n= [成功概率]% × [倍数]x + [失败概率]% × 0.1x = [期望倍数]x\n\n投资人回报率(IRR)：[百分比]%',
+                    videos: [
+                        { title: 'Venture Capital Returns and IRR', channel: '@sequoia', description: 'VC投资人如何评估项目的回报倍数和内部收益率', link: 'https://youtube.com/results?search_query=venture+capital+IRR+return+analysis' }
+                    ],
+                    mistakes: ['❌Exit估值没有依据', '❌忽视失败概率(假设100%成功)', '❌回报倍数过低(投资人不感兴趣)'],
+                    checklist: ['□有明确的Exit假设(被收购/上市)', '□计算了期望回报倍数', '□考虑了失败情景', '□IRR计算清楚', '□可与同行业项目做回报比较']
+                },
+                // MODULE C - PRESENTATION
+                C1: {
+                    title: '简报结构与视觉设计 (Presentation Structure & Design)',
+                    what: '如何组织10-15分钟的BP简报让评审印象深刻',
+                    why: '简报是第一印象。结构混乱或视觉糟糕会直接影响评审对产品的认知。',
+                    how: '开场(30秒hook) → 问题(1分钟) → 解决方案(2分钟) → 市场(1分钟) → 商业模式(1分钟) → 团队(1分钟) → 财务(1分钟) → 募资(30秒) → Q&A',
+                    template: '简报时间分配(12分钟)：\n0:00-0:30 - 开场：介绍自己、产品名字、一句话定义 (HOOK！)\n0:30-1:30 - 问题：背景故事+痛点数据+为什么现在解决\n1:30-3:30 - 解决方案：产品演示(视频或Live demo)+核心功能\n3:30-4:30 - 市场机会：TAM/SAM + Growth trend + Why Now\n4:30-5:30 - 商业模式：客群分类+定价+营收模式\n5:30-6:30 - 团队：创办人介绍+为什么你们能做成\n6:30-7:30 - 财务：Year 1-3营收+盈亏平衡+融资需求\n7:30-8:00 - 募资亮点：为什么投资你们\n8:00-12:00 - Q&A：准备回答常见问题',
+                    videos: [
+                        { title: 'How to Give a Great Pitch', channel: '@ycombinator', description: 'Paul Graham讲解如何给VCs一个令人印象深刻的pitch', link: 'https://youtube.com/results?search_query=how+to+pitch+startup+VC+Paul+Graham' },
+                        { title: 'Presentation Design Best Practices', channel: '@slidebean', description: '简报设计原则：如何用视觉化让复杂信息变简单', link: 'https://youtube.com/results?search_query=pitch+deck+design+slidebean' },
+                        { title: 'Kevin Hale - How to Pitch Your Startup', channel: 'Y Combinator', description: 'Kevin Hale亲授如何设计一个能说故事的简报', link: 'https://www.youtube.com/watch?v=17XZGUX_9iM' }
+                    ],
+                    mistakes: ['❌资料满满(一张投影片超过3点)', '❌时间不符(超过12分钟)', '❌没有产品演示(只有概念)', '❌设计参差不齐(公司不专业感)'],
+                    checklist: ['□有清晰的时间分配', '□每张投影片不超过3个重点', '□有产品演示(视频或demo)', '□设计风格统一专业', '□颜色和字体易于阅读', '□有故事线(开头→中段→结尾)']
+                },
+                C2: {
+                    title: '问答技巧 (Q&A Skills)',
+                    what: '如何应对评审的尖锐问题',
+                    why: '简报只是60%，Q&A决定最后的信任度。准备充足的答案能化解评审的疑虑。',
+                    how: '预测常见问题 → 准备3层答案(30秒、2分钟、5分钟版本) → 练习冷静回应 → 承认不知道而非胡诌',
+                    template: '常见问题与应答模板：\n\nQ1: 「为什么是现在做这个？」\nA: 「因为[技术成熟/消费习惯改变/市场规模达到X]/法规变化]，使得[机会点]。三年前没有[关键因素]，五年后[竞争对手]会进来。」\n\nQ2: 「你的竞争优势是什么？」\nA: 「我们的护城河在[技术/网络效应/品牌/首动者优势]，具体是[具体差异化点]。这个优势至少能保护我们[时间]。」\n\nQ3: 「融资金额是怎么算的？」\nA: 「基于Year 1的[运营计划]，我们需要投入$[金额]用于[人事/技术/营销等]，同时预留20%应急金。这个融资量给我们[月数]个月的跑道到达[里程碑]。」\n\nQ4: 「如果融资延迟怎么办？」\nA: 「我们有Plan B：[缩减成本方案/寻求收入加速/优化现金流]，可以使跑道延长至[月数]个月。」\n\nQ5: 「你们怎么知道客户真的需要这个？」\nA: 「我们已经[客户验证方式]，累计收集[数字]个潜在客户的反馈，[百分比]%表示愿意付费。」',
+                    videos: [
+                        { title: 'Handling Tough VC Questions', channel: '@ycombinator', description: '如何冷静、诚实地回答VCs的尖锐问题，而不是被激怒或慌张', link: 'https://youtube.com/results?search_query=VC+Q&A+pitch+tough+questions' }
+                    ],
+                    mistakes: ['❌被问住就支吾(显得不专业)', '❌胡诌答案(被发现时信任度直线下降)', '❌过度防守(评审觉得你心虚)', '❌答案太长(评审已经不听了)'],
+                    checklist: ['□预测了10+个常见问题', '□每个问题有3个版本答案(30秒/2分钟/5分钟)', '□练习了[回答时的冷静和肢体语言', '□有数据支撑答案(不是感觉)', '□准备了「我不知道但会Follow up」的应答方式']
+                },
+                C3: {
+                    title: '故事叙述力 (Storytelling)',
+                    what: '用故事而非数据打动评审',
+                    why: '评审看100份BP，只记得那些有故事的。故事制造情感连结，让你的项目更难忘。',
+                    how: '开场故事(为什么你创立这个) → 客户故事(一个具体客户的痛点和转变) → 愿景故事(Year 5你的产品会改变什么)',
+                    template: '故事架构：\n\n开场故事：「[个人经历或观察]，我意识到[深层问题]。[具体例子]显示这影响了[客群]。所以我[决定创立/团队聚集]来解决这个问题。」\n\n客户故事：「[客户名字/角色]曾经[面临的痛点]，导致[具体后果]。他们使用我们的[产品]后，[具体改变]，现在[成果]。」\n\n愿景故事：「想像Year 5，当[你的产品]被[数字]人/企业使用，世界会[改变点]。这不只是商业成功，更是[社会影响]。」',
+                    videos: [
+                        { title: 'The Art of Storytelling in Pitching', channel: '@ycombinator', description: '如何用故事而非数据来说服投资人和客户', link: 'https://youtube.com/results?search_query=storytelling+pitch+startup+emotional+connection' }
+                    ],
+                    mistakes: ['❌故事过长(浪费时间)', '❌故事与BP无关(让人困惑)', '❌故事太虚构(不可信)'],
+                    checklist: ['□有3个清晰的故事线(开场/客户/愿景)', '□故事与数据结合', '□故事能引发情感共鸣', '□故事时长不超过2分钟']
+                },
+                C4: {
+                    title: '肢体语言与声音表达 (Body Language & Vocal Skills)',
+                    what: '除了内容，你怎么说也很重要',
+                    why: '评审不只听你说什么，也看你怎么说。自信的表达能提升信任度50%。',
+                    how: '眼神接触 → 站姿 → 手势 → 语速 → 音量 → 停顿',
+                    template: '肢体语言检查清单：\n□ 眼神接触：轮流看评审(不要只看一个人或都不看)\n□ 站姿：挺胸，双脚稳站(不要摇晃或靠著讲台)\n□ 手势：自然指向投影片，强调重点(不要一直插口袋或挥动)\n□ 语速：正常说话速度，不要因为紧张加快\n□ 音量：足够清晰，最后一排能听到(带麦克风)\n□ 停顿：在重点前停顿0.5秒，让评审吸收\n□ 面部表情：展现你对产品的热情(不要面无表情)',
+                    videos: [
+                        { title: 'Body Language for Public Speaking', channel: '@ted', description: 'TED讲者分享如何用肢体语言增强演讲说服力', link: 'https://youtube.com/results?search_query=body+language+public+speaking+confidence' }
+                    ],
+                    mistakes: ['❌低头看投影片(背对评审)', '❌双手紧握(显得紧张)', '❌说话太快(评审跟不上)', '❌没有停顿(一直讲，无法吸收)'],
+                    checklist: ['□练习过至少5次完整简报', '□录影查看自己的肢体语言', '□有自然的眼神接触模式', '□站姿稳定专业', '□语速和音量清晰', '□面部表情展现热情']
+                },
+                C5: {
+                    title: '现场应急与临场反应 (On-the-Spot Handling)',
+                    what: '如果投影片故障、评审打断你、时间超时怎么办',
+                    why: '完美很难，但优雅应对故障是专业表现。',
+                    how: '备份计划 → 保持冷静 → 灵活应对 → 让评审感觉你控制全局',
+                    template: '常见突发状况与应对：\n\n情况1 - 投影片故障：「没问题，我仍然可以用[言语描述/拿出备份]说完故事。」不要慌张，直接用口头叙述和手势继续。\n\n情况2 - 评审打断提问：「好问题，我先回答你这个，然后回到原本的[议题]。」显示你听完问题，但仍有节奏感。\n\n情况3 - 时间超时：「我们时间有限，让我快速跳到[核心点]，Q&A时间再深入讨论其他部分。」掌握节奏，不要尴尬地说「我超时了」。\n\n情况4 - 评审看起来不感兴趣：增加互动感受，「你们对[之前提到的市场/竞争]特别关心吗？」转移焦点到他们感兴趣的。',
+                    videos: [
+                        { title: 'Crisis Management in Presentations', channel: '@toastmasters', description: '如何在演讲中优雅地应对突发状况和技术故障', link: 'https://youtube.com/results?search_query=presentation+crisis+management+technical+failure' }
+                    ],
+                    mistakes: ['❌应急时显得慌张(评审会失去信心)', '❌完全依赖投影片(无法独立叙述)', '❌被评审打断后就停止(应该继续主导)'],
+                    checklist: ['□有投影片的备份(USB+手机+云端)', '□不依赖投影片也能讲完故事', '□练习过处理中断和提问', '□有时间控制的应对方案', '□保持淡定是最好的应对']
+                },
+                // MODULE D - VIDEO
+                D1: {
+                    title: '商业影片企划 (Commercial Video Planning)',
+                    what: '商业影片的核心要素和故事架构',
+                    why: '一个30秒的影片能表达复杂的价值主张。视频素材已经成为融资简报的标配。',
+                    how: '定义目标(什么人看、希望他们怎么反应) → 故事框架(问题-解决-结果) → 视觉要素 → 配音/配乐',
+                    template: '商业影片企划书(30秒版本)：\n\n目标客群：[具体人物]\n核心讯息：「[一句话定义产品价值]」\n\n分镜脚本：\n0-5秒 - 场景/问题展现：[视觉化痛点]\n5-15秒 - 产品呈现：[产品如何解决问题]\n15-25秒 - 结果/转变：[客户得到的改变]\n25-30秒 - 品牌和Call To Action：[产品名+网站/联系方式]\n\n音频规划：\n旁白：[简洁有力的台词，配合视觉]\n配乐：[风格，如startup感/温暖感/激励感]\n音效：[强调关键时刻的音效]\n\n视觉风格：[色调、字体、动画风格]\n\n制作方案：[自制/找外包，预算$[金额]]',
+                    videos: [
+                        { title: 'How to Make a Startup Video', channel: '@wistia', description: 'Wistia教如何制作有效的startup商业影片，吸引投资人和用户', link: 'https://youtube.com/results?search_query=startup+business+video+production' }
+                    ],
+                    mistakes: ['❌影片太长或太短(没抓到节奏)', '❌产品介绍不清(观者不懂你做什么)', '❌视觉糟糕(自制但不专业)'],
+                    checklist: ['□有明确的目标客群和核心讯息', '□故事结构清晰(问题→解决→结果)', '□时长控制在30-60秒', '□视觉和配音风格统一', '□有清楚的Call to Action']
+                },
+                D2: {
+                    title: '影片制作技术 (Video Production Basics)',
+                    what: '如何用有限资源制作专业级影片',
+                    why: '不一定要花大钱。好的故事和简单的制作比大预算但故事差的影片更有效。',
+                    how: '用手机或简单摄影机 → 自然光或简易灯光 → 简单编辑软体(DaVinci/Adobe Premiere) → 配音和配乐',
+                    template: '影片制作检查清单：\n\n前期制作：\n□ 完成分镜脚本(Storyboard)\n□ 准备演员/Location\n□ 确认器材(手机足够，或租借摄影机)\n□ 测试音频收音\n\n制作：\n□ 充足的自然光(上午或傍晚最好)\n□ 稳定的手持或三脚架拍摄\n□ 多角度拍摄(宽景、中景、特写)\n□ 收音清晰(避免背景杂音)\n□ 备份所有素材\n\n后制：\n□ 剪辑和时序(确保流畅)\n□ 色彩分级(统一视觉风格)\n□ 字幕和文字\n□ 配音和配乐\n□ 多次预览和修改\n\n输出：\n□ 多种格式(16:9、1:1、9:16)\n□ 多个版本(有字幕/无字幕、有配音/无配音)',
+                    videos: [
+                        { title: 'Video Editing for Beginners', channel: '@filmriot', description: '免费或廉价的影片编辑软体教学，如何制作专业级质量', link: 'https://youtube.com/results?search_query=video+editing+tutorial+DaVinci+premiere' }
+                    ],
+                    mistakes: ['❌画质不清(解析度太低)', '❌声音不清(背景杂音)', '❌剪辑生硬(跳接感很强)', '❌色彩不统一(像拼凑的)'],
+                    checklist: ['□分镜脚本详细', '□拍摄地点和演员准备充足', '□音频清晰无杂音', '□编辑流畅自然', '□视觉风格统一', '□多次修改和预览']
+                },
+                D3: {
+                    title: '影片行销与分发 (Video Marketing & Distribution)',
+                    what: '怎么让你的影片被看到',
+                    why: '好影片也要好的发布策略。不同平台有不同的最佳做法。',
+                    how: '选择平台(YouTube/LinkedIn/TikTok/Instagram) → 优化标题/叙述/缩图 → 推广策略 → 追踪分析',
+                    template: '影片分发计划：\n\n平台1 - YouTube：\n标题：「[清晰、包含关键词的标题]」\n叙述：「[160字内的精华，包含连结]」\n缩图：[自制or专业设计]\n标签：[5-10个相关标签]\n播放清单：加入相关内容播放清单\n\n平台2 - LinkedIn：\n目标：[公司决策者]\n文案：[说故事风格的文案，1-2段]\n推广：邀请团队share + 联络合作伙伴\n\n平台3 - 其他(TikTok/Instagram)：\n版本：[剪辑为15-30秒版本]\n风格：[符合平台文化]\n\n推广预算(选择性)：\n YouTube广告：$[金额]\n LinkedIn推广：$[金额]\n\n成功指标：\n□ 点击率(CTR) > [百分比]%\n□ 观看率(完成率) > [百分比]%\n□ 转换(点击联系、查看更多资讯) > [数字]',
+                    videos: [
+                        { title: 'YouTube SEO and Video Marketing', channel: '@thesassygeek', description: '如何优化影片标题、叙述、标签来提升搜寻排名和点击率', link: 'https://youtube.com/results?search_query=YouTube+SEO+video+marketing+strategy' }
+                    ],
+                    mistakes: ['❌标题和叙述太平淡(点击率低)', '❌没有Call to Action(观者不知道怎么办)', '❌不同平台用同样内容(没有针对优化)'],
+                    checklist: ['□标题有吸引力且含关键词', '□叙述清楚且有Call to Action', '□缩图设计吸引(颜色对比、文字)', '□针对不同平台优化版本', '□有推广计划', '□追踪点击率和完成率指标']
+                }
+            };
+
+            const handleSectionClick = (section) => {
+                setCurrentSection(section);
+                setCurrentModule(section[0]);
+                setCurrentPage('content');
+            };
+
+            const handleModuleClick = (module) => {
+                setCurrentModule(module);
+                setCurrentSection(modules[module].sections[0]);
+                setCurrentPage('content');
+            };
+
+            const handleHome = () => {
+                setCurrentPage('home');
+            };
+
+            const handleDisclaimer = () => {
+                setShowDisclaimer(true);
+            };
+
+            const acceptDisclaimer = () => {
+                setDisclaimerAccepted(true);
+                sessionStorage.setItem('disclaimerSeen', 'true');
+                setShowDisclaimer(false);
+            };
+
+            const DisclaimerModal = () => (
+                <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+                    <div className="bg-white rounded-lg max-w-2xl max-h-96 overflow-y-auto p-6">
+                        <h2 className="text-xl font-bold mb-4 text-red-600">免责声明与使用须知</h2>
+                        <div className="text-sm leading-relaxed space-y-3">
+                            <p className="font-semibold">本学习平台由李海硕个人基于对 MEC (Model Entrepreneur Competition) Legacy 比赛的理解与经验所建立，纯属个人意见与建议。</p>
+
+                            <div>
+                                <p className="font-semibold mb-2">重要声明：</p>
+                                <ol className="list-decimal list-inside space-y-2 text-xs">
+                                    <li>本平台所有内容仅代表李海硕个人观点，不代表 MEC 比赛主办单位、任何协办单位或赞助商的官方立场。</li>
+                                    <li>本平台内容不构成对任何参赛结果的保证或承诺。</li>
+                                    <li>所有参赛者不应因本平台提供的任何建议或分析，在比赛结果不如预期时，将这些内容作为向主办单位提出抗议、申诉或进行任何形式辩驳的依据。</li>
+                                    <li>本平台为自发性、非商业性的教育资源，目标仅为鼓励更多学生参加 MEC 比赛，并协助参赛者提升商业提案能力。</li>
+                                    <li>本平台引用的决选队伍案例仅供教学参考，不代表对该队伍表现的全面评价。</li>
+                                    <li>商业计划书的撰写与评审涉及多元观点，本平台建议仅为众多可能方法之一。</li>
+                                </ol>
+                            </div>
+
+                            <p className="text-xs italic">使用本平台即表示您已阅读、理解并同意上述声明。</p>
+                            <p className="text-xs">建立者：李海硕 | 联系：roy722@gmail.com | 最后更新：2026年3月</p>
+                        </div>
+                        <button
+                            onClick={acceptDisclaimer}
+                            className="mt-4 w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+                        >
+                            我已阅读并同意
+                        </button>
+                    </div>
+                </div>
+            );
+
+            const renderContent = () => {
+                if (currentPage === 'home') {
+                    return (
+                        <div className="max-w-6xl mx-auto">
+                            <div className="bg-gradient-to-r from-blue-900 to-purple-900 text-white p-12 rounded-lg mb-8">
+                                <h1 className="text-4xl font-bold mb-4">MEC Legacy 商业提案学习中心</h1>
+                                <p className="text-xl">完整的 BP 写作、财务建模、简报与影片制作学习平台</p>
+                                <p className="text-sm mt-4 opacity-90">为 MEC Legacy 商业计划书比赛参赛者打造的综合学习资源</p>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                {Object.entries(modules).map(([key, module]) => (
+                                    <div
+                                        key={key}
+                                        onClick={() => handleModuleClick(key)}
+                                        className={`${module.bgColor} text-white p-6 rounded-lg cursor-pointer hover:shadow-lg transition-all`}
+                                    >
+                                        <div className="text-3xl mb-3">{module.icon}</div>
+                                        <h3 className="text-2xl font-bold mb-2">{module.title}</h3>
+                                        <p className="text-sm opacity-90">{module.sections.length} 个主题</p>
+                                        <p className="text-xs opacity-75 mt-2">点击开始学习</p>
+                                    </div>
+                                ))}
+                            </div>
+
+                            <div className="bg-white p-8 rounded-lg shadow mb-8">
+                                <h2 className="text-2xl font-bold mb-4">如何使用本平台</h2>
+                                <ol className="list-decimal list-inside space-y-3 text-gray-700">
+                                    <li><strong>选择模块：</strong>从四大模块选择你需要学习的领域</li>
+                                    <li><strong>深入学习：</strong>每个主题包含「是什么」「为什么」「怎么做」三层解释</li>
+                                    <li><strong>实战模板：</strong>每个主题提供填空模板，可直接套用到你的 BP</li>
+                                    <li><strong>推荐资源：</strong>观看精选影片加深理解</li>
+                                    <li><strong>完整检查表：</strong>确保每个主题的所有要点都被涵盖</li>
+                                </ol>
+                            </div>
+
+                            <div className="bg-blue-50 p-8 rounded-lg">
+                                <h2 className="text-2xl font-bold mb-4">关于这个平台</h2>
+                                <p className="text-gray-700 mb-3">本平台整合了 24 支 MEC Legacy 2025 决选队伍的成功模式、商业模式分析、财务预测和简报技巧。</p>
+                                <p className="text-gray-700">目的是帮助更多学生理解评审在寻找什么、怎样的 BP 能进决选、什么样的团队和商业模式最吸引投资人。</p>
+                                <button onClick={handleDisclaimer} className="mt-4 text-sm text-blue-600 hover:underline">
+                                    查看完整免责声明
+                                </button>
+                            </div>
+                        </div>
+                    );
+                }
+
+                const content = contentData[currentSection];
+                if (!content) return <div>内容载入中...</div>;
+
+                return (
+                    <div className="max-w-4xl mx-auto">
+                        <div className={`${modules[currentModule].bgColor} text-white p-8 rounded-lg mb-6`}>
+                            <h1 className="text-3xl font-bold">{content.title}</h1>
+                            <p className="text-sm mt-2 opacity-90">模块 {currentModule} - {modules[currentModule].title}</p>
+                        </div>
+
+                        <div className="space-y-6">
+                            <div className="bg-white p-6 rounded-lg shadow">
+                                <h3 className="text-lg font-bold text-blue-900 mb-2">是什么？ (What)</h3>
+                                <p className="text-gray-700">{content.what}</p>
+                            </div>
+
+                            <div className="bg-white p-6 rounded-lg shadow">
+                                <h3 className="text-lg font-bold text-blue-900 mb-2">为什么？ (Why)</h3>
+                                <p className="text-gray-700">{content.why}</p>
+                            </div>
+
+                            <div className="bg-white p-6 rounded-lg shadow">
+                                <h3 className="text-lg font-bold text-blue-900 mb-2">怎么做？ (How)</h3>
+                                <p className="text-gray-700 mb-3">{content.how}</p>
+                            </div>
+
+                            {content.template && (
+                                <div className="bg-yellow-50 p-6 rounded-lg border-l-4 border-yellow-400">
+                                    <h3 className="text-lg font-bold text-yellow-900 mb-3">实战模板 (Template)</h3>
+                                    <pre className="bg-white p-4 rounded text-xs overflow-x-auto whitespace-pre-wrap break-words font-mono">
+                                        {content.template}
+                                    </pre>
+                                </div>
+                            )}
+
+                            {content.videos && content.videos.length > 0 && (
+                                <div className="bg-green-50 p-6 rounded-lg border-l-4 border-green-400">
+                                    <h3 className="text-lg font-bold text-green-900 mb-3">推荐学习资源 (Videos)</h3>
+                                    <div className="space-y-3">
+                                        {content.videos.map((video, idx) => (
+                                            <div key={idx} className="bg-white p-3 rounded">
+                                                <p className="font-semibold text-sm">{video.title}</p>
+                                                <p className="text-xs text-gray-600 mt-1">频道: {video.channel}</p>
+                                                <p className="text-xs text-gray-700 mt-1">{video.description}</p>
+                                                <a href={video.link} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline mt-2 inline-block">
+                                                    查看影片 →
+                                                </a>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
+                            {content.mistakes && (
+                                <div className="bg-red-50 p-6 rounded-lg border-l-4 border-red-400">
+                                    <h3 className="text-lg font-bold text-red-900 mb-3">常见错误 (Common Mistakes)</h3>
+                                    <ul className="space-y-2">
+                                        {content.mistakes.map((mistake, idx) => (
+                                            <li key={idx} className="text-sm text-red-800">{mistake}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+
+                            {content.checklist && (
+                                <div className="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-400">
+                                    <h3 className="text-lg font-bold text-purple-900 mb-3">完整检查清单 (Checklist)</h3>
+                                    <ul className="space-y-2">
+                                        {content.checklist.map((item, idx) => (
+                                            <li key={idx} className="text-sm text-purple-800">{item}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="mt-8 flex justify-between">
+                            <button
+                                onClick={() => {
+                                    const sections = modules[currentModule].sections;
+                                    const currentIdx = sections.indexOf(currentSection);
+                                    if (currentIdx > 0) {
+                                        setCurrentSection(sections[currentIdx - 1]);
+                                    }
+                                }}
+                                className="px-6 py-2 bg-gray-400 text-white rounded hover:bg-gray-500"
+                            >
+                                上一个
+                            </button>
+                            <button
+                                onClick={() => {
+                                    const sections = modules[currentModule].sections;
+                                    const currentIdx = sections.indexOf(currentSection);
+                                    if (currentIdx < sections.length - 1) {
+                                        setCurrentSection(sections[currentIdx + 1]);
+                                    }
+                                }}
+                                className="px-6 py-2 bg-gray-400 text-white rounded hover:bg-gray-500"
+                            >
+                                下一个
+                            </button>
+                        </div>
+                    </div>
+                );
+            };
+
+            return (
+                <div className="flex h-screen bg-gray-100">
+                    {showDisclaimer && <DisclaimerModal />}
+
+                    {/* Sidebar */}
+                    <div className={`${sidebarOpen ? 'w-64' : 'w-0'} smooth-transition bg-white shadow-lg overflow-y-auto`}>
+                        <div className="p-4 sticky top-0 bg-white border-b">
+                            <button
+                                onClick={() => setSidebarOpen(false)}
+                                className="mb-4 p-2 hover:bg-gray-100 rounded"
+                            >
+                                ✕
+                            </button>
+                            <button
+                                onClick={handleHome}
+                                className="w-full text-left px-4 py-2 rounded hover:bg-gray-100 font-bold mb-4"
+                            >
+                                首页
+                            </button>
+                        </div>
+
+                        {Object.entries(modules).map(([key, module]) => (
+                            <div key={key} className="border-b">
+                                <button
+                                    onClick={() => handleModuleClick(key)}
+                                    className={`w-full text-left px-4 py-3 font-bold ${module.bgColor} text-white hover:opacity-90`}
+                                >
+                                    {module.icon} {module.title}
+                                </button>
+                                {currentModule === key && (
+                                    <div className="bg-gray-50">
+                                        {module.sections.map((section) => (
+                                            <button
+                                                key={section}
+                                                onClick={() => handleSectionClick(section)}
+                                                className={`w-full text-left px-6 py-2 text-sm ${
+                                                    currentSection === section
+                                                        ? 'bg-blue-100 border-l-4 border-blue-600 text-blue-900 font-semibold'
+                                                        : 'hover:bg-gray-100'
+                                                }`}
+                                            >
+                                                {section} - {contentData[section]?.title.substring(0, 20)}...
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        ))}
+
+                        <div className="p-4 border-t text-xs text-gray-500">
+                            <p className="mb-2">版本: v2.0</p>
+                            <p className="mb-2">建立者: 李海硕</p>
+                            <button
+                                onClick={handleDisclaimer}
+                                className="text-blue-600 hover:underline"
+                            >
+                                查看免责声明
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Main Content */}
+                    <div className="flex-1 overflow-auto">
+                        <div className="flex items-center justify-between p-4 bg-white border-b shadow">
+                            <button
+                                onClick={() => setSidebarOpen(!sidebarOpen)}
+                                className="p-2 hover:bg-gray-100 rounded"
+                            >
+                                ☰
+                            </button>
+                            <h2 className="text-lg font-bold">MEC 商业提案学习中心</h2>
+                            <div className="text-sm text-gray-500">
+                                {currentPage === 'home' ? '首页' : `${currentModule} - ${currentSection}`}
+                            </div>
+                        </div>
+                        <div className="p-8">
+                            {renderContent()}
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<MecLearningHub />);
+    </script>
+</body>
+</html>

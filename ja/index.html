@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEC Legacy ビジネス提案学習センター</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .smooth-transition { transition: all 0.3s ease; }
+        .module-navy { background: linear-gradient(135deg, #1a365d 0%, #2d5a8c 100%); }
+        .module-green { background: linear-gradient(135deg, #22543d 0%, #2f855a 100%); }
+        .module-purple { background: linear-gradient(135deg, #44337a 0%, #6b46c1 100%); }
+        .module-orange { background: linear-gradient(135deg, #7c2d12 0%, #ea580c 100%); }
+        .card-hover { transition: all 0.2s ease; }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        function MecLearningHub() {
+            const [sidebarOpen, setSidebarOpen] = useState(true);
+            const [currentPage, setCurrentPage] = useState('home');
+            const [currentModule, setCurrentModule] = useState('A');
+            const [currentSection, setCurrentSection] = useState('A1');
+            const [expandedTopics, setExpandedTopics] = useState({});
+            const [showDisclaimer, setShowDisclaimer] = useState(false);
+            const [disclaimerAccepted, setDisclaimerAccepted] = useState(false);
+            const contentRef = useRef(null);
+
+            useEffect(() => {
+                if (contentRef.current) {
+                    contentRef.current.scrollTop = 0;
+                }
+            }, [currentPage, currentSection]);
+
+            const moduleTitles = {
+                A: 'ビジネス基礎知識',
+                B: '財務・データ習得',
+                C: 'プレゼン・実行力',
+            };
+            const moduleTitles = {
+                A: 'ビジネス基礎知識',
+                B: '財務・データ習得',
+                C: 'プレゼン・実行力',
+                D: '動画プロダクション'
+            };
+
+            const topics = {
+                A: 'ビジネス基礎知識',
+                B: '財務・データ習得',
+                C: 'プレゼン・実行力',
+                D: '動画プロダクション'
+            };
+
+            const topics = {
+                A1: {
+                    title: 'エグゼクティブサマリー',
+                    what: '1-2段落のビジネス概要で、バリュープロポジション、ターゲット市場、収益モデルを含むもの',
+                    why: '投資家があなたのビジネスをすぐに理解する必要があります。明確なエグゼクティブサマリーは資金を得たスタートアップと無視されたスタートアップを区別します。',
+                    how: '4つの質問に答えてください：どの問題を解決しているか？誰がそれを持っているか？いくら課金するか？なぜ勝つのか？',
+                    template: 'MEC Legacyへようこそ。私たちは[問題]を解決しています。市場規模は[数字]で、主なターゲットは[セグメント]です。私たちのソリューションは[ユニークな利点]を提供します。初年度の目標収益は$[金額]です。',
+                    videos: [
+                        { title: 'Y Combinator Executive Summary Guide', channel: '@ycombinator', description: 'Y Combinatorが効果的なエグゼクティブサマリーの書き方を解説', link: 'https://youtube.com/results?search_query=Y+Combinator+executive+summary' },
+                        { title: 'Slidebean: Pitch Deck Startup Tutorial', channel: '@slidebean', description: 'ピッチデックでのエグゼクティブサマリーの構成方法', link: 'https://youtube.com/results?search_query=Slidebean+pitch+deck+startup' }
+                    ],
+                    mistakes: ['❌曖昧すぎる（投資家に何をするのか不明）', '❌長すぎる（2段落以上）', '❌数字なし（市場規模と収益がない）', '❌競争優位性を説明していない', '❌ターゲット市場が明確でない'],
+                    checklist: ['□市場規模が数字で示されている', '□ターゲット顧客が明確', '□競争優位性が明確', '□1年目の財務目標がある', '□読むのに2分以下', '□問題と解決策が明確']
+                },
+                A2: {
+                    title: 'プロダクト＆バリュープロポジション',
+                    what: '顧客にとって他と違う理由と、解決する具体的な問題',
+                    why: '素晴らしい製品のみでなく、「なぜ今それが必要か」を審査員に理解させることが重要です。',
+                    how: 'ペイン→ソリューション→バリュープロポジション→ユニークな違いの順序で説明。競争製品との機能比較表を含める。',
+                    template: '問題：[顧客のペイン、具体例を含む]。現在の解決方法：[既存の選択肢]は高すぎる/複雑すぎる/遅い。私たちのソリューション：[コア機能3つ]。ユニークな点：[モート/防御可能な利点]。',
+                    videos: [
+                        { title: 'Value Proposition Design Workshop', channel: '@strategyzer', description: 'バリュープロポジション・キャンバスで顧客のニーズをマッピング', link: 'https://youtube.com/results?search_query=value+proposition+design+canvas' }
+                    ],
+                    mistakes: ['❌製品の機能を述べているだけ（ペインを解決していない）', '❌ターゲット顧客なしで「万能製品」を売り込む', '❌他製品との違いがない', '❌バリュープロポジションが抽象的（「最高の」「革新的」だけ）', '❌フィーチャー＝ベネフィットを混同'],
+                    checklist: ['□顧客のペイン・ポイントが具体的', '□既存の代替手段が説明されている', '□3つ以上の主要機能が説明されている', '□「なぜあなただけ」がはっきりしている', '□競争製品との比較がある', '□顧客セグメントごとに異なるバリュープロポジション']
+                },
+                A3: {
+                    title: '市場分析',
+                    what: 'TAM/SAM/SOM、成長率、顧客ニーズ、市場動向',
+                    why: '大きな市場は起業成功の必須条件。審査員は「十分なニーズがあるか」「十分に成長しているか」を見ます。',
+                    how: 'TAM（全体市場）→SAM（アクセス可能市場）→SOM（目標市場）→成長率。複数の情報源から検証（業界報告書、統計、専門家意見）。',
+                    template: 'TAM：[業界全体の市場規模]（2025年）、SAM：[競争可能な市場]、SOM：[年1の目標市場]。成長率：[CAGR]%。市場機会が存在する根拠：[トレンド1]、[トレンド2]、[トレンド3]。',
+                    videos: [
+                        { title: 'TAM SAM SOM Market Sizing', channel: '@sequoia', description: 'Sequoia\'s how to calculate TAM, SAM, SOMの完全ガイド', link: 'https://youtube.com/results?search_query=TAM+SAM+SOM+market+sizing' }
+                    ],
+                    mistakes: ['❌TAM/SAM/SOMを計算していない（「十分な市場があります」だけ）', '❌市場規模が不合理（農業セクターで$1B超？検証なし）', '❌ボトムアップ計算がない（実際の顧客数に基づかない）', '❌成長率が市場レベルに基づかない', '❌競争可能市場（SAM）を考慮していない'],
+                    checklist: ['□TAM、SAM、SOMが数字で明記', '□複数の情報源から検証', '□市場成長率が示されている', '□ボトムアップ計算（顧客×価格）で検証', '□市場機会の根拠が複数', '□3年間の成長予測がある']
+                },
+                A4: {
+                    title: '顧客セグメンテーション',
+                    what: '主要顧客グループの分類、各セグメントのサイズと特性',
+                    why: '万能製品は万能でなく、「どの顧客に最初に売るか」が明確でないと戦略が崩壊します。',
+                    how: '3〜5つの明確なセグメント→各セグメントのサイズ→ペイン・ポイント→価格意思決定→参入戦略の順序。',
+                    template: 'セグメント1 [名前]：[業界/職業]、サイズ [数字]人/企業。ペイン：[具体的]。価格受容：$[金額]/月。参入時期：[時期]。\\nセグメント2 [名前]：[業界/職業]、サイズ [数字]人/企業。',
+                    videos: [
+                        { title: 'Customer Segmentation', channel: '@strategyzer', description: 'ビジネスモデルのための顧客セグメント戦略', link: 'https://youtube.com/results?search_query=customer+segmentation+strategy' }
+                    ],
+                    mistakes: ['❌セグメントが曖昧（「アジアの企業」は特定不可）', '❌サイズの数字がない', '❌すべてのセグメントが同じペイン・ポイント（実はセグメント化されていない）', '❌セグメント間の参入の優先順位がない', '❌セグメントごとの価格戦略がない'],
+                    checklist: ['□少なくとも3つの異なるセグメント', '□各セグメントのサイズが数字である', '❌セグメント間でペイン・ポイントが異なる', '□年1の参入シーケンスが明確', '□円グラフまたは表での視覚化', '□各セグメントの固有の参入戦略']
+                },
+                A5: {
+                    title: '競争分析',
+                    what: '市場で似た仕事をしている者と、なぜあなたが勝つか',
+                    why: '「競争がない」は最大の赤信号です。審査員は「競争環境を明確に理解しているか」と「防御戦略」を見ます。',
+                    how: '直接競争3社以上+間接的代替2社以上+大企業参入リスク→機能比較表→護濠分析',
+                    template: '競争分析：\\n直接競争者：[競争1名]—[主な利点]だが[私たちの利点]が不足。[競争2名]—[主な利点]だが価格が高い/UXが悪い。[競争3名]—[主な利点]だが[機能]をサポートしない。\\n間接的代替：顧客は[代替1]を選べます（$[額]だが効果が低い）、または[代替2]（だが[追加コスト]が必要）。\\n私たちの護濠：[技術/ブランド/ネットワーク効果/スイッチングコスト/規模利点]、[期間]は競争優位性を保護するはず。',
+                    videos: [
+                        { title: 'Porter Five Forces Competitive Analysis', channel: '@strategicmgmt', description: 'Porterの5つの力フレームワークで競争環境を分析', link: 'https://youtube.com/results?search_query=Porter+five+forces+competitive+analysis' }
+                    ],
+                    mistakes: ['❌「競争がない」（巨大な赤信号）', '❌名前を列挙するだけで比較しない（利点が見えない）', '❌代替を無視（顧客は従来の方法を選べることが「競争」）', '❌護濠が不明確または弱い', '❌大企業参入脅威を過小評価（彼らはお金と人がいる）'],
+                    checklist: ['□直接競争3社以上+間接的代替2社以上', '□詳細な比較表', '□大企業参入の可能性を評価', '□護濠源が明確', '□護濠が最低3年間は持続可能', '□主要競争者に対処する具体的戦略']
+                },
+                A6: {
+                    title: 'マーケティング戦略',
+                    what: '顧客が製品を知り、購入する方法',
+                    why: '素晴らしい製品でも認知がなければ失敗します。審査員は「明確な顧客獲得論理」「合理的なコスト」「スケーラビリティ」を見ます。',
+                    how: '2-3の主要チャネル選択→各チャネルの予算+CAC→LTV計算→LTV:CAC≥3:1を検証→KPI設定',
+                    template: 'マーケティング計画：\\nチャネル1 [チャネル名]：[顧客セグメント]をターゲット、年1予算$[額]、目標新規顧客[数]人、期待CAC$[額]、期待コンバージョン率[パーセント]%。\\nチャネル2 [チャネル名]：[顧客セグメント]をターゲット、年1予算$[額]、目標新規顧客[数]人。\\nLTV計算：月間平均顧客利益$[額]×平均保持月数[数]=$[LTV]。\\nLTV:CAC比率=[比率]:1、健全なメトリクス達成（≥3:1）。',
+                    videos: [
+                        { title: 'CAC and LTV Metrics for Startups', channel: '@sequoia', description: '顧客獲得コストと生涯価値の計算、健全な成長の理解', link: 'https://youtube.com/results?search_query=CAC+LTV+startup+metrics' }
+                    ],
+                    mistakes: ['❌「すべてのチャネルを使う」（リソースが分散、焦点なし）', '❌CAC=0と仮定（非現実的）', '❌獲得だけで保持を無視', '❌LTV計算がコストを控除していない', '❌チャネル選択がオーディエンスと合致していない（TikTokでB2B?）'],
+                    checklist: ['□2-3の主要チャネルが明確に定義', '□各チャネルの予算額', '□CAC計算済み', '□LTV計算済み', '□LTV:CAC≥3:1', '□保持とコンバージョン率の仮定を提供', '□各チャネルの年1 KPIが明確']
+                },
+                A7: {
+                    title: '運営計画',
+                    what: '今から3年間までの段階的アクション',
+                    why: '審査員は「明確なマイルストーン」「現実的なタイムライン」「十分なリソース計画」を見る必要があります。',
+                    how: '1年目の月次/四半期計画→チーム雇用タイムライン→サプライチェーン/パートナーシップ→2-3年の拡大ロジック→KPI追跡',
+                    template: '1年目の運営マイルストーン：\\nQ1 [月]：[マイルストーン1 例：MVP完了]、所有者[名]、予算$[額]。\\nQ2 [月]：[マイルストーン2 例：ユーザー検証]、所有者[名]、予算$[額]。\\nQ3 [月]：[マイルストーン3 例：パイロット開始]、所有者[名]、予算$[額]。\\nQ4 [月]：[マイルストーン4 例：収益目標達成]、所有者[名]、予算$[額]。\\nチーム雇用：[時期][職種]雇用、[時期][職種]雇用。',
+                    videos: [
+                        { title: 'Project Management and Gantt Charts', channel: '@projectmanagementacademy', description: 'スタートアップの複雑なプロジェクト計画のための実践的ガントチャート', link: 'https://youtube.com/results?search_query=gantt+chart+project+planning+startup' }
+                    ],
+                    mistakes: ['❌「初年度に10市場に参入」（非現実的）', '❌マイルストーンが多すぎるか曖昧（「マーケティングを終了」はマイルストーンではない）', '❌リソース要件が述べられていない', '❌サプライチェーン時間を無視（工具化には6ヶ月必要）', '❌クリティカルパス分析がない'],
+                    checklist: ['□5-8つの明確な1年目マイルストーン', '□各マイルストーンに成果物+所有者+予算', '□ガントチャートまたはタイムラインを含む', '□チーム雇用タイムラインあり', '□サプライチェーン/パートナーシップタイムラインを検討', '□明確な2-3年拡大戦略', '□KPI追跡表を含む']
+                },
+                A8: {
+                    title: 'リスク管理',
+                    what: '何が間違いうるか、どのように対応するか',
+                    why: '完璧な計画はありません。審査員は「明確なリスク認識」と「対応戦略」を見ます。偽りの自信ではなく。',
+                    how: '5社以上のリスク特定（市場/技術/運営/財務/規制）→可能性×影響マトリックス→各リスクに戦略+Plan B',
+                    template: 'リスク管理マトリックス：\\nリスク1 [具体的リスク説明]：可能性[高/中/低]、影響[高/中/低]、戦略[具体的対応]、Plan B[バックアップ計画]。\\nリスク2 [具体的リスク説明]：可能性[高/中/低]、影響[高/中/低]、戦略[具体的対応]、Plan B[バックアップ計画]。\\n[各高リスク項目には明確な監視メトリックスとトリガーが必要]',
+                    videos: [
+                        { title: 'Risk Management Framework', channel: '@projectmanagementacademy', description: 'リスクマトリックスを使用して様々なプロジェクトリスクを評価・管理', link: 'https://youtube.com/results?search_query=risk+management+matrix+startups' }
+                    ],
+                    mistakes: ['❌戦略なしでリスクを列挙するだけ（非専門的）'],
+                    checklist: ['□5社以上のリスク特定', '□マトリックス形式で優先度表示', '□高リスク項目に具体的戦略', '□2-3のリスクにPlan B', '□監視メトリックスとトリガーを定義', '□複数の側面カバー（規制/技術/市場/財務リスク）']
+                },
+                A9: {
+                    title: '資金調達戦略',
+                    what: '必要な金額、使用方法、Series Aが必要な時期',
+                    why: '資金額と配分が間違うと成功に直結します。審査員は賢明な支出と明確なリターンパスを見たいと考えています。',
+                    how: '1年目予想支出計算→20-30%のコンティンジェンシー追加→5カテゴリー(人員、技術、マーケティング、運営、その他)に配分→資金調達マイルストーン説明',
+                    template: '1年目総資金要件：$[額]\\n配分：\\n- 人員(給与+福利厚生)：$[額]([パーセント]%)、[数]人の雇用\\n- 製品開発(技術+エンジニアリング)：$[額]([パーセント]%)\\n- マーケティング&営業：$[額]([パーセント]%)\\n- 運営(オフィス/機器/法務)：$[額]([パーセント]%)\\n- コンティンジェンシー&その他：$[額]([パーセント]%)\\nマイルストーン：[指標]達成時Series A開始、次ラウンド予想必要額$[額]。',
+                    videos: [
+                        { title: 'Startup Funding 101', channel: '@y_combinator', description: 'Paul Grahamがスタートアップ資金調達段階と計算方法を説明', link: 'https://youtube.com/results?search_query=startup+funding+seed+series+A' }
+                    ],
+                    mistakes: ['❌資金額が任意に見える（計算論理が不明）', '❌コンティンジェンシー予算なし（滑走路が短すぎる）', '❌非現実的配分（人員が5%のみ?）', '❌資金使用進捗レポートなし', '❌Series A計画がない'],
+                    checklist: ['□資金額に詳細な計算論理', '□5つの配分カテゴリーが明確', '□20-30%コンティンジェンシーを含む', '□滑走路≥15ヶ月', '□1年目収益進捗が火傷率を削減する方法を説明', '□明確なSeries Aマイルストーン']
+                },
+                A10: {
+                    title: 'チーム',
+                    what: 'ファウンダーと主要チームメンバーの背景、経験、役割',
+                    why: '投資家はチームに投資します。10人の夢のチームは100人の平凡なチームに勝ります。',
+                    how: 'ファウンダーごとに1カード(経験+プロジェクトとの関連性)+1-2のアドバイザー/投資家の推薦状(オプション)',
+                    template: '[ファウンダー1名]\\n背景：[教育+職歴、2-3文]\\nなぜ適任か：[製品との関連経験]\\n役割：[具体的責任]\\n\\n[ファウンダー2名]\\n背景：[教育+職歴、2-3文]\\nなぜ適任か：[製品との関連経験]\\n役割：[具体的責任]\\n\\n[オプション]アドバイザー/投資家の推薦：[名前+職名/企業]',
+                    videos: [
+                        { title: 'Building the Right Team for Your Startup', channel: '@ycombinator', description: 'Y Combinatorがチーム力と補完的スキルを評価', link: 'https://youtube.com/results?search_query=startup+team+building+Y+Combinator' }
+                    ],
+                    mistakes: ['❌ファウンダー説明が履歴書のように見える（長すぎる）', '❌なぜ適任かを説明していない（論理なし）', '❌チームサイズが初年度に大きすぎる（10人以上）', '❌背景が多様性を欠く（エンジニアのみまたはマーケティングのみ）'],
+                    checklist: ['□各ファウンダーに明確な背景サマリー', '□各人が適任である理由が明確（具体的経験）', '□役割分業が明確（誰がtech、誰がmarketing）', '□チームサイズが資金額と合致', '□高レベルアドバイザーまたは投資家の推薦（オプションだが価値あり）']
+                },
+                A11: {
+                    title: '財務予測',
+                    what: '次の3-5年の推定収益、コスト、利益',
+                    why: '審査員は予測を使用して市場可能性、単位経済学、リターン倍数を評価します。数字はデータに基づく必要があり、推測ではなく。',
+                    how: '1年目月次予測→2-3年四半期ごと→P&L(損益計算書)+キャッシュフロー計算書+感度分析',
+                    template: '1年目収益予測(月次)：\\n基本仮定：\\n- [数]新規顧客/月、[パーセント]%年間複合成長\\n- 平均顧客価値$[額]、年[頻度]購入\\n- 顧客保持率[パーセント]%\\n\\n損益計算書サマリー：\\n1年目：収益$[額]、売上原価$[額]、粗利益$[額]([マージン]%)、営業費用$[額]、純利益$[額]。\\n2年目：収益$[額]、粗利益$[額]([マージン]%)、純利益$[額]。\\n3年目：収益$[額]、粗利益$[額]([マージン]%)、純利益$[額]。',
+                    videos: [
+                        { title: 'Financial Modeling for Startups', channel: '@corporatefinanceinstitute', description: 'スタートアップのための完全な財務モデル チュートリアル：現実的な収益とコスト予測の構築', link: 'https://youtube.com/results?search_query=financial+modeling+startups+excel' }
+                    ],
+                    mistakes: ['❌1年目収益が不可解（「約100万」）', '❌粗利益が明らかにインフレしている（農産物が80%を主張）', '❌P&Lのみ、キャッシュフローなし', '❌基本仮定がない（なぜこの数字？）', '❌感度分析なし（失敗シナリオが不足）'],
+                    checklist: ['□明確な基本仮定（顧客数、CAC、保持率）', '□粗利益が業界ベンチマークと合致', 'P&Lが収益、コスト、粗利益、費用、純利益を含む', '□キャッシュフロー計算書を含む（純利益より重要なことが多い）', '□3シナリオ分析（楽観的/通常/悲観的）', '□1年目は詳細（月次）、2-3年は四半期でよい']
+                },
+                A12: {
+                    title: 'ビジネスモデル',
+                    what: 'お金はどこから来るか、どこへ流れるか、持続可能性をどのように確保するか',
+                    why: '素晴らしい製品でも間違ったビジネスモデルで失敗します。審査員は「明確な収益ストリーム」「コスト構造」「単位経済学」を見ます。',
+                    how: 'ビジネスモデル・キャンバス(9つのボックス)+3つの収益ストリーム+単位経済学検証',
+                    template: 'ビジネスモデル：\\nコア価値提案：[製品コア価値、1文]\\n顧客セグメント：[主要セグメント、3-4]\\n収益源：\\n1. [収益源1名]：[価格モデル]、1年目予測$[額]\\n2. [収益源2名]：[価格モデル]、1年目予測$[額]\\n主要リソース：[才能/技術/パートナーシップ]\\n主要活動：[コア日常運営]\\nコスト構造：固定費$[額]/月、変動費[パーセント]%\\n単位経済学：1ドル収益あたり、コスト$[額]、純利益$[額]',
+                    videos: [
+                        { title: 'Business Model Canvas Explained', channel: '@strategyzer', description: 'Osterwalde\'rのビジネスモデル・キャンバスでビジネスモデル思考を体系化', link: 'https://youtube.com/results?search_query=business+model+canvas+strategyzer' }
+                    ],
+                    mistakes: ['❌ビジネスモデルが複雑すぎる（3社以上の収益源は維持が難しい）', '❌収益モデルがオーディエンスと合致していない（B2Bは月額を受け入れるか?）', '❌単位経済学検証がない', '❌コスト構造が非現実的（人員コストを過小評価）'],
+                    checklist: ['□1-2つの明確な主要収益源', '□価格戦略が合理的で正当化できる', '□単位経済学が健全（粗利益>40%）', '□コスト構造が詳細（人員/技術/マーケティング項目）', '□ビジネスモデルが持続可能（継続的な資金調達を不要）']
+                },
+                A13: {
+                    title: '社会的インパクト',
+                    what: '製品が社会/環境のために生み出すポジティブなインパクト',
+                    why: '審査員は営利以上のもの、特に社会的インパクトを見たいと考えています。目的のあるビジネスはスケールしやすく。',
+                    how: '1つの主要なインパクト領域選択→定量的メトリック→実装計画→進捗追跡メカニズム',
+                    template: '社会的インパクト：\\n目標：[持続可能開発目標(SDGs)どれに関連]\\nメトリック：初年度に[メトリック]の[量]改善を目指す。\\n実装：[製品の価格の何%]を社会目的に配分または[具体的実装]。',
+                    videos: [
+                        { title: 'Social Enterprise and Impact Measurement', channel: '@ashoka', description: 'ソーシャルエンタープライズのためのインパクト測定フレームワーク', link: 'https://youtube.com/results?search_query=social+impact+measurement+startups' }
+                    ],
+                    mistakes: ['❌インパクトが曖昧（「人々を助ける」では計測不可）', '❌定量メトリックスがない', '❌実装計画なし（「やります」だけ）', '❌ビジネスと社会目的が分離している'],
+                    checklist: ['□1つの明確なインパクト領域', '□定量的測定可能目標(SMART)', '□初年度実装計画がある', '□進捗追跡メカニズムを定義', '□ビジネス成功とインパクトが組み込まれている']
+                },
+                A14: {
+                    title: 'ケーススタディ＆リバースエンジニアリング',
+                    what: '成功したスタートアップやビジネスを分析してあなたの戦略に適用',
+                    why: '先人の知恵から学ぶことで実行のリスクを下げ、あなたのアプローチを検証できます。',
+                    how: '3社の成功事例を選択→成功要因分析→あなたのシナリオに適用→相違点を評価',
+                    template: 'ケーススタディ1：[企業名]\\n背景：[初期段階、問題、解決策]\\n成功要因：[市場タイミング/チーム/製品/マーケティング]\\nあなたへの適用：[要素1]を適用します。\\nリスク：[相違]の点で異なります。',
+                    videos: [
+                        { title: 'Startup Case Study Analysis', channel: '@casecoach', description: 'スタートアップケーススタディの分析方法', link: 'https://youtube.com/results?search_query=startup+case+study+analysis' }
+                    ],
+                    mistakes: ['❌ケーススタディが選択的（成功事例のみ、失敗例なし）', '❌市場環境の違いを無視（2010年のInstagram vs 2024年）', '❌「彼らはこれで成功したのでうちもする」という単純な模倣', '❌失敗リスク分析なし'],
+                    checklist: ['□3-5社のケーススタディを選択', '□成功要因の詳細分析', '□あなたのビジネスへの適用を明確', '□市場環境の相違を評価', '□適用する場合のリスク評価', '□失敗事例も1-2含める']
+                },
+                B1: {
+                    title: '損益計算書＆コスト構造',
+                    what: '収益、売上原価、営業費用、利益の分析と構造化',
+                    why: '審査員は「利益を生み出すか」と「コスト管理が合理的か」を見ます。損益計算書はビジネス健全性の最初の指標。',
+                    how: '収益分解→売上原価計算→営業費用ブレークダウン→粗利益&営業利益率分析→産業ベンチマーク比較',
+                    template: '損益計算書(初年度)：\\n収益：$[額]\\nCOGS(売上原価)：$[額]([パーセント]%)\\n粗利益：$[額]([パーセント]%)\\n\\n営業費用：\\n- 給与&福利厚生：$[額]\\n- マーケティング：$[額]\\n- 賃借&施設：$[額]\\n- 他：$[額]\\n総営業費用：$[額]\\n\\n営業利益：$[額]([パーセント]%)\\n税金&その他：$[額]\\n純利益：$[額]([パーセント]%)',
+                    videos: [
+                        { title: 'Understanding Financial Statements', channel: '@corporatefinanceinstitute', description: '損益計算書、貸借対照表、キャッシュフロー計算書の完全な説明', link: 'https://youtube.com/results?search_query=income+statement+tutorial' }
+                    ],
+                    mistakes: ['❌売上原価が不明確（「60%」だけで何かわからない）', '❌営業費用が一塊（分解なし）', '❌粗利益率が産業平均と大きく乖離（説明なし）', '❌固定vs変動コスト分析がない'],
+                    checklist: ['□収益源が明確に分類', '□売上原価が詳細（直接材料、労働、製造経費）', '□営業費用が最低5カテゴリー', '□粗利益率が業界ベンチマークと比較', '□固定コストと変動コストが識別', '□3年間の比較ができる']
+                },
+                B2: {
+                    title: 'キャッシュフロー管理',
+                    what: 'お金の流入と流出のタイミング管理、現金ポジション維持',
+                    why: '「利益黒字=キャッシュリッチ」ではありません。多くのスタートアップは利益が出ているのに現金不足で失敗。',
+                    how: 'サイクル別キャッシュフロー（営業/投資/財務）→月次キャッシュポジション予測→現金滑走路計算→資金調達タイミング',
+                    template: 'キャッシュフロー(月次)：\\n営業CF：$[額]（利益+減価償却-売掛金増-在庫増）\\n投資CF：$[額]（設備投資など）\\n財務CF：$[額]（負債返済、資金調達）\\n月末現金：$[額]\\n滑走路：[月数]ヶ月（月額支出$[額]で）',
+                    videos: [
+                        { title: 'Cash Flow Analysis for Startups', channel: '@corporatefinanceinstitute', description: 'スタートアップのためのキャッシュフロー予測と管理', link: 'https://youtube.com/results?search_query=cash+flow+startup+analysis' }
+                    ],
+                    mistakes: ['❌純利益=キャッシュフローと仮定（売掛金条件を無視）', '❌月次キャッシュ予測なし（四半期のみ）', '❌現金滑走路を計算していない', '❌季節性を無視（4月は売上0...6月に入金）'],
+                    checklist: ['□月次キャッシュフロー予測', '□営業/投資/財務CFを分離', '□売掛金/支払い条件を含む', '□月末現金ポジションがマイナスでない', '□現金滑走路計算がある', '□資金調達タイムライン（必要時期）が明確']
+                },
+                B3: {
+                    title: 'カスタマー・エコノミクス',
+                    what: '顧客1人あたりの経済効果：CAC、LTV、ペイバック期間',
+                    why: '「誰に売るか」の経済効果を理解しないと不利な販売契約で自滅。',
+                    how: 'CAC計算(獲得費用/新規顧客数)→保持率計算→LTV=月利益×保持月数→LTV:CAC比率→ペイバック期間',
+                    template: 'カスタマー・エコノミクス(セグメント1 [名])：\\nCAC：顧客1人あたり$[額]（年間マーケティング費用$[額]/新規顧客[数]）\\n月額ARPU(平均収益)：$[額]\\nGM(粗利益)：[パーセント]%、月額利益$[額]\\n保持率：[パーセント]%、平均顧客寿命[月]月\\nLTV：$[額]×[月]=$[LTV]\\nLTV:CAC：[比率]:1\\nペイバック期間：[ヶ月]ヶ月',
+                    videos: [
+                        { title: 'Unit Economics for SaaS', channel: '@saasmetrics', description: 'SaaSのため単位経済学、CAC、LTVの深掘り分析', link: 'https://youtube.com/results?search_query=unit+economics+CAC+LTV+SaaS' }
+                    ],
+                    mistakes: ['❌CACを計算していない（「低い」だけ）', '❌LTVが不可解（コスト控除なし）', '❌セグメント間の差異を無視（すべて同じCACと仮定）', '❌ペイバック期間>24ヶ月（持続不可）'],
+                    checklist: ['□CAC詳細計算（マーケティング費用の透明性）', '□ARPU(月額収益)が明確', '□粗利益率に基づくLTV計算', '□LTV:CAC≥3:1', '□セグメント別にCAC/LTVを分離', '□ペイバック期間<12-18ヶ月']
+                },
+                B4: {
+                    title: '資金調達＆バリュエーション基礎',
+                    what: '企業価値評価方法、希薄化、資金ラウンドの構造',
+                    why: '「100万ドル値打ち」と言ってもバリュエーション根拠がなければ交渉で負ける。投資家は指標に基づくバリュエーション期待。',
+                    how: 'バリュエーション方法(収益倍数/段階/DCF)→投資条件→持分配分→希薄化シミュレーション',
+                    template: 'バリュエーション分析：\\n方法1(収益倍数)：1年目収益$[額]×[倍数]倍=$[バリュエーション]\\n方法2(段階評価)：実質[進捗度]なので類似段階企業$[額]と比較\\nシードバリュエーション(参考)：$[額]\\n最初の投資家$[額]獲得希望\\n希薄化：[パーセント]%に希薄化予定',
+                    videos: [
+                        { title: 'Startup Valuation Methods', channel: '@ycombinator', description: 'Y CombinatorがバリュエーションCAP、ディスカウント、株式方法を説明', link: 'https://youtube.com/results?search_query=startup+valuation+CAP+discount' }
+                    ],
+                    mistakes: ['❌バリュエーション根拠がない（「$1M値打ち」だけ）', '❌投資家が得る持分%を計算していない', '❌希薄化シミュレーションなし（創業者が10%に希薄化？）', '❌市場相場を無視（1年目スタートアップがFortune 500企業のように高い倍数？）'],
+                    checklist: ['□複数のバリュエーション方法', '□根拠となる指標（収益、利用者数など）', '□投資家の持分%が計算できる', '□希薄化シミュレーション（3ラウンド先まで）', '□業界ベンチマークとの比較', '□CAP割引方法の理解']
+                },
+                B5: {
+                    title: '感度分析',
+                    what: '主要仮定が変わるとビジネスへの影響を分析',
+                    why: '「1年目に100万ドル売上」でも「もし50万ドルなら？」「200万ドルなら？」を考える必要があります。',
+                    how: '主要仮定特定→3シナリオ(楽観的/基本/悲観的)→各シナリオの影響→ブレークイーブン分析',
+                    template: '感度分析：\\n基本シナリオ：顧客[数]、価格$[額]、保持[パーセント]% = 利益$[額]\\n\\n楽観的：顧客[数](+[パーセント]%)、価格$[額](+[パーセント]%) = 利益$[額]\\n\\n悲観的：顧客[数](-[パーセント]%)、価格$[額](-[パーセント]%) = 利益$[額]\\n\\nブレークイーブン：[条件]を満たすことが必須。\\n重要な仮定：[リスク1]と[リスク2]',
+                    videos: [
+                B6: {
+                    title: 'リターン分析',
+                    what: '投資家の潜在的リターン、出口戦略、IRR計算',
+                    why: '投資家は「5年後に5倍リターン」を期待。あなたが5倍になりそうか、10倍か、0.1倍か？',
+                    how: '出口シナリオ想定(買収額またはIPO)→投資からの倍数計算→内部収益率(IRR)計算→比較可能リターン',
+                    template: 'リターン分析(投資家$[額]を引き換えに[パーセント]%持分取得と仮定)：\n出口シナリオ1(買収)：企業評価$[額]、投資家ポジション値$[額]、倍数[倍]\n出口シナリオ2(IPO)：企業評価$[額]、投資家ポジション値$[額]、倍数[倍]\nIRR：[パーセント]%（5年保持）',
+                    videos: [
+                        { title: 'IRR and Return on Investment', channel: '@corporatefinanceinstitute', description: 'スタートアップ投資リターンを評価するためのIRRと倍数', link: 'https://youtube.com/results?search_query=IRR+startup+return+analysis' }
+                    ],
+                    mistakes: ['❌出口戦略なし（「IPO」だけで計画なし）', '❌不合理なEXIT評価(スタートアップが$1Bで買収される根拠なし)', '❌希薄化による投資家持分の変化を無視'],
+                    checklist: ['□複数の出口シナリオ', '□各シナリオの企業評価根拠', '□投資家の持分希薄化を含む', '□倍数計算', '□IRR計算（VC期待[パーセント]%で満たすか）', '□出口まで時間フレーム（5年など）']
+                },
+                C1: {
+                    title: 'プレゼン構成と時間管理',
+                    what: '魅力的な10-15分間のビジネス提案プレゼンテーションの構成',
+                    why: '第一印象は重要。悪い構成やデザインは審査員の認識に直接影響します。',
+                    how: 'オープニング（30秒のフック）→ 問題提示（1分）→ ソリューション（2分）→ 市場（1分）→ ビジネスモデル（1分）→ チーム（1分）→ 財務（1分）→ 資金調達（30秒）→ Q&A',
+                    template: 'プレゼンテーション時間配分（12分）：\n0:00-0:30 - オープニング：自己紹介、プロダクト名、1文での定義（フック！）\n0:30-1:30 - 問題：背景ストーリー + ペイン・ポイントのデータ + タイミングの関連性\n1:30-3:30 - ソリューション：プロダクトデモ（動画またはライブ）+ コア機能\n3:30-4:30 - 市場機会：TAM/SAM + 成長トレンド + なぜ今か\n4:30-5:30 - ビジネスモデル：顧客セグメント + 価格設定 + 収益モデル\n5:30-6:30 - チーム：創業者紹介 + なぜあなたが実行できるか\n6:30-7:30 - 財務：1-3年目の収益 + 損益分岐点 + 資金調達ニーズ\n7:30-8:00 - 資金調達ハイライト：なぜあなたに投資するべきか\n8:00-12:00 - Q&A：よくある質問に対する準備',
+                    videos: [
+                        { title: 'How to Give a Great Pitch', channel: '@ycombinator', description: 'Paul Graham：VCに対する素晴らしいピッチのやり方', link: 'https://youtube.com/results?search_query=how+to+pitch+startup+VC+Paul+Graham' },
+                        { title: 'Presentation Design Best Practices', channel: '@slidebean', description: 'デザイン原則：複雑な情報をビジュアルでシンプルにする', link: 'https://youtube.com/results?search_query=pitch+deck+design+slidebean' },
+                        { title: 'Kevin Hale - How to Pitch Your Startup', channel: 'Y Combinator', description: 'Kevin Haleがストーリー駆動型プレゼンの設計を教える', link: 'https://www.youtube.com/watch?v=17XZGUX_9iM' }
+                    ],
+                    mistakes: ['❌スライドが詰め込まれすぎている（1スライドに3つ以上のポイント）', '❌タイミングがズレている（12分を超えている）', '❌プロダクトデモがない（コンセプトのみ）', '❌デザインに一貫性がない（プロフェッショナルでない外観）'],
+                    checklist: ['□時間配分が明確である', '□スライドあたり最大3つの主要ポイント', '□プロダクトデモが含まれている（動画またはライブ）', '□プロフェッショナルな統一デザイン', '□読みやすい色とフォント', '□明確なナラティブアーク（開始 → 中盤 → 終了）']
+                },
+                C2: {
+                    title: 'Q&A戦略',
+                    what: '審査員の難しい質問に対する対応',
+                    why: 'プレゼンは60%。Q&Aが最終的な信頼を決定します。準備された回答は審査員の疑いを解消します。',
+                    how: 'よくある質問を予測 → 3つの回答バージョンを準備（30秒 / 2分 / 5分）→ 落ち着いた対応を練習 → 分からないことは推測ではなく認める',
+                    template: 'よくある質問と回答サンプル：\n\nQ1：「なぜ今なのか？」\nA：「[技術が成熟した/消費者の習慣が変わった/規制が変わった]ため、[機会]が生じました。3年前は[重要な要素]がありませんでした。5年後には[競合]が到着するでしょう。」\n\nQ2：「競争優位性は何か？」\nA：「私たちのモートは[技術/ネットワーク効果/ブランド/先発者利益]で、特に[具体的な差別化]があります。この利点は[時間枠]私たちを保護します。」\n\nQ3：「資金をどう計算したか？」\nA：「1年目の[運営計画]に基づいて、[人員/技術/マーケティング]に$[金額]が必要で、20%の予備費を加えて計算しました。これで[マイルストーン]に到達するまで[ヶ月]の間持ちます。」\n\nQ4：「資金調達が遅れたらどうするか？」\nA：「プランB：[コスト削減戦略/収益加速/キャッシュフロー最適化]で、[ヶ月]まで延長できます。」\n\nQ5：「顧客が本当にこれを望んでいることをどう知っているか？」\nA：「[顧客検証方法]を実施して[数字]の潜在顧客フィードバックを集め、[パーセント]%が支払う意思を示しました。」',
+                    videos: [
+                        { title: 'Handling Tough VC Questions', channel: '@ycombinator', description: 'VCの難しい質問に冷静かつ正直に答える、防御的または恐慌状態ではなく', link: 'https://youtube.com/results?search_query=VC+Q&A+pitch+tough+questions' }
+                    ],
+                    mistakes: ['❌質問に答えられず、ぎこちなく話す（プロでない）', '❌でっち上げた回答（見破られたら信頼が破壊される）', '❌防御的になる（審査員は何か隠していると思う）', '❌回答が長すぎる（審査員は聞くのをやめる）'],
+                    checklist: ['□10以上のよくある質問を予想している', '□各質問に3つの回答バージョンがある（30秒/2分/5分）', '□落ち着いた堂々とした話し方を練習している', '□回答はデータで裏付けられている（感情ではなく）', '□「分かりませんが、フォローアップします」という回答を準備している']
+                },
+                C3: {
+                    title: 'スライドの視覚デザイン',
+                    what: 'データだけでなくストーリーで審査員を動かす',
+                    why: '審査員は100のBPを見ます。記憶に残るのは記憶に残るストーリーだけです。ストーリーは感情的なつながりを作り、プロジェクトを忘れられないものにします。',
+                    how: 'オープニングストーリー（なぜこれを立ち上げたか）→ 顧客ストーリー（具体的なペイン・ポイントと変化）→ ビジョンストーリー（5年後の世界への影響）',
+                    template: 'ストーリー構成：\n\nオープニングストーリー：「[個人的な経験または観察]から、[深い問題]に気づきました。[具体例]は[対象者]にどう影響するかを示します。だから[これを立ち上げた/チームを集めた]のです。」\n\n顧客ストーリー：「[顧客名/職業]は[具体的なペイン・ポイント]に直面して、[具体的な結果]につながりました。私たちの[プロダクト]を使用後、[具体的な変化]が起こり、[結果]を達成しました。」\n\nビジョンストーリー：「5年後を想像してください。[プロダクト]が[数字]の人々/企業に使われているとき、世界は[変化]します。これはビジネスの成功だけでなく、[社会的影響]です。」',
+                    videos: [
+                        { title: 'The Art of Storytelling in Pitching', channel: '@ycombinator', description: 'データの代わりにストーリーで投資家と顧客を説得する', link: 'https://youtube.com/results?search_query=storytelling+pitch+startup+emotional+connection' }
+                    ],
+                    mistakes: ['❌ストーリーが長すぎる（時間を無駄にする）', '❌ストーリーがBPと無関係（聴衆が混乱する）', '❌ストーリーが架空すぎる（信じられない）'],
+                    checklist: ['□3つの明確なストーリースレッド（開始/顧客/ビジョン）', '□ストーリーがデータに統合されている', '□ストーリーが感情的共鳴を呼び起こす', '□ストーリーの長さが2分以下']
+                },
+                C4: {
+                    title: 'ボディランゲージとステージプレゼンス',
+                    what: '言い方は何を言うかと同じくらい重要',
+                    why: '審査員はコンテンツと配信の両方を吸収します。自信のある表現は信頼性を50%向上させます。',
+                    how: 'アイコンタクト → 姿勢 → ジェスチャー → 話す速度 → 音量 → ポーズ',
+                    template: 'ボディランゲージチェックリスト：\n□ アイコンタクト：審査員の間を回転する（1人をじっと見たり、常に目をそらしたりしない）\n□ 姿勢：背筋を伸ばし、足を安定させる（揺れたり、もたれかかったりしない）\n□ ジェスチャー：スライドの自然な指さし、主要ポイントを強調（ポケットに入れたり、大げさに手を振ったりしない）\n□ 話す速度：通常の話す速度、緊張から加速しない\n□ 音量：明確で投影力がある（後列が聞こえる、マイクを使用）\n□ ポーズ：主要ポイント前に0.5秒のポーズ（審査員が吸収するため）\n□ 表情：プロダクトへの熱意を表示（無表情にしない）',
+                    videos: [
+                        { title: 'Body Language for Public Speaking', channel: '@ted', description: 'TED講演者がプレゼンテーション効果を強化するボディランゲージテクニックを共有', link: 'https://youtube.com/results?search_query=body+language+public+speaking+confidence' }
+                    ],
+                    mistakes: ['❌スライドを読む（審査員から目をそらす）', '❌手が握られている（緊張を表示）', '❌話すのが速すぎる（審査員が理解できない）', '❌ポーズがない（話し続け、吸収がない）'],
+                    checklist: ['□プレゼン全体を5回以上練習している', '□自分を録画してボディランゲージをチェックしている', '□自然なアイコンタクトパターン', '□安定したプロフェッショナルな姿勢', '□明確なペース と音量', '□表情に熱意が込められている']
+                },
+                C5: {
+                    title: '臨機応変な対応',
+                    what: 'スライドが落ちる、審査員が割り込む、時間が超過する – 今どうする？',
+                    why: '完璧なことはめったにない。プロフェッショナルな危機対応は、あなたがコントロール下にあることを示します。',
+                    how: 'バックアップ計画を用意 → 落ち着く → 柔軟に適応 → 審査員にあなたが管理していることを感じさせる',
+                    template: '一般的な緊急事態と対応：\n\n状況1 - スライド障害：「問題ありません。[口頭説明/バックアップ]を使ってストーリーを完成させることができます。」パニックにならず、ただ語り、ジェスチャーで続行します。\n\n状況2 - 審査員が割り込む：「いい質問ですね。それに答えてから、[元のポイント]に戻ります。」彼らが聞いていることを示しますが、ナラティブフローを保ちます。\n\n状況3 - 時間超過：「時間が限られているので、[主要ポイント]にジャンプします。他の側面はQ&Aで探求できます。」ペーシングをコントロール、超過を気まずく認めません。\n\n状況4 - 審査員が興味がなさそう：相互作用を追加：「[以前に言及したトピック]に特に興味がありますか？」彼らのフォーカスにリダイレクト。',
+                    videos: [
+                        { title: 'Crisis Management in Presentations', channel: '@toastmasters', description: 'プレゼンテーション緊急事態と技術的障害を優雅に管理する', link: 'https://youtube.com/results?search_query=presentation+crisis+management+technical+failure' }
+                    ],
+                    mistakes: ['❌緊急事態中にパニック（審査員が信頼を失う）', '❌完全にスライドに依存（独立して提示できない）', '❌割り込み後に停止（リーディングを続ける）', '❌問題を気まずく認める'],
+                    checklist: ['□スライドバックアップ（USB + 電話 + クラウド）', '□スライドなしでストーリーを語ることができる', '□割り込みとポーズの処理を練習している', '□時間コントロール対応の準備ができている', '□落ち着きは最良の危機管理です']
+                },
+                // モジュールD - ビデオ
+                D1: {
+                    title: '商業動画の企画',
+                    what: 'ビジネス動画のコア要素とナラティブ構成',
+                    why: '30秒の動画は複雑なバリュープロポジションを伝えます。動画は今、資金調達プレゼンテーションの標準です。',
+                    how: 'ゴール定義（誰が見る、望む反応）→ ストーリー枠組み（問題-解決-結果）→ ビジュアル要素 → ナレーション/音楽',
+                    template: '商業動画計画（30秒版）：\n\nターゲットオーディエンス：[具体的な人物]\nコアメッセージ：「[1文のプロダクト価値]」\n\nシーン分解：\n0-5秒 - シーン/問題ビジュアル化：[ビジュアルペイン・ポイント表現]\n5-15秒 - プロダクト提示：[プロダクトが問題を解決する方法]\n15-25秒 - 結果/変化：[顧客利益達成]\n25-30秒 - ブランドとCTA：[プロダクト名 + ウェブサイト/連絡先]\n\nオーディオ計画：\nナレーション：[簡潔で力強いスクリプト、ビジュアルと同期]\n音楽：[スタイル、例えばスタートアップの雰囲気/暖かい/鼓舞的]\n効果音：[主要モーメント強調]\n\nビジュアルスタイル：[カラートーン、タイプフェイス、アニメーションスタイル]\n\nプロダクションオプション：[DIY/アウトソース、予算 $[金額]]',
+                    videos: [
+                        { title: 'How to Make a Startup Video', channel: '@wistia', description: 'Wistia：投資家とユーザーを引き付ける効果的なスタートアップ動画の製作', link: 'https://youtube.com/results?search_query=startup+business+video+production' }
+                    ],
+                    mistakes: ['❌動画が長すぎるか短すぎる（リズムが悪い）', '❌プロダクト説明が不明確（視聴者が分からない）', '❌ビジュアル品質が低い（DIYだが見た目が悪い）'],
+                    checklist: ['□ターゲットオーディエンスとコアメッセージが明確', '□明確なナラティブ（問題 → 解決 → 結果）', '□30-60秒の長さ', '□統一されたビジュアルとオーディオスタイル', '□明確なCTA']
+                },
+                D2: {
+                    title: '動画制作の基礎',
+                    what: '限られたリソースでプロフェッショナルな品質の動画制作',
+                    why: '大きな予算は必要ありません。素晴らしいストーリーと簡潔な実行は、高額だが下手な動画を上回ります。',
+                    how: '電話またはベーシックカメラを使用 → 自然/簡潔な照明 → シンプルな編集ソフト（DaVinci/Adobe Premiere）→ ナレーション と音楽',
+                    template: '動画制作チェックリスト：\n\nプリプロダクション：\n□ ストーリーボード確定\n□ 俳優/ロケーション準備\n□ 機材確認（電話で大丈夫、またはカメラレンタル）\n□ オーディオ記録テスト\n\nプロダクション：\n□ 十分な自然光（朝/午後遅くがベスト）\n□ 安定したハンドヘルドまたは三脚ショット\n□ マルチアングルカバレッジ（ワイド/ミディアム/クローズアップ）\n□ クリアなオーディオ（背景ノイズ最小化）\n□ すべてのフッテージをバックアップ\n\nポストプロダクション：\n□ 編集とタイミング（滑らかさを確保）\n□ カラーグレーディング（統一されたビジュアルスタイル）\n□ タイトルとテキスト\n□ ナレーション と音楽\n□ 複数のレビューと修正\n\nエクスポート：\n□ 複数形式（16:9、1:1、9:16）\n□ 複数バージョン（字幕付き/なし、ダブ/ナレーションなし）',
+                    videos: [
+                        { title: 'Video Editing for Beginners', channel: '@filmriot', description: 'フリー/安い動画編集ソフトチュートリアルでプロ品質を達成', link: 'https://youtube.com/results?search_query=video+editing+tutorial+DaVinci+premiere' }
+                    ],
+                    mistakes: ['❌画像品質が低い（低解像度）', '❌オーディオが不明確（背景ノイズ）', '❌編集がぎこちない（ぎこちないトランジション）', '❌カラーが不一貫（組み立てられたように見える）'],
+                    checklist: ['□詳細なストーリーボード', '□準備されたロケーションと俳優', '□クリアなオーディオ記録', '□滑らかな編集', '□統一されたビジュアルスタイル', '□複数のレビューとポーランド']
+                },
+                D3: {
+                    title: '動画配信と最適化',
+                    what: 'あなたの動画を見せる',
+                    why: '素晴らしい動画には優れた配信戦略が必要です。異なるプラットフォームは異なるアプローチを必要とします。',
+                    how: 'プラットフォーム選択（YouTube/LinkedIn/TikTok/Instagram）→ タイトル/説明/サムネイル最適化 → プロモーション戦略 → アナリティクス追跡',
+                    template: '動画配信計画：\n\nプラットフォーム1 - YouTube：\nタイトル：「[クリア、キーワードリッチなタイトル]」\n説明：「[160字エッセンス＋リンク]」\nサムネイル：[カスタムまたはプロフェッショナルデザイン]\nタグ：[5-10関連タグ]\nプレイリスト：関連コンテンツプレイリストに追加\n\nプラットフォーム2 - LinkedIn：\nターゲット：[企業意思決定者]\nコピー：[ナラティブスタイルキャプション、1-2段落]\nプロモーション：チーム共有 + パートナーアウトリーチ\n\nプラットフォーム3 - その他（TikTok/Instagram）：\nバージョン：[15-30秒に編集]\nスタイル：[プラットフォーム文化にマッチ]\n\nプロモーション予算（オプション）：\nYouTubeあし：$[金額]\nLinkedInプロモーション：$[金額]\n\n成功メトリクス：\n□ クリックスルーレート（CTR）>[パーセント]%\n□ 完了率>[パーセント]%\n□ コンバージョン（連絡先クリック、さらなる問い合わせ）>[数字]',
+                    videos: [
+                        { title: 'YouTube SEO and Video Marketing', channel: '@thesassygeek', description: '動画のタイトル、説明、タグを最適化して検索ランキングとクリックスルーを向上', link: 'https://youtube.com/results?search_query=YouTube+SEO+video+marketing+strategy' }
+                    ],
+                    mistakes: ['❌退屈なタイトルと説明（低いクリックレート）', '❌CTA がない（視聴者が何をするべきかわからない）', '❌プラットフォーム間で同じコンテンツ（最適化がない）'],
+                    checklist: ['□キーワード付きの説得力のあるタイトル', '□CTA付きのクリアな説明', '□プロフェッショナルなサムネイルデザイン', '□プラットフォーム固有の最適化バージョン', '□プロモーション戦略', '□CTRと完了率メトリクスの追跡']
+                },
+            };
+
+            function handleTopicClick(topicId) {
+                setCurrentSection(topicId);
+                setCurrentPage('topic');
+            }
+
+            function renderHome() {
+                return (
+                    <div className="space-y-8">
+                        <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-8 rounded-lg">
+                            <h1 className="text-4xl font-bold mb-4">MEC Legacy ビジネス提案学習センター</h1>
+                            <p className="text-xl mb-4">28のトピックで、ビジネス提案を完璧に書くための知識を習得しましょう</p>
+                            <p className="text-lg opacity-90">4つのモジュール：ビジネス基礎知識 → 財務・データ習得 → プレゼン・実行力 → 動画プロダクション</p>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            {['A', 'B', 'C', 'D'].map((mod) => (
+                                <div
+                                    key={mod}
+                                    onClick={() => { setCurrentModule(mod); setCurrentPage('module'); }}
+                                    className={`p-6 rounded-lg text-white cursor-pointer card-hover module-${mod === 'A' ? 'navy' : mod === 'B' ? 'green' : mod === 'C' ? 'purple' : 'orange'}`}
+                                >
+                                    <h2 className="text-2xl font-bold mb-2">{moduleTitles[mod]}</h2>
+                                    <p className="opacity-90">{mod === 'A' ? '14トピック' : mod === 'B' ? '6トピック' : mod === 'C' ? '5トピック' : '3トピック'}</p>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-500">
+                            <h3 className="font-bold text-lg mb-2">このラーニングハブについて</h3>
+                            <p className="text-gray-700 mb-2">MEC Legacy ビジネス提案学習センターは、起業家がビジネス提案を完璧に書くのを支援するために設計されています。28のトピックを通じて、アイディアから投資家へのプレゼンテーションまで、すべての段階をカバーしています。</p>
+                            <button
+                                onClick={() => setShowDisclaimer(true)}
+                                className="text-blue-600 underline hover:text-blue-800"
+                            >
+                                詳細と免責事項を表示
+                            </button>
+                        </div>
+                    </div>
+                );
+            }
+
+                    videos: [
+                        { title: 'The Art of Storytelling in Pitching', channel: '@ycombinator', description: 'データの代わりにストーリーで投資家と顧客を説得する', link: 'https://youtube.com/results?search_query=storytelling+pitch+startup+emotional+connection' }
+                    ],
+                    mistakes: ['❌ストーリーが長すぎる（時間を無駄にする）', '❌ストーリーがBPと無関係（聴衆が混乱する）', '❌ストーリーが架空すぎる（信じられない）'],
+                    checklist: ['□3つの明確なストーリースレッド（開始/顧客/ビジョン）', '□ストーリーがデータに統合されている', '□ストーリーが感情的共鳴を呼び起こす', '□ストーリーの長さが2分以下']
+                },
+                // モジュールD - ビデオ
+            };
+
+            function handleTopicClick(topicId) {
+                setCurrentSection(topicId);
+                setCurrentPage('topic');
+            }
+
+            function renderHome() {
+                return (
+                    <div className="space-y-8">
+                        <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white p-8 rounded-lg">
+                            <h1 className="text-4xl font-bold mb-4">MEC Legacy ビジネス提案学習センター</h1>
+                            <p className="text-xl mb-4">28のトピックで、ビジネス提案を完璧に書くための知識を習得しましょう</p>
+                            <p className="text-lg opacity-90">4つのモジュール：ビジネス基礎知識 → 財務・データ習得 → プレゼン・実行力 → 動画プロダクション</p>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            {['A', 'B', 'C', 'D'].map((mod) => (
+                                <div
+                                    key={mod}
+                                    onClick={() => { setCurrentModule(mod); setCurrentPage('module'); }}
+                                    className={`p-6 rounded-lg text-white cursor-pointer card-hover module-${mod === 'A' ? 'navy' : mod === 'B' ? 'green' : mod === 'C' ? 'purple' : 'orange'}`}
+                                >
+                                    <h2 className="text-2xl font-bold mb-2">{moduleTitles[mod]}</h2>
+                                    <p className="opacity-90">{mod === 'A' ? '14トピック' : mod === 'B' ? '6トピック' : mod === 'C' ? '5トピック' : '3トピック'}</p>
+                                </div>
+                            ))}
+                        </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            function renderModule() {
+                const moduleTopics = Object.entries(topics).filter(([id]) => id.startsWith(currentModule)).map(([id]) => id);
+
+                return (
+                    <div className="space-y-4">
+                        <h2 className="text-3xl font-bold">{moduleTitles[currentModule]}</h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {moduleTopics.map((topicId) => (
+                                <div
+                                    key={topicId}
+                                    onClick={() => handleTopicClick(topicId)}
+                                    className="p-4 bg-white border rounded-lg cursor-pointer card-hover"
+                                >
+                                    <h3 className="font-bold text-lg">{topics[topicId].title}</h3>
+                                    <p className="text-sm text-gray-600 mt-2">{topics[topicId].what}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                );
+            }
+
+            function renderTopic() {
+                const topic = topics[currentSection];
+                if (!topic) return <div>トピックが見つかりません</div>;
+
+                return (
+                    <div className="space-y-6">
+                        <div>
+                            <h1 className="text-4xl font-bold mb-2">{topic.title}</h1>
+                            <p className="text-gray-600">モジュール {currentSection[0]}</p>
+                        </div>
+
+                        <div className="space-y-4">
+                            <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+                                <h3 className="font-bold mb-2">何か？</h3>
+                                <p>{topic.what}</p>
+                            </div>
+
+                            <div className="bg-green-50 p-4 rounded-lg border-l-4 border-green-500">
+                                <h3 className="font-bold mb-2">なぜ？</h3>
+                                <p>{topic.why}</p>
+                            </div>
+
+                            <div className="bg-orange-50 p-4 rounded-lg border-l-4 border-orange-500">
+                                <h3 className="font-bold mb-2">どのように？</h3>
+                                <p className="whitespace-pre-wrap">{topic.how}</p>
+                            </div>
+
+                            <div className="bg-purple-50 p-4 rounded-lg border-l-4 border-purple-500">
+                                <h3 className="font-bold mb-2">テンプレート</h3>
+                                <pre className="whitespace-pre-wrap text-sm font-mono overflow-x-auto">{topic.template}</pre>
+                            </div>
+                        </div>
+
+                        {topic.videos && topic.videos.length > 0 && (
+                            <div className="space-y-4">
+                                <h3 className="font-bold text-lg">推奨動画</h3>
+                                {topic.videos.map((video, idx) => (
+                                    <div key={idx} className="p-4 bg-gray-50 rounded-lg">
+                                        <a href={video.link} target="_blank" rel="noopener noreferrer" className="font-bold text-blue-600 hover:underline">
+                                            {video.title}
+                                        </a>
+                                        <p className="text-sm text-gray-600 mt-1">{video.channel}</p>
+                                        <p className="text-sm mt-2">{video.description}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+
+                        {topic.mistakes && topic.mistakes.length > 0 && (
+                            <div className="space-y-2">
+                                <h3 className="font-bold text-lg">よくある間違い</h3>
+                                <ul className="space-y-1">
+                                    {topic.mistakes.map((mistake, idx) => (
+                                        <li key={idx} className="text-red-700">{mistake}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
+
+                        {topic.checklist && topic.checklist.length > 0 && (
+                            <div className="space-y-2">
+                                <h3 className="font-bold text-lg">チェックリスト</h3>
+                                <ul className="space-y-1">
+                                    {topic.checklist.map((item, idx) => (
+                                        <li key={idx} className="text-green-700">{item}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                        )}
+
+                        <div className="flex gap-4 mt-8">
+                            <button
+                                onClick={() => setCurrentPage('module')}
+                                className="px-6 py-2 bg-gray-500 text-white rounded-lg hover:bg-gray-600"
+                            >
+                                モジュールに戻る
+                            </button>
+                        </div>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="flex h-screen bg-gray-50">
+                    <div className={`${sidebarOpen ? 'w-64' : 'w-0'} bg-gray-900 text-white transition-all duration-300 overflow-y-auto`}>
+                        {sidebarOpen && (
+                            <div className="p-4">
+                                <h2 className="font-bold mb-4">MEC Legacy</h2>
+                                <div className="space-y-2">
+                                    <button onClick={() => setCurrentPage('home')} className="w-full text-left p-2 hover:bg-gray-800 rounded">
+                                        ホーム
+                                    </button>
+                                    {Object.keys(moduleTitles).map((mod) => (
+                                        <div key={mod}>
+                                            <button
+                                                onClick={() => { setCurrentModule(mod); setCurrentPage('module'); }}
+                                                className="w-full text-left p-2 hover:bg-gray-800 rounded font-bold"
+                                            >
+                                                {moduleTitles[mod]}
+                                            </button>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+                    </div>
+
+                    <div className="flex-1 flex flex-col">
+                        <div className="bg-white border-b p-4 flex items-center gap-4">
+                            <button
+                                onClick={() => setSidebarOpen(!sidebarOpen)}
+                                className="text-2xl"
+                            >
+                                ☰
+                            </button>
+                            <h1 className="font-bold">MEC Legacy ビジネス提案学習センター</h1>
+                        </div>
+
+                        <div ref={contentRef} className="flex-1 overflow-y-auto p-6">
+                            {currentPage === 'home' && renderHome()}
+                            {currentPage === 'module' && renderModule()}
+                            {currentPage === 'topic' && renderTopic()}
+                        </div>
+                    </div>
+
+                    {showDisclaimer && (
+                        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+                            <div className="bg-white rounded-lg max-w-2xl max-h-96 overflow-y-auto p-6">
+                                <h2 className="text-2xl font-bold mb-4">免責事項</h2>
+                                <div className="text-gray-700 space-y-3 text-sm">
+                                    <p>このラーニングハブの内容は、ビジネス提案作成のための教育目的で作成されています。</p>
+                                    <p>提供されるテンプレートやガイドラインは参考であり、すべてのビジネスに適用可能とは限りません。各ビジネスの具体的な状況に応じてカスタマイズが必要です。</p>
+                                    <p>市場分析、財務予測、評価については、専門家のアドバイスを求めることをお勧めします。</p>
+                                    <p>このラーニングハブの使用により生じたいかなる損失や損害についても、制作者は責任を負いません。</p>
+                                    <p className="font-bold mt-4">制作者：李海碩(Haishuo Li)</p>
+                                </div>
+                                <button
+                                    onClick={() => { setShowDisclaimer(false); setDisclaimerAccepted(true); }}
+                                    className="mt-4 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 w-full"
+                                >
+                                    閉じる
+                                </button>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        ReactDOM.render(<MecLearningHub />, document.getElementById('root'));
+    </script>
+</body>
+</html>

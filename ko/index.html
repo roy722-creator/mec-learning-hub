@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEC Legacy 사업 제안서 학습 센터</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .smooth-transition { transition: all 0.3s ease; }
+        .module-navy { background: linear-gradient(135deg, #1a365d 0%, #2d5a8c 100%); }
+        .module-green { background: linear-gradient(135deg, #22543d 0%, #2f855a 100%); }
+        .module-purple { background: linear-gradient(135deg, #44337a 0%, #6b46c1 100%); }
+        .module-orange { background: linear-gradient(135deg, #7c2d12 0%, #ea580c 100%); }
+        .card-hover { transition: all 0.2s ease; }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        function MecLearningHub() {
+            const [sidebarOpen, setSidebarOpen] = useState(true);
+            const [currentPage, setCurrentPage] = useState('home');
+            const [currentModule, setCurrentModule] = useState('A');
+            const [currentSection, setCurrentSection] = useState('A1');
+            const [expandedTopics, setExpandedTopics] = useState({});
+            const [showDisclaimer, setShowDisclaimer] = useState(false);
+            const [disclaimerAccepted, setDisclaimerAccepted] = useState(false);
+            const contentRef = useRef(null);
+
+            useEffect(() => {
+                if (!disclaimerAccepted && !sessionStorage.getItem('disclaimerSeen')) {
+                    setShowDisclaimer(true);
+                }
+            }, []);
+
+            const modules = {
+                A: { title: '사업 계획 작성 가이드', icon: '📚', color: 'navy', bgColor: 'bg-blue-900', sections: ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9', 'A10', 'A11', 'A12', 'A13', 'A14'] },
+                B: { title: '재무 모델링 기초', icon: '📊', color: 'green', bgColor: 'bg-green-700', sections: ['B1', 'B2', 'B3', 'B4', 'B5', 'B6'] },
+                C: { title: '발표 및 Q&A 기술', icon: '🎙️', color: 'purple', bgColor: 'bg-purple-700', sections: ['C1', 'C2', 'C3', 'C4', 'C5'] },
+                D: { title: '사업 영상 제작', icon: '📺', color: 'orange', bgColor: 'bg-orange-600', sections: ['D1', 'D2', 'D3'] }
+            };
+
+            const contentData = {
+                // MODULE A - BP WRITING
+                A1: {
+                    title: '경영진 요약',
+                    what: 'The concentrated essence of your entire business plan that allows judges to understand your full vision in 5 minutes',
+                    why: 'Judges spend at most 5 minutes reviewing your BP; the executive summary determines whether they continue reading. This can decide if you advance to Round II.',
+                    how: 'Company name + one-sentence definition → quantified pain points → solution → target market + Year 1 goals → funding requirement → team highlights → financial snapshot (Year 1-3)',
+                    template: 'We are [Company Name], solving [core pain point] for [target customer group]. Our solution [Product Name] delivers [core value proposition], offering [quantified advantage] compared to existing solutions. Market size is [TAM], with Year 1 revenue target of [amount], serving [number] customers. We are seeking [funding amount], primarily allocated to [3 main uses]. Our team has [1-2 sentence background]. We project Year 3 revenue of [target].',
+                    videos: [
+                        { title: 'Y Combinator 경영진 요약 가이드', channel: '@ycombinator', description: 'Y Combinator founder Paul Graham explains how to write an executive summary that attracts investors', link: 'https://youtube.com/results?search_query=Y+Combinator+executive+summary+business+plan' },
+                        { title: 'Slidebean: 피치 덱 스타트업 튜토리얼', channel: '@slidebean', description: 'Professional designers teach how to present core messages concisely with compelling visuals', link: 'https://youtube.com/results?search_query=Slidebean+business+plan+executive+summary' }
+                    ],
+                    mistakes: ['❌Written as company history rather than value proposition', '❌Too many adjectives with no numerical support', '❌Exceeds 2 pages (judges will skip it)', '❌Unclear or insufficient funding amount without strong rationale', '❌No specific Year 1 targets'],
+                    checklist: ['□Can articulate the product clearly in one sentence', '□Pain points supported by data (market size or user research)', '□Solution explains the three most important product features', '□Specific Year 1 targets (customer count or revenue)', '□Clear funding amount + allocation (at least 3 categories)', '□Brief team background summary', '□Financial snapshot includes Year 1-3 revenue and net profit projections']
+                },
+                A2: {
+                    title: '제품 및 가치 제안',
+                    what: 'What problem your product solves, how it solves it, and why it beats competitors',
+                    why: 'Judges need to believe your product meets real market needs, is technically feasible, and outperforms alternatives. This is the core of your entire BP.',
+                    how: 'Problem definition (quantified with data) → core features (3-5, each addressing a pain point) → UVP (demonstrated numerically) → differentiation (feature comparison table)',
+                    template: 'Our identified problem: [target audience] currently faces [specific pain point] in [specific scenario], affecting [number] people/companies globally. Existing solutions fail to [specific shortcoming]. Our product [Product Name] addresses this through [core feature 1] and [core feature 2], enabling users to [specific benefit], with [quantified advantage] compared to competitors (e.g., 50% faster, 30% cheaper, 40% higher accuracy).',
+                    videos: [
+                        { title: '가치 제안 디자인 워크숍', channel: '@strategyzer', description: 'Value Proposition Canvas creator Osterwalder explains how to design precise value propositions', link: 'https://youtube.com/results?search_query=value+proposition+design+workshop' }
+                    ],
+                    mistakes: ['❌"Making the world better" (too vague, lacking specificity)', '❌Feature lists without corresponding pain points (features ≠ value proposition)', '❌Claiming superiority without quantification (faster by how much?)', '❌Overlooking competitor features in the same category', '❌UVP based on uncertain future technology'],
+                    checklist: ['□3+ pain points supported by data (user research, market data, competitor gaps)', '□Each feature maps to a pain point with quantified benefits', '□UVP includes quantified comparisons (numbers, percentages, time differences)', '□Detailed feature comparison table (3x3 or larger)', '□Clear source of differentiation (technology/process/design/strategy)']
+                },
+                A3: {
+                    title: '시장 분석',
+                    what: 'Market size, growth trajectory, and your addressable portion',
+                    why: 'Large markets attract investment. Judges seek 10x or 100x growth potential.',
+                    how: 'TAM (global) → SAM (accessible) → SOM (your capture) funnel + CAGR growth rate + growth drivers + Why Now',
+                    template: 'TAM calculation: [global customer population] × [average annual spending] = $[TAM amount] (e.g., 5 billion global people × $10 annual spend = $50B market). SAM calculation: TAM × [reachable percentage considering language/geography/purchasing power] = $[SAM amount]. SOM calculation: [Year 1 target customers] × [customer lifetime value] = $[Year 1 revenue SOM]. Market CAGR: [percentage]%, driven by [growth driver 1], [growth driver 2], [growth driver 3]. Why Now: [advantages today that weren\'t present 3 years ago].',
+                    videos: [
+                        { title: 'TAM SAM SOM 시장 규모 산정', channel: '@sequoia', description: 'Sequoia Capital investor explains correct market sizing, avoiding inflated market claims', link: 'https://youtube.com/results?search_query=TAM+SAM+SOM+market+sizing+startup' }
+                    ],
+                    mistakes: ['❌Only TAM without SAM and SOM (impossible to assess feasibility)', '❌"We only need 1% of the market" (without implementation strategy)', '❌Data sources missing or clearly unrealistic', '❌Confusing TAM with total population ("8 billion people" is not a market)', '❌Ignoring market saturation or decline risks'],
+                    checklist: ['□TAM includes amount + calculation logic + source', '□SAM accounts for geography and purchasing power constraints', '□SOM includes Year 1 targets + achievement strategy', '□Market has CAGR data', '□3+ clear growth drivers identified', '□Can answer Why Now (why today, not 3 years ago or later)']
+                },
+                A4: {
+                    title: '고객 세분화',
+                    what: 'How your customers divide into distinct groups with different characteristics',
+                    why: 'Different segments have completely different needs, purchasing power, and behavior. Judges need to see clear prioritization, not indiscriminate targeting.',
+                    how: 'Identify 3-4 customer segments → each segment\'s size/spending/pain points/behavior → prioritization (Year 1 focus)',
+                    template: 'We identified [number] primary customer segments:\n[Segment 1 Name]: [size] people, annual spend $[amount], primary pain point [description], Year 1 priority [High/Medium/Low].\n[Segment 2 Name]: [size] people, annual spend $[amount], primary pain point [description], Year 1 priority [High/Medium/Low].\n[Segment 3 Name]: [size] people, annual spend $[amount], primary pain point [description], Year 1 priority [High/Medium/Low].\nYear 1 focus: [Segment 1] and [Segment 2], because [reason].',
+                    videos: [
+                        { title: '고객 페르소나 개발', channel: '@hubspot', description: 'HubSpot customer research guide: building accurate customer personas and segmentation strategy', link: 'https://youtube.com/results?search_query=customer+segmentation+persona+development' }
+                    ],
+                    mistakes: ['❌Only demographics like "18-45 years old" (too broad, lacks purchase characteristics)', '❌No segment prioritization (unclear entry strategy)', '❌No quantification of segment size ("many people" is insufficient)', '❌Ignoring different pain points across segments (one product won\'t satisfy all)', '❌Missing customer transition planning'],
+                    checklist: ['□At least 3 distinct customer segments', '□Each segment has size numbers and spending data', '□Pain points differ across segments', '□Year 1 entry sequence is clear', '□Visual representation (pie chart or table)', '□Specific entry strategy for each segment']
+                },
+                A5: {
+                    title: '경쟁 분석',
+                    what: 'Who in the market is doing similar work and why you\'ll win',
+                    why: '"No competition" is the biggest red flag. Judges need to see your clear understanding of competitive landscape and defense strategy.',
+                    how: 'Direct competitors (≥3) + indirect substitutes (≥2) + major company entry risk → feature comparison table → moat analysis',
+                    template: 'Competitive analysis:\nDirect competitors: [Competitor 1 name] - [main advantage], but lacks [our advantage 1]; [Competitor 2 name] - [main advantage], but overpriced/poor UX; [Competitor 3 name] - [main advantage], but doesn\'t support [feature].\nIndirect substitutes: customers could choose [substitute 1] (costs $[amount], but less effective at [our advantage]) or [substitute 2] (but requires [additional cost/time]).\nOur moat: [technology/brand/network effects/switching costs/scale advantage], expected to protect our competitive advantage for [timeframe].',
+                    videos: [
+                        { title: 'Porter Five Forces 경쟁 분석', channel: '@strategicmgmt', description: 'Complete Porter\'s Five Forces framework: systematically analyzing competitive landscape', link: 'https://youtube.com/results?search_query=Porter+five+forces+competitive+analysis' }
+                    ],
+                    mistakes: ['❌"We have no competitors" (massive red flag)', '❌Only listing names without comparison (impossible to see your advantages)', '❌Ignoring substitutes (customers could use traditional methods—that\'s "competition")', '❌Unclear or weak moat', '❌Underestimating major company threat (they have money and people)'],
+                    checklist: ['□≥3 direct competitors + ≥2 indirect substitutes', '□Detailed comparison table', '□Assessed major company entry possibility', '□Clear moat source', '□Moat sustainable for at least 3 years', '□Specific strategy to address main competitors']
+                },
+                A6: {
+                    title: '마케팅 전략',
+                    what: 'How customers learn about you and purchase your product',
+                    why: 'Even great products fail without awareness. Judges need to see clear customer acquisition logic, reasonable costs, and scalability.',
+                    how: 'Select 2-3 primary channels → budget + CAC per channel → LTV calculation → verify LTV:CAC ≥ 3:1 → set KPIs',
+                    template: 'Marketing plan:\nChannel 1 [Channel Name]: Target [customer segment], Year 1 budget $[amount], target [number] new customers, expected CAC $[amount], expected conversion rate [percentage]%.\nChannel 2 [Channel Name]: Target [customer segment], Year 1 budget $[amount], target [number] new customers, expected CAC $[amount], expected conversion rate [percentage]%.\nLTV calculation: average customer monthly profit $[amount] × average retention months [number] = $[LTV].\nLTV:CAC ratio = [ratio]:1, meeting healthy metrics (≥3:1).',
+                    videos: [
+                        { title: '스타트업을 위한 CAC 및 LTV 지표', channel: '@sequoia', description: 'How to calculate customer acquisition cost and lifetime value, understanding healthy growth', link: 'https://youtube.com/results?search_query=CAC+LTV+startup+metrics' }
+                    ],
+                    mistakes: ['❌"Use all channels" (scattered resources, no focus)', '❌Assuming CAC=0 (unrealistic)', '❌Only discussing acquisition, ignoring retention', '❌LTV calculation doesn\'t deduct costs', '❌Channel selection misaligned with audience (B2B on TikTok?)'],
+                    checklist: ['□2-3 primary channels clearly defined', '□Budget amounts for each channel', '□CAC calculated', '□LTV calculated', '□LTV:CAC ≥ 3:1', '□Retention and conversion rate assumptions provided', '□Clear Year 1 KPIs per channel']
+                },
+                A7: {
+                    title: '운영 계획',
+                    what: 'Step-by-step actions from now through Year 3',
+                    why: 'Judges need to see clear milestones, realistic timelines, sufficient resource planning.',
+                    how: 'Year 1 monthly/quarterly action plan → team hiring timeline → supply chain/partnerships → Year 2-3 scaling logic → KPI tracking',
+                    template: 'Year 1 operational milestones:\nQ1 [month]: [milestone 1 - e.g., complete MVP], Owner [name], Budget $[amount].\nQ2 [month]: [milestone 2 - e.g., user validation], Owner [name], Budget $[amount].\nQ3 [month]: [milestone 3 - e.g., launch pilot], Owner [name], Budget $[amount].\nQ4 [month]: [milestone 4 - e.g., achieve revenue target], Owner [name], Budget $[amount].\nTeam hiring: [timeline] hire [position], [timeline] hire [position].',
+                    videos: [
+                        { title: '프로젝트 관리 및 간트 차트', channel: '@projectmanagementacademy', description: 'Creating practical Gantt Charts for complex project planning with time dependencies', link: 'https://youtube.com/results?search_query=gantt+chart+project+planning+startup' }
+                    ],
+                    mistakes: ['❌"Enter 10 markets in Year 1" (unrealistic)', '❌Too many or vague milestones ("finish marketing" isn\'t a milestone)', '❌No resource requirements stated', '❌Ignoring supply chain timelines (tooling takes 6 months)', '❌Missing critical path analysis'],
+                    checklist: ['□5-8 clear Year 1 milestones', '□Each milestone has deliverable + owner + budget', '□Gantt Chart or timeline included', '□Team hiring timeline present', '□Supply chain/partnership timeline considered', '□Clear Year 2-3 scaling strategy', '□KPI tracking table included']
+                },
+                A8: {
+                    title: '위험 관리',
+                    what: 'What could go wrong and how you\'ll respond',
+                    why: 'No plan is perfect. Judges need to see clear risk awareness and response strategies, not false confidence.',
+                    how: 'Identify 5+ risks (market/tech/operations/financial/regulatory) → likelihood × impact matrix → each risk has strategy + Plan B',
+                    template: 'Risk management matrix:\nRisk 1 [specific risk description]: Likelihood [High/Medium/Low], Impact [High/Medium/Low], Strategy [specific response], Plan B [backup plan].\nRisk 2 [specific risk description]: Likelihood [High/Medium/Low], Impact [High/Medium/Low], Strategy [specific response], Plan B [backup plan].\nRisk 3 [specific risk description]: Likelihood [High/Medium/Low], Impact [High/Medium/Low], Strategy [specific response], Plan B [backup plan].\n[Each high-risk item should have clear monitoring metrics and triggers]',
+                    videos: [
+                        { title: '위험 관리 프레임워크', channel: '@projectmanagementacademy', description: 'Using risk matrices to assess and manage various project risks', link: 'https://youtube.com/results?search_query=risk+management+matrix+startups' }
+                    ],
+                    mistakes: ['❌Only listing risks without strategies (unprofessional)'],
+                    checklist: ['□5+ risks identified', '□Priority shown in matrix format', '□High risks have concrete strategies', '□2-3 risks have Plan B', '□Monitoring metrics and triggers defined', '□Multiple dimensions covered (regulatory/tech/market/financial risks)']
+                },
+                A9: {
+                    title: '자금 조달 전략',
+                    what: 'How much money, how you\'ll use it, when you\'ll need Series A',
+                    why: 'Incorrect funding amount and allocation directly impact fundraising success. Judges need to see wise spending and clear return path.',
+                    how: 'Calculate Year 1 projected expenses → add 20-30% contingency → allocate across 5 categories (people, tech, marketing, operations, other) → explain funding milestones',
+                    template: 'Total Year 1 funding requirement: $[amount]\nAllocation:\n- Personnel (salaries + benefits): $[amount] ([percentage]%), [number] hires\n- Product development (tech + engineering): $[amount] ([percentage]%)\n- Marketing & Sales: $[amount] ([percentage]%)\n- Operations (office/equipment/legal): $[amount] ([percentage]%)\n- Contingency & Other: $[amount] ([percentage]%)\nFunding milestone: Launch Series A when achieving [metric], projected need of $[amount] for next round.',
+                    videos: [
+                        { title: '스타트업 자금 조달 101', channel: '@y_combinator', description: 'Paul Graham explains startup funding stages and how to calculate funding requirements', link: 'https://youtube.com/results?search_query=startup+funding+seed+series+A' }
+                    ],
+                    mistakes: ['❌Funding amount seems arbitrary (no clear calculation logic)', '❌No contingency budget (runway too tight)', '❌Unrealistic allocations (personnel only 5%?)', '❌No funding utilization progress reporting', '❌Missing Series A funding plan'],
+                    checklist: ['□Funding amount has detailed calculation logic', '□5 allocation categories clear', '□20-30% contingency included', '□Runway ≥15 months', '□Explains how Year 1 revenue progress reduces burn rate', '□Clear Series A funding milestone']
+                },
+                A10: {
+                    title: 'Team',
+                    what: 'Founder and key team member backgrounds, experience, and roles',
+                    why: 'Investors invest in teams. A 10-person dream team beats a 100-person mediocre team.',
+                    how: 'One card per founder (experience + relevance to project) + 1-2 advisor/investor endorsements (optional)',
+                    template: '[Founder 1 Name]\nBackground: [education + work history, 2-3 sentences]\nWhy suited: [specific experience relevance to product]\nRole: [specific responsibilities]\n\n[Founder 2 Name]\nBackground: [education + work history, 2-3 sentences]\nWhy suited: [specific experience relevance to product]\nRole: [specific responsibilities]\n\n[Optional] Advisor/Investor endorsement: [name + title/company]',
+                    videos: [
+                        { title: '스타트업을 위한 올바른 팀 구축', channel: '@ycombinator', description: 'Y Combinator evaluation of team strength and complementary skills', link: 'https://youtube.com/results?search_query=startup+team+building+Y+Combinator' }
+                    ],
+                    mistakes: ['❌Founder descriptions read like resumes (too long)', '❌Not clearly explaining why they\'re suited (missing logic)', '❌Team size seems too large for Year 1 (10+ people)', '❌Lacking diverse backgrounds (all engineers or all marketing)'],
+                    checklist: ['□Each founder has clear background summary', '□Clear explanation of why each person fits (specific experience)', '□Clear role division (who does tech, who does marketing)', '□Team size aligns with funding amount', '□High-level advisor or investor endorsement (optional but valuable)']
+                },
+                A11: {
+                    title: '재무 예측',
+                    what: 'Estimated revenue, costs, and profit for the next 3-5 years',
+                    why: 'Judges use projections to assess market potential, unit economics, and return multiples. Numbers must be data-driven, not speculative.',
+                    how: 'Month-by-month Year 1 projections → quarterly Year 2-3 → P&L (income statement) + cash flow statement + sensitivity analysis',
+                    template: 'Year 1 revenue forecast (monthly):\nBase assumptions:\n- [number] new customers/month, [percentage]% annual compound growth\n- Average customer value $[amount], [frequency] purchases/year\n- Customer retention rate [percentage]%\n\nIncome statement summary:\nYear 1: Revenue $[amount], COGS $[amount], Gross profit $[amount] ([margin]%), Operating expenses $[amount], Net income $[amount].\nYear 2: Revenue $[amount], Gross profit $[amount] ([margin]%), Net income $[amount].\nYear 3: Revenue $[amount], Gross profit $[amount] ([margin]%), Net income $[amount].',
+                    videos: [
+                        { title: '스타트업을 위한 재무 모델링', channel: '@corporatefinanceinstitute', description: 'Complete financial model tutorial: building realistic revenue and cost forecasts', link: 'https://youtube.com/results?search_query=financial+modeling+startups+excel' }
+                    ],
+                    mistakes: ['❌Year 1 revenue looks random ("roughly 1 million")', '❌Gross margins clearly inflated (agricultural products claiming 80%)', '❌P&L only, no cash flow', '❌No base assumptions (why this number?)', '❌No sensitivity analysis (failure scenarios missing)'],
+                    checklist: ['□Clear base assumptions (customer count, CAC, retention rate)', '□Gross margins align with industry benchmarks', '□P&L includes revenue, costs, gross profit, expenses, net income', '□Cash flow statement included (often more critical than net income)', '□3-scenario analysis (optimistic/normal/pessimistic)', '□Year 1 detailed (monthly), Year 2-3 can be quarterly']
+                },
+                A12: {
+                    title: '사업 모델',
+                    what: 'Where money comes from, where it flows, how sustainability is ensured',
+                    why: 'Even great products fail with wrong business models. Judges need clear revenue streams, cost structure, and unit economics.',
+                    how: 'Business Model Canvas (9 boxes) + three revenue streams + unit economics validation',
+                    template: 'Business model:\nCore value proposition: [product core value, 1 sentence]\nCustomer segments: [main segments, 3-4]\nRevenue sources:\n1. [Revenue source 1 name]: [pricing model], Year 1 projection $[amount]\n2. [Revenue source 2 name]: [pricing model], Year 1 projection $[amount]\nKey resources: [talent/technology/partnerships]\nKey activities: [core daily operations]\nCost structure: Fixed costs $[amount]/month, Variable costs [percentage]%\nUnit economics: Per $1 revenue, cost $[amount], net profit $[amount]',
+                    videos: [
+                        { title: '사업 모델 캔버스 설명', channel: '@strategyzer', description: 'Osterwalder\'s Business Model Canvas for systematizing business model thinking', link: 'https://youtube.com/results?search_query=business+model+canvas+strategyzer' }
+                    ],
+                    mistakes: ['❌Business model too complex (3+ revenue sources hard to maintain)', '❌Revenue model misaligned with audience (B2B willing to pay monthly?)', '❌No unit economics validation', '❌Cost structure unrealistic (underestimating people costs)'],
+                    checklist: ['□1-2 clear primary revenue sources', '□Pricing strategy reasonable and justified', '□Unit economics healthy (gross margin >40%)', '°Cost structure detailed (people/tech/marketing items)', '□Business model sustainable (doesn\'t require continuous funding)']
+                },
+                A13: {
+                    title: '사회적 영향',
+                    what: 'Positive impact your product creates for society/environment',
+                    why: 'New generation investors and consumers care about ESG. Clear social impact enhances brand value.',
+                    how: 'Define social goal → quantify metrics → set annual targets → articulate long-term vision',
+                    template: 'Social impact vision: [1-sentence vision for society]\nQuantified metrics:\n- By end of Year 1, we plan [specific metric], impacting [number] people/communities\n- Year 3 target: [further social metrics]\nImplementation method: [specific ESG actions]\nExamples: environmental recycling program, education training initiatives, community partnerships, etc.',
+                    videos: [
+                        { title: '사회적 기업 및 영향 측정', channel: '@skollorg', description: 'Skoll Foundation: quantifying and communicating social impact', link: 'https://youtube.com/results?search_query=social+impact+measurement+startups' }
+                    ],
+                    mistakes: ['❌Social impact too vague ("make world better")', '❌No quantified metrics', '❌Social goals unrelated to business'],
+                    checklist: ['□Clear social goal', '□Quantified impact metrics', '□Concrete Year 1 implementation plan']
+                },
+                A14: {
+                    title: '사례 연구 및 역공학',
+                    what: 'Analyzing successful MEC finalist teams\' patterns',
+                    why: 'Learning success patterns, avoiding failure traps.',
+                    how: 'Select 3 award-winning teams → analyze BP structure → extract applicable frameworks → apply to your BP',
+                    template: 'Case analysis: [Team Name]\nMarket insight: [how they defined market]\nValue proposition: [their UVP]\nTeam advantage: [why their team is strong]\nFinancial highlight: [their unit economics]\nOur takeaway: [3 applicable points to our BP]',
+                    videos: [
+                        { title: '스타트업 사례 연구 분석', channel: '@ycombinator', description: 'Analyzing successful and failed startup cases, understanding the differences', link: 'https://youtube.com/results?search_query=startup+case+study+analysis' }
+                    ],
+                    mistakes: ['❌Directly copying another team\'s BP framework (need to understand the logic)', '❌Selecting wrong case studies (completely different industries)'],
+                    checklist: ['□Selected 3 teams with different business models', '□Analyzed each BP section in detail', '□Extracted applicable frameworks', '□Applied to own BP']
+                },
+                // MODULE B - FINANCIAL MODELING
+                B1: {
+                    title: '손익계산서 및 원가 구조',
+                    what: 'Understanding relationships between revenue, costs, profit',
+                    why: 'Judges first examine unit economics. Wrong cost structure directly impacts funding and valuation.',
+                    how: 'Categorize costs (fixed vs variable) → calculate gross profit → estimate operating expenses → build monthly P&L model',
+                    template: 'Year 1 monthly P&L:\nRevenue:\n- [Product/Service 1]: [monthly customers] × $[customer value] = $[monthly revenue 1]\n- [Product/Service 2]: [monthly customers] × $[customer value] = $[monthly revenue 2]\n- Total revenue: $[total]\n\nCosts:\n- COGS (variable): Revenue × [percentage]% = $[COGS]\n- Gross profit: $[revenue] - $[COGS] = $[gross profit]\n- Gross margin: [percentage]%\n\nOperating expenses (fixed):\n- Personnel: $[amount]/month\n- Technology/Infrastructure: $[amount]/month\n- Marketing: $[amount]/month\n- Other operations: $[amount]/month\n- Total operating expenses: $[total]/month\n\nNet income: $[gross profit] - $[operating expenses] = $[net income]\nBreakeven point (monthly): Need revenue of $[amount]',
+                    videos: [
+                        { title: '재무 제표 이해', channel: '@corporatefinanceinstitute', description: 'Financial statement basics: reading and understanding P&L, balance sheet, cash flow', link: 'https://youtube.com/results?search_query=income+statement+P&L+tutorial' }
+                    ],
+                    mistakes: ['❌Can\'t distinguish fixed vs variable costs', '❌Cost numbers seem arbitrary or rounded', '❌Gross margin doesn\'t match industry benchmarks', '❌Ignoring economies of scale reducing costs'],
+                    checklist: ['□Fixed and variable costs separated', '□Gross margin supported and matches industry', '□P&L detailed monthly (at least Year 1)', '□Breakeven point calculated', '□Economies of scale reflected in cost projections']
+                },
+                B2: {
+                    title: '현금 흐름 관리',
+                    what: 'Why profitable companies go bankrupt—the importance of cash timing',
+                    why: 'Cash flow is the lifeblood. Judges specially examine whether runway is sufficient.',
+                    how: 'Distinguish net income vs cash flow → track receivables/payables → calculate cash runway → identify cash gaps',
+                    template: 'Year 1 cash flow forecast:\nInitial cash (funding): $[amount]\n\nMonthly cash flow:\n- Operating cash flow: $[revenue] - $[actual expenses (considering receivables/payables)] = $[monthly net cash]\n- Investment cash flow: $[capital expenditure, e.g., equipment]\n- Financing cash flow: $[subsequent funding]\n\nCumulative cash: $[ending cash] = beginning + monthly net cash\n\nMonthly cash runway: $[ending cash] ÷ $[monthly burn rate] = [number] months\nRisk points: [which month is tightest, projected need $[amount]]',
+                    videos: [
+                        { title: '스타트업을 위한 현금 흐름 분석', channel: '@cbinsights', description: 'Why cash flow matters more than profit—complete startup cash flow management guide', link: 'https://youtube.com/results?search_query=startup+cash+flow+management' }
+                    ],
+                    mistakes: ['❌Confusing net profit with cash flow', '❌Not considering accounts receivable delays', '❌Runway less than 12 months', '❌Only annual projections (need monthly tracking)'],
+                    checklist: ['□Detailed monthly cash flow table', '□Receivable/payable timing considered', '□Runway ≥15 months', '□Cash gaps identified and solutions planned', '□Sensitivity analysis for revenue delays/expense increases']
+                },
+                B3: {
+                    title: '고객 경제학',
+                    what: 'Calculating true customer cost and value',
+                    why: 'Understanding CAC and LTV determines whether growth is healthy.',
+                    how: 'CAC calculation → LTV calculation → Payback Period → verify LTV:CAC ratio',
+                    template: 'Year 1 customer economics:\n\nCustomer Acquisition Cost (CAC):\n- Year 1 marketing budget: $[amount]\n- Projected new customers: [number]\n- CAC = $[budget] ÷ [customers] = $[CAC]\n\nCustomer Lifetime Value (LTV):\n- Monthly profit (gross profit - direct service cost): $[amount]/month\n- Average retention months (based on retention rate): [number] months\n- LTV = $[monthly profit] × [months] = $[LTV]\n\nPayback Period (CAC recovery):\n- Recovery period = $[CAC] ÷ $[monthly profit] = [number] months\n- Target: <12 months (ideally <6 months)\n\nLTV:CAC Ratio:\n- $[LTV] : $[CAC] = [ratio]:1\n- Healthy metric: ≥3:1',
+                    videos: [
+                        { title: 'SaaS 지표: CAC 및 LTV', channel: '@pacific_crest', description: 'David Skok teaches calculating and optimizing CAC and LTV for SaaS', link: 'https://youtube.com/results?search_query=CAC+LTV+SaaS+metrics+calculation' }
+                    ],
+                    mistakes: ['❌High CAC, low LTV (company can\'t grow)', '❌Payback Period over 18 months', '❌LTV:CAC <3:1', '❌Not considering retention rate (assuming zero churn)'],
+                    checklist: ['□CAC calculation clear', '□LTV calculation supported by retention data', '□Payback Period <12 months', '□LTV:CAC ≥3:1', '□Different CAC/LTV calculations per customer segment']
+                },
+                B4: {
+                    title: '자금 조달 및 가치 평가 기초',
+                    what: 'Understanding valuation, dilution, return multiples',
+                    why: 'Smart valuation avoids fundraising pitfalls. Judges use these metrics assessing investment returns.',
+                    how: 'Post-money vs Pre-money valuation → dilution calculation → investment return multiples (MoIC) → funding round planning',
+                    template: 'Seed round valuation analysis:\nPre-money valuation: $[amount]\nFunding amount: $[amount]\nPost-money valuation: $[Pre-money] + $[Funding] = $[Post-money]\n\nDilution:\n- Founder shares (pre-funding): [percentage]%\n- Post-funding shares: [percentage]% (= $Funding ÷ $Post-money)\n- Founder new ownership: [percentage]% (reduced by [percentage] pp)\n\nSeries A plan (18 months later):\n- Expected valuation: $[amount] (based on [growth metric])\n- Funding amount: $[amount]\n- Further dilution: [percentage]%\n\nInvestment return multiples (assuming future $[amount] exit):\n- Early investor return: $[exit] × [ownership%] ÷ $[investment] = [multiple]x',
+                    videos: [
+                        { title: '스타트업 가치 평가 방법', channel: '@ycombinator', description: 'Y Combinator: seed funding, post-money valuation, dilution calculation', link: 'https://youtube.com/results?search_query=startup+valuation+seed+funding' }
+                    ],
+                    mistakes: ['❌Confusing pre-money and post-money', '❌Valuation without justification', '❌Not considering Series A dilution'],
+                    checklist: ['□Understands pre/post-money difference', '□Valuation has reasonable justification (peers, growth metrics)', '□Stock dilution clearly calculated', '□Series A valuation and funding planned']
+                },
+                B5: {
+                    title: '민감도 분석',
+                    what: 'If market assumptions shift, does the financial model still work?',
+                    why: 'Judges assess market risk awareness. Sensitivity analysis demonstrates depth of thinking.',
+                    how: 'Identify key variables (customer count, CAC, retention) → build 3 scenarios (optimistic/normal/pessimistic) → calculate net profit and runway for each',
+                    template: 'Sensitivity analysis: Year 1 net income changes\n\nKey variable 1 - Annual new customers:\n- Optimistic (+30%): [number] → net income $[amount]\n- Normal: [number] → net income $[amount]\n- Pessimistic (-30%): [number] → net income $[amount]\n\nKey variable 2 - Customer value:\n- Optimistic (+20%): $[amount] → net income $[amount]\n- Normal: $[amount] → net income $[amount]\n- Pessimistic (-20%): $[amount] → net income $[amount]\n\nKey variable 3 - Retention rate:\n- Optimistic (+10pp): [percentage]% → net income $[amount]\n- Normal: [percentage]% → net income $[amount]\n- Pessimistic (-10pp): [percentage]% → net income $[amount]\n\nWorst case (all variables pessimistic): net income $[amount], runway [number] months',
+                    videos: [
+                        { title: 'Excel에서의 민감도 분석', channel: '@excelisfun', description: 'Building sensitivity analysis in Excel, assessing impact of market assumption changes', link: 'https://youtube.com/results?search_query=sensitivity+analysis+excel+financial+model' }
+                    ],
+                    mistakes: ['❌No sensitivity analysis (judges think you lack risk awareness)', '❌Optimistic scenario too optimistic (unrealistic)', '❌Pessimistic scenario not pessimistic enough (missing real risk)'],
+                    checklist: ['□3-5 key variables identified', '□Optimistic/normal/pessimistic three-layer scenarios', '□Net profit and runway calculated per scenario', '□Worst case ensures company survival (or clear Plan B)', '□Sensitivity analysis aligns with risk management section']
+                },
+                B6: {
+                    title: '수익 분석',
+                    what: 'From investor perspective, how many multiples can this project return?',
+                    why: 'Investors evaluate investments by return multiples. Understanding investor perspective helps communicate value.',
+                    how: 'Project Year 5-10 exit valuation → calculate return multiples → assess risk-adjusted returns → compare to industry projects',
+                    template: 'Return analysis (based on $[amount] seed investment):\n\nScenario 1 - Success (medium):\n- Year 5 valuation: $[amount] (based on [growth multiplier]x)\n- Exit assumption: Year 5 acquisition at $[amount]\n- Return multiple: $[exit] ÷ $[funding] = [multiple]x\n\nScenario 2 - Major success (optimistic):\n- Year 5 valuation: $[amount]\n- Exit assumption: Year 5 IPO at $[amount]\n- Return multiple: [multiple]x\n\nScenario 3 - Failure probability:\n- Failure probability: [percentage]%\n- Return multiple: 0.1x (partial capital recovery)\n\nExpected return multiple (weighted):\n= [success probability]% × [multiple]x + [failure probability]% × 0.1x = [expected multiple]x\n\nInvestor return rate (IRR): [percentage]%',
+                    videos: [
+                        { title: '벤처 캐피탈 수익 및 IRR', channel: '@sequoia', description: 'How VC investors evaluate return multiples and internal rate of return', link: 'https://youtube.com/results?search_query=venture+capital+IRR+return+analysis' }
+                    ],
+                    mistakes: ['❌Exit valuation lacks justification', '❌Ignoring failure probability (assumes 100% success)', '❌Return multiples too low (investors uninterested)'],
+                    checklist: ['□Clear exit assumption (acquisition/IPO)', '□Expected return multiples calculated', '□Failure scenario considered', '□IRR calculation clear', '□Comparable to industry project returns']
+                },
+                // MODULE C - PRESENTATION
+                C1: {
+                    title: '발표 구조 및 시각 디자인',
+                    what: 'Organizing a compelling 10-15 minute BP presentation',
+                    why: 'First impressions matter. Poor structure or design directly impacts judge perception.',
+                    how: 'Opening (30 second hook) → problem (1 min) → solution (2 min) → market (1 min) → business model (1 min) → team (1 min) → financials (1 min) → funding (30 sec) → Q&A',
+                    template: 'Presentation timeline (12 minutes):\n0:00-0:30 - Opening: introduce self, product name, one-sentence definition (HOOK!)\n0:30-1:30 - Problem: background story + pain point data + timing relevance\n1:30-3:30 - Solution: product demo (video or live) + core features\n3:30-4:30 - Market opportunity: TAM/SAM + growth trend + Why Now\n4:30-5:30 - Business model: customer segments + pricing + revenue model\n5:30-6:30 - Team: founder introductions + why you can execute\n6:30-7:30 - Financials: Year 1-3 revenue + breakeven + funding needs\n7:30-8:00 - Funding highlight: why invest in you\n8:00-12:00 - Q&A: prepare for common questions',
+                    videos: [
+                        { title: '훌륭한 피치를 주는 방법', channel: '@ycombinator', description: 'Paul Graham: delivering impressive pitches to VCs', link: 'https://youtube.com/results?search_query=how+to+pitch+startup+VC+Paul+Graham' },
+                        { title: '발표 디자인 모범 사례', channel: '@slidebean', description: 'Design principles: making complex information visually simple', link: 'https://youtube.com/results?search_query=pitch+deck+design+slidebean' },
+                        { title: 'Kevin Hale - 스타트업을 피칭하는 방법', channel: 'Y Combinator', description: 'Kevin Hale teaches designing story-driven presentations', link: 'https://www.youtube.com/watch?v=17XZGUX_9iM' }
+                    ],
+                    mistakes: ['❌Overcrowded slides (more than 3 points per slide)', '❌Timing off (exceeds 12 minutes)', '❌No product demo (concept only)', '❌Inconsistent design (unprofessional appearance)'],
+                    checklist: ['□Clear time allocation', '□Max 3 key points per slide', '□Product demo included (video or live)', '□Professional unified design', '□Readable colors and fonts', '□Clear narrative arc (opening → middle → closing)']
+                },
+                C2: {
+                    title: 'Q&A Skills',
+                    what: 'Responding to judge\'s difficult questions',
+                    why: 'Presentation is 60%; Q&A determines final trust. Prepared answers dissolve judge doubts.',
+                    how: 'Predict common questions → prepare 3 answer versions (30 sec / 2 min / 5 min) → practice calm response → admit unknowns rather than guessing',
+                    template: 'Common questions and sample answers:\n\nQ1: "Why now?"\nA: "Because [technology matured/consumer habits shifted/regulatory changed], enabling [opportunity]. Three years ago [key factor] was missing. Five years from now [competitors] will arrive."\n\nQ2: "What\'s your competitive advantage?"\nA: "Our moat is [technology/network effects/brand/first-mover advantage], specifically [concrete differentiation]. This advantage protects us for [timeframe]."\n\nQ3: "How did you calculate funding?"\nA: "Based on Year 1 [operational plan], we need $[amount] for [people/tech/marketing], plus 20% contingency. This gives us [months] runway to reach [milestone]."\n\nQ4: "What if funding is delayed?"\nA: "Plan B: [cost reduction strategy/revenue acceleration/cash flow optimization], extending runway to [months]."\n\nQ5: "How do you know customers actually want this?"\nA: "We [customer validation method], collecting [number] potential customer feedback, with [percentage]% willing to pay."',
+                    videos: [
+                        { title: '어려운 VC 질문 처리하기', channel: '@ycombinator', description: 'Calmly and honestly answering difficult VC questions without defensiveness or panic', link: 'https://youtube.com/results?search_query=VC+Q&A+pitch+tough+questions' }
+                    ],
+                    mistakes: ['❌Getting stumped leads to stammering (looks unprofessional)', '❌Making up answers (credibility destroyed if caught)', '❌Getting defensive (judge thinks you\'re hiding something)', '❌Answers too long (judge stops listening)'],
+                    checklist: ['□Anticipated 10+ common questions', '□Each question has 3 answer versions (30 sec/2 min/5 min)', '□Practiced calm and composed delivery', '□Answers supported by data (not feelings)', '□Prepared "I don\'t know but will follow up" response']
+                },
+                C3: {
+                    title: '스토리텔링',
+                    what: 'Moving judges through stories rather than just data',
+                    why: 'Judges see 100 BPs; only memorable stories stick. Stories create emotional connection, making projects unforgettable.',
+                    how: 'Opening story (why you founded this) → customer story (specific pain point and transformation) → vision story (Year 5 world impact)',
+                    template: 'Story structure:\n\nOpening story: "[Personal experience or observation], I realized [deep problem]. [Specific example] shows how this affects [audience]. So I [founded this/assembled team] to solve it."\n\nCustomer story: "[Customer name/role] once faced [specific pain point], leading to [concrete consequence]. After using our [product], [specific change], achieving [outcome]."\n\nVision story: "Imagine Year 5, when [product] is used by [number] people/companies, the world [transformation]. This isn\'t just business success, but [social impact]."',
+                    videos: [
+                        { title: '피칭에서의 스토리텔링 기술', channel: '@ycombinator', description: 'Using stories instead of data to convince investors and customers', link: 'https://youtube.com/results?search_query=storytelling+pitch+startup+emotional+connection' }
+                    ],
+                    mistakes: ['❌Stories too long (wastes time)', '❌Stories unrelated to BP (confuses audience)', '❌Stories too fictional (unbelievable)'],
+                    checklist: ['□3 clear story threads (opening/customer/vision)', '□Stories integrated with data', '□Stories evoke emotional resonance', '□Story length under 2 minutes']
+                },
+                C4: {
+                    title: '신체 언어 및 음성 기술',
+                    what: 'How you say it matters as much as what you say',
+                    why: 'Judges absorb both content and delivery. Confident expression boosts credibility by 50%.',
+                    how: 'Eye contact → posture → gestures → speech pace → volume → pausing',
+                    template: 'Body language checklist:\n□ Eye contact: Rotate among judges (don\'t stare at one or look away constantly)\n□ Posture: Stand tall, feet stable (avoid swaying or leaning)\n□ Gestures: Natural pointing at slides, emphasizing key points (avoid pockets or wild waving)\n□ Speech pace: Normal speaking speed, don\'t accelerate from nerves\n□ Volume: Clear and projecting (last row can hear; use microphone)\n□ Pausing: 0.5 second pause before key points for judge absorption\n□ Facial expression: Show enthusiasm for your product (don\'t look blank)',
+                    videos: [
+                        { title: '대중 연설을 위한 신체 언어', channel: '@ted', description: 'TED speakers share body language techniques to strengthen presentation impact', link: 'https://youtube.com/results?search_query=body+language+public+speaking+confidence' }
+                    ],
+                    mistakes: ['❌Reading slides (facing away from judges)', '❌Hands clenched (shows nervousness)', '❌Speaking too fast (judges can\'t follow)', '❌No pauses (constant talking, no absorption)'],
+                    checklist: ['□Practiced complete presentation 5+ times', '□Self-recorded to check body language', '□Natural eye contact pattern', '□Stable professional posture', '□Clear pace and volume', '□Facial expression conveys enthusiasm']
+                },
+                C5: {
+                    title: '즉석 처리',
+                    what: 'Slides crash, judges interrupt, you run over time—now what?',
+                    why: 'Perfect rarely happens. Professional crisis response shows you\'re in control.',
+                    how: 'Have backup plans → stay calm → adapt flexibly → make judges feel you\'re managing',
+                    template: 'Common emergencies and responses:\n\nSituation 1 - Slide failure: "No problem, I can use [verbal description/backup] to complete the story." Don\'t panic; just narrate and gesture to continue.\n\nSituation 2 - Judge interrupts: "Great question, let me answer that, then return to [original point]." Shows you heard them but maintain narrative flow.\n\nSituation 3 - Time runs over: "Given limited time, let me jump to [core points], we can explore other aspects in Q&A." Control pacing; don\'t awkwardly acknowledge overrunning.\n\nSituation 4 - Judges look disinterested: Add interaction: "Are you particularly interested in [previously mentioned topic]?" Redirect to their focus.',
+                    videos: [
+                        { title: '발표에서의 위기 관리', channel: '@toastmasters', description: 'Gracefully managing presentation emergencies and technical failures', link: 'https://youtube.com/results?search_query=presentation+crisis+management+technical+failure' }
+                    ],
+                    mistakes: ['❌Panicking during emergencies (judges lose confidence)', '❌Relying entirely on slides (can\'t present independently)', '❌Stopping after interruption (should continue leading)', '❌Awkwardly acknowledging problems'],
+                    checklist: ['□Slide backup (USB + phone + cloud)', '□Can tell story without slides', '□Practiced handling interruptions and pauses', '□Time control response ready', '□Composure is best crisis management']
+                },
+                // MODULE D - VIDEO
+                D1: {
+                    title: '상업 영상 계획',
+                    what: 'Core elements and narrative structure for business videos',
+                    why: '30-second video communicates complex value propositions. Video is now standard in fundraising presentations.',
+                    how: 'Define goal (who watches, desired response) → story framework (problem-solution-result) → visual elements → voiceover/music',
+                    template: 'Commercial video plan (30-second version):\n\nTarget audience: [specific person]\nCore message: "[one-sentence product value]"\n\nScene breakdown:\n0-5 sec - Scene/problem visualization: [visual pain point representation]\n5-15 sec - Product presentation: [how product solves problem]\n15-25 sec - Result/transformation: [customer benefit achieved]\n25-30 sec - Brand and Call to Action: [product name + website/contact]\n\nAudio plan:\nVoiceover: [concise powerful script, synced with visuals]\nMusic: [style, e.g., startup vibe/warm/inspiring]\nSound effects: [emphasize key moments]\n\nVisual style: [color tone, typeface, animation style]\n\nProduction option: [DIY/outsource, budget $[amount]]',
+                    videos: [
+                        { title: '스타트업 영상을 만드는 방법', channel: '@wistia', description: 'Wistia: creating effective startup videos attracting investors and users', link: 'https://youtube.com/results?search_query=startup+business+video+production' }
+                    ],
+                    mistakes: ['❌Video too long or too short (rhythm off)', '❌Product explanation unclear (viewers don\'t understand)', '❌Poor visual quality (DIY but looks unprofessional)'],
+                    checklist: ['□Clear target audience and core message', '□Clear narrative (problem → solution → result)', '□30-60 second duration', '□Unified visual and audio style', '□Clear Call to Action']
+                },
+                D2: {
+                    title: '영상 제작 기초',
+                    what: 'Creating professional-quality video with limited resources',
+                    why: 'You don\'t need big budgets. Great stories and simple execution beat expensive but poorly told videos.',
+                    how: 'Use phone or basic camera → natural/simple lighting → simple editing software (DaVinci/Adobe Premiere) → voiceover and music',
+                    template: 'Video production checklist:\n\nPre-production:\n□ Finalize storyboard\n□ Prepare actors/location\n□ Confirm equipment (phone is fine, or rent camera)\n□ Test audio recording\n\nProduction:\n□ Adequate natural light (morning/late afternoon best)\n□ Stable handheld or tripod shots\n□ Multi-angle coverage (wide/medium/close-up)\n□ Clear audio (minimize background noise)\n□ Backup all footage\n\nPost-production:\n□ Editing and timing (ensure smoothness)\n□ Color grading (unified visual style)\n□ Titles and text\n□ Voiceover and music\n□ Multiple reviews and revisions\n\nExport:\n□ Multiple formats (16:9, 1:1, 9:16)\n□ Multiple versions (subtitled/no subtitles, dubbed/no voiceover)',
+                    videos: [
+                        { title: '초보자를 위한 영상 편집', channel: '@filmriot', description: 'Free/cheap video editing software tutorials achieving professional quality', link: 'https://youtube.com/results?search_query=video+editing+tutorial+DaVinci+premiere' }
+                    ],
+                    mistakes: ['❌Poor image quality (low resolution)', '❌Unclear audio (background noise)', '❌Choppy editing (jarring transitions)', '❌Inconsistent color (looks assembled)'],
+                    checklist: ['□Detailed storyboard', '□Prepared location and actors', '□Clear audio recording', '□Smooth editing', '□Unified visual style', '□Multiple reviews and polishing']
+                },
+                D3: {
+                    title: '영상 마케팅 및 배포',
+                    what: 'Getting your video viewed',
+                    why: 'Great video needs great distribution strategy. Different platforms require different approaches.',
+                    how: 'Choose platforms (YouTube/LinkedIn/TikTok/Instagram) → optimize titles/descriptions/thumbnails → promotion strategy → track analytics',
+                    template: 'Video distribution plan:\n\nPlatform 1 - YouTube:\nTitle: "[Clear, keyword-rich title]"\nDescription: "[160-character essence with links]"\nThumbnail: [custom or professional design]\nTags: [5-10 relevant tags]\nPlaylist: Add to related content playlists\n\nPlatform 2 - LinkedIn:\nTarget: [company decision makers]\nCopy: [narrative-style caption, 1-2 paragraphs]\nPromotion: Team shares + partner outreach\n\nPlatform 3 - Other (TikTok/Instagram):\nVersion: [edit to 15-30 seconds]\nStyle: [match platform culture]\n\nPromotion budget (optional):\nYouTube ads: $[amount]\nLinkedIn promotion: $[amount]\n\nSuccess metrics:\n□ Click-through rate (CTR) >[percentage]%\n□ Completion rate >[percentage]%\n□ Conversions (contact clicks, further inquiry) >[number]',
+                    videos: [
+                        { title: 'YouTube SEO 및 영상 마케팅', channel: '@thesassygeek', description: 'Optimizing video titles, descriptions, tags for search ranking and click-through', link: 'https://youtube.com/results?search_query=YouTube+SEO+video+marketing+strategy' }
+                    ],
+                    mistakes: ['❌Bland titles and descriptions (low click rate)', '❌No Call to Action (viewers don\'t know what to do)', '❌Same content across platforms (no optimization)'],
+                    checklist: ['□Compelling title with keywords', '□Clear description with Call to Action', '□Professional thumbnail design', '□Platform-specific optimized versions', '□Promotion strategy', '□Track CTR and completion rate metrics']
+                }
+            };
+
+            const handleSectionClick = (section) => {
+                setCurrentSection(section);
+                setCurrentModule(section[0]);
+                setCurrentPage('content');
+            };
+
+            const handleModuleClick = (module) => {
+                setCurrentModule(module);
+                setCurrentSection(modules[module].sections[0]);
+                setCurrentPage('content');
+            };
+
+            const handleHome = () => {
+                setCurrentPage('home');
+            };
+
+            const handleDisclaimer = () => {
+                setShowDisclaimer(true);
+            };
+
+            const acceptDisclaimer = () => {
+                setDisclaimerAccepted(true);
+                sessionStorage.setItem('disclaimerSeen', 'true');
+                setShowDisclaimer(false);
+            };
+
+            const DisclaimerModal = () => (
+                <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+                    <div className="bg-white rounded-lg max-w-2xl max-h-96 overflow-y-auto p-6">
+                        <h2 className="text-xl font-bold mb-4 text-red-600">Disclaimer and Terms of Use</h2>
+                        <div className="text-sm leading-relaxed space-y-3">
+                            <p className="font-semibold">This learning platform is created by Roy Lee based on personal understanding and experience with the MEC (Model Entrepreneur Competition) Legacy competition, representing solely personal opinion and advice.</p>
+
+                            <div>
+                                <p className="font-semibold mb-2">Important Statement:</p>
+                                <ol className="list-decimal list-inside space-y-2 text-xs">
+                                    <li>All content on this platform represents Roy Lee\'s personal views only and does not represent official positions of the MEC competition organizers, co-organizers, or sponsors.</li>
+                                    <li>This platform provides no guarantee or promise regarding competition results.</li>
+                                    <li>Participants should not use this platform\'s suggestions or analyses as basis for protests, appeals, or objections to the organizers if competition results fall short of expectations.</li>
+                                    <li>This platform is a voluntary, non-commercial educational resource aimed solely at encouraging student participation in MEC and helping participants improve business proposal writing skills.</li>
+                                    <li>Case studies of finalist teams provided here are for teaching reference only and do not represent complete evaluation of those teams.</li>
+                                    <li>Business plan writing and evaluation involve diverse perspectives; suggestions here represent only one of many possible approaches.</li>
+                                </ol>
+                            </div>
+
+                            <p className="text-xs italic">Using this platform indicates you have read, understood, and agreed to the above statement.</p>
+                            <p className="text-xs">Creator: Roy Lee | Contact: roy722@gmail.com | Last updated: March 2026</p>
+                        </div>
+                        <button
+                            onClick={acceptDisclaimer}
+                            className="mt-4 w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+                        >
+                            I have read and agree
+                        </button>
+                    </div>
+                </div>
+            );
+
+            const renderContent = () => {
+                if (currentPage === 'home') {
+                    return (
+                        <div className="max-w-6xl mx-auto">
+                            <div className="bg-gradient-to-r from-blue-900 to-purple-900 text-white p-12 rounded-lg mb-8">
+                                <h1 className="text-4xl font-bold mb-4">MEC Legacy Business Proposal Learning Hub</h1>
+                                <p className="text-xl">Complete BP writing, financial modeling, presentation, and video production learning platform</p>
+                                <p className="text-sm mt-4 opacity-90">Comprehensive learning resource designed for MEC Legacy Business Plan Competition participants</p>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                {Object.entries(modules).map(([key, module]) => (
+                                    <div
+                                        key={key}
+                                        onClick={() => handleModuleClick(key)}
+                                        className={`${module.bgColor} text-white p-6 rounded-lg cursor-pointer hover:shadow-lg transition-all`}
+                                    >
+                                        <div className="text-3xl mb-3">{module.icon}</div>
+                                        <h3 className="text-2xl font-bold mb-2">{module.title}</h3>
+                                        <p className="text-sm opacity-90">{module.sections.length} topics</p>
+                                        <p className="text-xs opacity-75 mt-2">Click to start learning</p>
+                                    </div>
+                                ))}
+                            </div>
+
+                            <div className="bg-white p-8 rounded-lg shadow mb-8">
+                                <h2 className="text-2xl font-bold mb-4">How to Use This Platform</h2>
+                                <ol className="list-decimal list-inside space-y-3 text-gray-700">
+                                    <li><strong>Choose a module:</strong> Select the learning area you need from four modules</li>
+                                    <li><strong>Deep learning:</strong> Each topic explains "What," "Why," and "How"</li>
+                                    <li><strong>Practical templates:</strong> Each topic provides ready-to-use templates for direct application</li>
+                                    <li><strong>Learning resources:</strong> Watch curated videos for deeper understanding</li>
+                                    <li><strong>Complete checklists:</strong> Ensure all key points are covered in your work</li>
+                                </ol>
+                            </div>
+
+                            <div className="bg-blue-50 p-8 rounded-lg">
+                                <h2 className="text-2xl font-bold mb-4">About This Platform</h2>
+                                <p className="text-gray-700 mb-3">This platform synthesizes success patterns from 24 MEC Legacy 2025 finalist teams, analyzing business models, financial forecasts, and presentation techniques.</p>
+                                <p className="text-gray-700">Our goal is helping students understand what judges seek, which BPs advance to finals, and what team structures and business models attract investors.</p>
+                                <button onClick={handleDisclaimer} className="mt-4 text-sm text-blue-600 hover:underline">
+                                    View full disclaimer
+                                </button>
+                            </div>
+                        </div>
+                    );
+                }
+
+                const content = contentData[currentSection];
+                if (!content) return <div>Loading content...</div>;
+
+                return (
+                    <div className="max-w-4xl mx-auto">
+                        <div className={`${modules[currentModule].bgColor} text-white p-8 rounded-lg mb-6`}>
+                            <h1 className="text-3xl font-bold">{content.title}</h1>
+                            <p className="text-sm mt-2 opacity-90">Module {currentModule} - {modules[currentModule].title}</p>
+                        </div>
+
+                        <div className="space-y-6">
+                            <div className="bg-white p-6 rounded-lg shadow">
+                                <h3 className="text-lg font-bold text-blue-900 mb-2">What (是什麼)</h3>
+                                <p className="text-gray-700">{content.what}</p>
+                            </div>
+
+                            <div className="bg-white p-6 rounded-lg shadow">
+                                <h3 className="text-lg font-bold text-blue-900 mb-2">Why (為什麼)</h3>
+                                <p className="text-gray-700">{content.why}</p>
+                            </div>
+
+                            <div className="bg-white p-6 rounded-lg shadow">
+                                <h3 className="text-lg font-bold text-blue-900 mb-2">How (怎麼做)</h3>
+                                <p className="text-gray-700 mb-3">{content.how}</p>
+                            </div>
+
+                            {content.template && (
+                                <div className="bg-yellow-50 p-6 rounded-lg border-l-4 border-yellow-400">
+                                    <h3 className="text-lg font-bold text-yellow-900 mb-3">Practical Template</h3>
+                                    <pre className="bg-white p-4 rounded text-xs overflow-x-auto whitespace-pre-wrap break-words font-mono">
+                                        {content.template}
+                                    </pre>
+                                </div>
+                            )}
+
+                            {content.videos && content.videos.length > 0 && (
+                                <div className="bg-green-50 p-6 rounded-lg border-l-4 border-green-400">
+                                    <h3 className="text-lg font-bold text-green-900 mb-3">Learning Resources</h3>
+                                    <div className="space-y-3">
+                                        {content.videos.map((video, idx) => (
+                                            <div key={idx} className="bg-white p-3 rounded">
+                                                <p className="font-semibold text-sm">{video.title}</p>
+                                                <p className="text-xs text-gray-600 mt-1">Channel: {video.channel}</p>
+                                                <p className="text-xs text-gray-700 mt-1">{video.description}</p>
+                                                <a href={video.link} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline mt-2 inline-block">
+                                                    View Video →
+                                                </a>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+
+                            {content.mistakes && (
+                                <div className="bg-red-50 p-6 rounded-lg border-l-4 border-red-400">
+                                    <h3 className="text-lg font-bold text-red-900 mb-3">Common Mistakes</h3>
+                                    <ul className="space-y-2">
+                                        {content.mistakes.map((mistake, idx) => (
+                                            <li key={idx} className="text-sm text-red-800">{mistake}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+
+                            {content.checklist && (
+                                <div className="bg-purple-50 p-6 rounded-lg border-l-4 border-purple-400">
+                                    <h3 className="text-lg font-bold text-purple-900 mb-3">Complete Checklist</h3>
+                                    <ul className="space-y-2">
+                                        {content.checklist.map((item, idx) => (
+                                            <li key={idx} className="text-sm text-purple-800">{item}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="mt-8 flex justify-between">
+                            <button
+                                onClick={() => {
+                                    const sections = modules[currentModule].sections;
+                                    const currentIdx = sections.indexOf(currentSection);
+                                    if (currentIdx > 0) {
+                                        setCurrentSection(sections[currentIdx - 1]);
+                                    }
+                                }}
+                                className="px-6 py-2 bg-gray-400 text-white rounded hover:bg-gray-500"
+                            >
+                                Previous
+                            </button>
+                            <button
+                                onClick={() => {
+                                    const sections = modules[currentModule].sections;
+                                    const currentIdx = sections.indexOf(currentSection);
+                                    if (currentIdx < sections.length - 1) {
+                                        setCurrentSection(sections[currentIdx + 1]);
+                                    }
+                                }}
+                                className="px-6 py-2 bg-gray-400 text-white rounded hover:bg-gray-500"
+                            >
+                                Next
+                            </button>
+                        </div>
+                    </div>
+                );
+            };
+
+            return (
+                <div className="flex h-screen bg-gray-100">
+                    {showDisclaimer && <DisclaimerModal />}
+
+                    {/* Sidebar */}
+                    <div className={`${sidebarOpen ? 'w-64' : 'w-0'} smooth-transition bg-white shadow-lg overflow-y-auto`}>
+                        <div className="p-4 sticky top-0 bg-white border-b">
+                            <button
+                                onClick={() => setSidebarOpen(false)}
+                                className="mb-4 p-2 hover:bg-gray-100 rounded"
+                            >
+                                ✕
+                            </button>
+                            <button
+                                onClick={handleHome}
+                                className="w-full text-left px-4 py-2 rounded hover:bg-gray-100 font-bold mb-4"
+                            >
+                                Home
+                            </button>
+                        </div>
+
+                        {Object.entries(modules).map(([key, module]) => (
+                            <div key={key} className="border-b">
+                                <button
+                                    onClick={() => handleModuleClick(key)}
+                                    className={`w-full text-left px-4 py-3 font-bold ${module.bgColor} text-white hover:opacity-90`}
+                                >
+                                    {module.icon} {module.title}
+                                </button>
+                                {currentModule === key && (
+                                    <div className="bg-gray-50">
+                                        {module.sections.map((section) => (
+                                            <button
+                                                key={section}
+                                                onClick={() => handleSectionClick(section)}
+                                                className={`w-full text-left px-6 py-2 text-sm ${
+                                                    currentSection === section
+                                                        ? 'bg-blue-100 border-l-4 border-blue-600 text-blue-900 font-semibold'
+                                                        : 'hover:bg-gray-100'
+                                                }`}
+                                            >
+                                                {section} - {contentData[section]?.title.substring(0, 20)}...
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        ))}
+
+                        <div className="p-4 border-t text-xs text-gray-500">
+                            <p className="mb-2">Version: v2.0</p>
+                            <p className="mb-2">Creator: Roy Lee</p>
+                            <button
+                                onClick={handleDisclaimer}
+                                className="text-blue-600 hover:underline"
+                            >
+                                View disclaimer
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Main Content */}
+                    <div className="flex-1 overflow-auto">
+                        <div className="flex items-center justify-between p-4 bg-white border-b shadow">
+                            <button
+                                onClick={() => setSidebarOpen(!sidebarOpen)}
+                                className="p-2 hover:bg-gray-100 rounded"
+                            >
+                                ☰
+                            </button>
+                            <h2 className="text-lg font-bold">MEC Business Proposal Learning Hub</h2>
+                            <div className="text-sm text-gray-500">
+                                {currentPage === 'home' ? '홈' : `${currentModule} - ${currentSection}`}
+                            </div>
+                        </div>
+                        <div className="p-8">
+                            {renderContent()}
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<MecLearningHub />);
+    </script>
+</body>
+</html>
